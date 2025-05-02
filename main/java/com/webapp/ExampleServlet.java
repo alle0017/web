@@ -1,4 +1,4 @@
-package com.myapp;
+package com.webapp;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
