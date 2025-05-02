@@ -83,6 +83,7 @@ class SongsServlet {
 ```
 
 ### service
+
 ```java
 class SongsService {
       
@@ -120,7 +121,7 @@ class SongsDao {
 ```
 
 ```java
-class AudioDao {
+class FSDao {
      // no user id because saved in session
       Audio getAudio( username, audioPath ){
 
@@ -128,6 +129,18 @@ class AudioDao {
 
       AudioPath storeAudio( username, songName, audio ){
 
+      }
+
+      getAudioPath( username, audioPath ){
+
+      }
+
+      storeImage(){
+
+      }
+
+      getImagePath(){
+            
       }
 }
 ```
