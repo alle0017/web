@@ -9,7 +9,9 @@ import jakarta.servlet.annotation.MultipartConfig;
 
 @MultipartConfig
 public class UploadServlet extends HttpServlet {
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    private static final long serialVersionUID = 1L;
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         Part filePart = request.getPart("audioFile"); // Retrieves <input type="file" name="audioFile">
 
         String fileName = filePart.getSubmittedFileName(); // Optional: get original filename
