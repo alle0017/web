@@ -1,7 +1,9 @@
 package com.webapp.Dao;
 
 import jakarta.servlet.http.*;
+
 import java.io.*;
+import java.nio.file.*;
 
 import com.webapp.Exceptions.DuplicatedFileException;
 import com.webapp.Exceptions.FileIOException;
@@ -28,28 +30,23 @@ public class FileSystemDao {
       private void storeFile( String username, Part webFile ) throws DuplicatedFileException,FileIOException {
             String name = webFile.getName();
 
-            File file = new File(getPathToPrivateFile(username, name));
+            Path path = Paths.get(getPathToPrivateFile(username, name));
 
-            if ( file.exists() ) {
+            if ( Files.exists(path) ) {
                   throw new DuplicatedFileException(name);
             }
-            try (FileOutputStream outputStream = new FileOutputStream(file)) {
-                  InputStream stream = webFile.getInputStream();
-                  byte[] buffer = new byte[8192];
-                  int bytesRead;
 
-                  while ((bytesRead = stream.read(buffer)) != -1) {
-                      outputStream.write(buffer, 0, bytesRead);
-                  }
-            }catch (IOException e) {
+            try {
+                  Files.copy(webFile.getInputStream(),path, StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) {
                   throw new FileIOException(name, e.getMessage());
             }
       }
 
       private String asUrl( String servername, String username, String filename ) throws FileIOException {
-            File file = new File(getPathToPrivateFile(username, filename));
+            Path path = Paths.get(getPathToPrivateFile(username, filename));
 
-            if ( !file.exists() ) {
+            if ( !Files.exists(path) ) {
                   throw new FileIOException(filename, "file doesn't exists");
             }
 
