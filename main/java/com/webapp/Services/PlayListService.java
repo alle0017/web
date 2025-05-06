@@ -43,16 +43,20 @@ public class PlayListService {
             return new PlaylistDao(connection).getSongsForPlaylist(playlistId);
       }
 
-      public void reorder( int playlistId, InputStream stream ) throws PlayListOrderingException {
+      public boolean userHasPlayList(int playlistId, int userId) {
+            return new PlaylistDao(connection).isUserOwnerOf(userId, playlistId);
+      }
+
+      public void reorder(int playlistId, InputStream stream) throws PlayListOrderingException {
             ObjectMapper mapper = new ObjectMapper();
             try {
                   List<Order> songs = mapper.readValue(stream, mapper.getTypeFactory().constructCollectionType(List.class, Order.class));
                   PlaylistDao dao = new PlaylistDao(connection);
                   List<Integer> validSongIds = dao
-                                                .getSongsForPlaylist(playlistId)
-                                                .stream()
-                                                .map( song -> (Integer)song.getId() )
-                                                .collect(Collectors.toList());
+                        .getSongsForPlaylist(playlistId)
+                        .stream()
+                        .map( song -> (Integer)song.getId() )
+                        .collect(Collectors.toList());
                   
                   for (Order song: songs) {
                         if (!validSongIds.contains(song.getSongId())) {

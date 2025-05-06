@@ -35,3 +35,7 @@ where ? = name
 update playlist_song
 set ui_order = ?
 where song_id = ?
+
+select user_id
+from playlist
+where id = ?

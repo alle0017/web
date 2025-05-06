@@ -7,26 +7,30 @@ import com.webapp.Beans.*;
 public class PlaylistDao {
       private static final String create = "insert into playlist (name,user_id) values(?,?)";
       private static final String insertSong = 
-                        "insert into playlist_song (song_id,playlist_id,ui_order) \n" + 
-                        "select ?,playlist_id,? \n" +
-                        "from playlist as p\n" + 
+                        "insert into playlist_song (song_id,playlist_id,ui_order)" + 
+                        "select ?,playlist_id,?" +
+                        "from playlist as p" + 
                         "where ? = name";
       private static final String listPlaylist = 
-                        "select p.name,p.id\n" + 
-                        "from playlist as p\n" +
-                        "where p.user_id = ?;";
+                        "select p.name,p.id" + 
+                        "from playlist as p" +
+                        "where p.user_id = ?";
 
       private static final String listSongs = 
-                        "select s.name,s.audio_path,s.cover\n" + 
-                        "from song as s join playlist_song as ps on s.id = ps.song_id\n" + 
-                        "where ? = ps.playlist_id\n" + 
-                        "order by ps.ui_order asc\n";
+                        "select s.name,s.audio_path,s.cover" + 
+                        "from song as s join playlist_song as ps on s.id = ps.song_id" + 
+                        "where ? = ps.playlist_id" + 
+                        "order by ps.ui_order asc";
 
       private static final String updateSongOrder = 
                         /**sql */
                         "update playlist_song\n" + 
-                        "set ui_order = ?\n" +
+                        "set ui_order = ?" +
                         "where song_id = ? and playlist_id = ?";
+      private static final String getOwner = 
+                        "select user_id" + 
+                        "from playlist" +
+                        "where id = ?";
 
       private final Connection connection;
 
@@ -178,5 +182,29 @@ public class PlaylistDao {
                         statement.close();
                   }
             }
+      }
+
+      public boolean isUserOwnerOf( int userId, int playlistId ) {
+            PreparedStatement query = null;
+
+            try {
+
+                  query = connection.prepareStatement(getOwner);
+                  query.setInt(1, playlistId);
+                  ResultSet res = query.executeQuery();
+
+                  return res.getInt("user_id") == userId;
+            } catch (SQLException e) {
+                  try {
+                        if ( query != null ) {
+                              query.close();
+                        }
+                  }catch (Exception nested) {
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
+                  }
+            }
+
+            return false;
       }
 }
