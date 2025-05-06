@@ -119,14 +119,15 @@ public class PlaylistDao {
                               query.close();
                         }
                   }catch (Exception nested) {
-                        System.out.println("nested error in close of statement");
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
                   }
             }
 
             return found;
       }
 
-      public List<Song> getSongForPlaylist( int playlistId ) {
+      public List<Song> getSongsForPlaylist( int playlistId ) {
             PreparedStatement query = null;
             List<Song> found = new ArrayList<>();
 
@@ -152,7 +153,8 @@ public class PlaylistDao {
                               query.close();
                         }
                   }catch (Exception nested) {
-                        System.out.println("nested error in close of statement");
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
                   }
             }
 
