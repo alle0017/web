@@ -27,4 +27,16 @@ public abstract class DataBaseServlet extends HttpServlet {
       protected Connection getConnection() {
             return connection;
       }
+
+      public void destroy() {
+		try {
+			if (connection != null) {
+				connection.close();
+			}
+		} catch (SQLException e) {
+                  System.out.println("impossible to close connection with the db because of unknown error: " + e.getMessage());
+                  e.printStackTrace();
+                  return;
+		}
+      }
 }

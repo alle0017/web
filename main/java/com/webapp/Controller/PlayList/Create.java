@@ -7,20 +7,10 @@ import jakarta.servlet.http.*;
 import java.io.*;
 
 import com.webapp.Beans.RequestContext;
-import com.webapp.Controller.DataBaseServlet;
-import com.webapp.Services.PlayListService;
 
 @WebServlet("/create-playlist")
 @MultipartConfig
-public class Create extends DataBaseServlet {
-	private static final long serialVersionUID = 1L;
-      private PlayListService service;
-
-      @Override
-      public void init() throws ServletException {
-            super.init();
-            service = new PlayListService(getConnection());
-      }
+public class Create extends PlayListBaseServlet {
 
       @Override
       protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
