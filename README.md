@@ -19,12 +19,12 @@
             <td>Alessandro</td>
       </tr>
       <tr>
-            <td><input type="checkbox"/></td>
+            <td><input type="checkbox" checked disabled/></td>
             <td>playlist</td>
             <td>Andrea</td>
       </tr>
       <tr>
-            <td><input type="checkbox"/></td>
+            <td><input type="checkbox" checked disabled/></td>
             <td>fs service</td>
             <td>Andrea</td>
       </tr>
