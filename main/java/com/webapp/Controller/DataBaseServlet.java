@@ -1,0 +1,30 @@
+package com.webapp.Controller;
+
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.sql.*;
+
+public abstract class DataBaseServlet extends HttpServlet {
+      private Connection connection;
+	
+	public void init() throws ServletException {
+		try {
+                  ServletContext context = getServletContext();
+                  String url = context.getInitParameter("dbURL");
+                  String user = context.getInitParameter("dbUser");
+                  String password = context.getInitParameter("dbPw");
+                  Class.forName(context.getInitParameter("dbDriver"));
+                  connection = DriverManager.getConnection(url, user, password);
+            } catch (SQLException e) {
+                  e.printStackTrace();
+                  throw new UnavailableException("Cannot load database driver!");
+            } catch(ClassNotFoundException e) {
+                  e.printStackTrace();
+                  throw new UnavailableException("Cannot connect to database!");
+            }
+	}
+
+      protected Connection getConnection() {
+            return connection;
+      }
+}
