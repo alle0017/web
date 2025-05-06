@@ -18,7 +18,10 @@
     	<param-name>dbURL</param-name>
     	<param-value>jdbc:mysql://localhost:3306/db</param-value>
     </context-param>
-
+    <context-param>
+    	<param-name>dbDriver</param-name>
+    	<param-value>com.mysql.cj.jdbc.Driver</param-value>
+    </context-param>
     <servlet-mapping>
         <servlet-name>default</servlet-name>
         <url-pattern>/uploads/*</url-pattern>  <!-- Mapping static files under /uploads -->

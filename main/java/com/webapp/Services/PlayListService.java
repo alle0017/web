@@ -9,7 +9,7 @@ import com.webapp.Beans.*;
 import com.webapp.Dao.PlaylistDao;
 import com.webapp.Exceptions.*;
 
-class PlayListService {
+public class PlayListService {
       private final Connection connection;
 
       public PlayListService( Connection connection ) {
