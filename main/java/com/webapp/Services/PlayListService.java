@@ -2,7 +2,6 @@ package com.webapp.Services;
 import java.io.InputStream;
 import java.sql.Connection;
 import java.util.*;
-import java.util.stream.*;
 
 import com.fasterxml.jackson.databind.*;
 import com.webapp.Beans.*;
@@ -39,32 +38,16 @@ public class PlayListService {
             return new PlaylistDao(connection).listAllPlaylists(userId);
       }
 
-      public List<Song> get( int playlistId ){
-            return new PlaylistDao(connection).getSongsForPlaylist(playlistId);
+      public List<Song> getSongs( int userId, int playlistId ){
+            return new PlaylistDao(connection).getSongsForPlaylist(userId,playlistId);
       }
 
-      public boolean userHasPlayList(int playlistId, int userId) {
-            return new PlaylistDao(connection).isUserOwnerOf(userId, playlistId);
-      }
-
-      public void reorder(int playlistId, InputStream stream) throws PlayListOrderingException {
+      public void reorder(int userId, int playlistId, InputStream stream) throws PlayListOrderingException {
             ObjectMapper mapper = new ObjectMapper();
             try {
                   List<Order> songs = mapper.readValue(stream, mapper.getTypeFactory().constructCollectionType(List.class, Order.class));
                   PlaylistDao dao = new PlaylistDao(connection);
-                  List<Integer> validSongIds = dao
-                        .getSongsForPlaylist(playlistId)
-                        .stream()
-                        .map( song -> (Integer)song.getId() )
-                        .collect(Collectors.toList());
-                  
-                  for (Order song: songs) {
-                        if (!validSongIds.contains(song.getSongId())) {
-                              throw new ParameterValidationException("ordered songs");
-                        }
-                  }
-
-                  dao.changeUiOrder(playlistId, songs);
+                  dao.changeUiOrder(userId, playlistId, songs);
             } catch (Exception e) {
                   throw new PlayListOrderingException();
             }

@@ -32,9 +32,14 @@ select ?,playlist_id,?
 from playlist as p
 where ? = name
 
+UPDATE playlist_song ps
+JOIN playlist p ON ps.playlist_id = p.id
+SET ps.ui_order = ?
+WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;
+
 update playlist_song
 set ui_order = ?
-where song_id = ?
+where song_id = ? and playlist_id = ?
 
 select user_id
 from playlist

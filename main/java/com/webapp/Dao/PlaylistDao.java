@@ -18,15 +18,16 @@ public class PlaylistDao {
 
       private static final String listSongs = 
                         "select s.name,s.audio_path,s.cover" + 
-                        "from song as s join playlist_song as ps on s.id = ps.song_id" + 
-                        "where ? = ps.playlist_id" + 
+                        "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = p.id" + 
+                        "where ? = ps.playlist_id and p.user_id = ?" + 
                         "order by ps.ui_order asc";
 
       private static final String updateSongOrder = 
-                        /**sql */
-                        "update playlist_song\n" + 
-                        "set ui_order = ?" +
-                        "where song_id = ? and playlist_id = ?";
+                        "UPDATE playlist_song ps" +
+                        "JOIN playlist p ON ps.playlist_id = p.id"  +
+                        "SET ps.ui_order = ?" +
+                        "WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;";
+
       private static final String getOwner = 
                         "select user_id" + 
                         "from playlist" +
@@ -59,13 +60,15 @@ public class PlaylistDao {
             return query;
       }
 
-      private PreparedStatement changeUiOrderOfSong( int playlistId, int songId, int uiOrder ) throws SQLException {
+      private PreparedStatement changeUiOrderOfSong( int userId, int playlistId, int songId, int uiOrder ) throws SQLException {
             PreparedStatement query;
 
             query = connection.prepareStatement(updateSongOrder);
             query.setInt(1, uiOrder);
             query.setInt(2, songId);
             query.setInt(3, playlistId);
+            query.setInt(4, userId);
+
             query.executeUpdate();
             return query;
       }
@@ -131,7 +134,7 @@ public class PlaylistDao {
             return found;
       }
 
-      public List<Song> getSongsForPlaylist( int playlistId ) {
+      public List<Song> getSongsForPlaylist( int userId, int playlistId ) {
             PreparedStatement query = null;
             List<Song> found = new ArrayList<>();
 
@@ -139,6 +142,7 @@ public class PlaylistDao {
 
                   query = connection.prepareStatement(listSongs);
                   query.setInt(1, playlistId);
+                  query.setInt(2, userId);
                   ResultSet res = query.executeQuery();
 
                   while (res.next()) {
@@ -165,13 +169,13 @@ public class PlaylistDao {
             return found;
       }
 
-      public void changeUiOrder( int playlistId, List<Order> changes ) throws SQLException {
+      public void changeUiOrder( int userId, int playlistId, List<Order> changes ) throws SQLException {
             List<PreparedStatement> p = new ArrayList<>();
 
             try {
                   connection.setAutoCommit(false);
                   for ( Order o: changes ) {
-                        p.add(changeUiOrderOfSong(playlistId, o.getSongId(), o.getOrder()));
+                        p.add(changeUiOrderOfSong(userId, playlistId, o.getSongId(), o.getOrder()));
                   }
             } catch (SQLException e) {
                   connection.rollback();
