@@ -28,11 +28,6 @@ public class PlaylistDao {
                         "SET ps.ui_order = ?" +
                         "WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;";
 
-      private static final String getOwner = 
-                        "select user_id" + 
-                        "from playlist" +
-                        "where id = ?";
-
       private final Connection connection;
 
       public PlaylistDao(Connection connect) {
@@ -186,29 +181,5 @@ public class PlaylistDao {
                         statement.close();
                   }
             }
-      }
-
-      public boolean isUserOwnerOf( int userId, int playlistId ) {
-            PreparedStatement query = null;
-
-            try {
-
-                  query = connection.prepareStatement(getOwner);
-                  query.setInt(1, playlistId);
-                  ResultSet res = query.executeQuery();
-
-                  return res.getInt("user_id") == userId;
-            } catch (SQLException e) {
-                  try {
-                        if ( query != null ) {
-                              query.close();
-                        }
-                  }catch (Exception nested) {
-                        System.out.println("nested error in close of statement:" + nested.getMessage());
-                        nested.printStackTrace();
-                  }
-            }
-
-            return false;
       }
 }

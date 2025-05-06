@@ -33,14 +33,9 @@ public class Reorder extends PlayListBaseServlet {
                   res.sendError(HttpServletResponse.SC_BAD_REQUEST,"invalid playlist id");
                   return;
             }
-
-            if (!service.userHasPlayList(playlistId, ctx.getUserId())) {
-                  res.sendError(HttpServletResponse.SC_BAD_REQUEST,"invalid playlist id");
-                  return;
-            }
-
+            
             try {
-                  service.reorder( playlistId,stream);
+                  service.reorder(ctx.getUserId(), playlistId, stream);
             } catch(Exception e) {
                   res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,"Error in crating the playlist");
                   System.out.println(e.getMessage());
