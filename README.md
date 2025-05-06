@@ -9,22 +9,22 @@
             <th>asignee</th>
       </tr>
       <tr>
-            <td><input type="checkbox"/></td>
+            <td></td>
             <td>user</td>
             <td>Alessandro</td>
       </tr>
       <tr>
-            <td><input type="checkbox"/></td>
+            <td></td>
             <td>songs</td>
             <td>Alessandro</td>
       </tr>
       <tr>
-            <td><input type="checkbox" checked disabled/></td>
+            <td>✔︎</td>
             <td>playlist</td>
             <td>Andrea</td>
       </tr>
       <tr>
-            <td><input type="checkbox" checked disabled/></td>
+            <td>✔︎</td>
             <td>fs service</td>
             <td>Andrea</td>
       </tr>
