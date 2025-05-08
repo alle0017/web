@@ -18,4 +18,8 @@ public class RequestContext {
             session.setAttribute("userId", id);
             return this;
       }
+
+      public boolean hasUserId() {
+            return session.getAttribute("userId") != null;
+      }
 }
