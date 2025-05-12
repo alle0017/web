@@ -1,6 +1,9 @@
 CREATE DATABASE  IF NOT EXISTS `tiw` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `tiw`;
 
+/*CREATE ROLE 'user'
+SET DEFAULT ROLE ALL TO 'user'@'%',*/
+
 create table `users` (
       `username` varchar(15) not null,
       `password` varchar(15) not null,
@@ -37,7 +40,7 @@ create table `song` (
       constraint `song_user_ref`
       foreign key (`user_id`) 
             references `users`(`id`)
-            on delete cascade,
+            on delete cascade
             on update cascade
 ) ENGINE=InnoDB AUTO_INCREMENT=111 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -97,5 +100,5 @@ insert into `genre_type` (name) values ('Ska');
 insert into `genre_type` (name) values ('Grunge');
 insert into `genre_type` (name) values ('Funk');
 
-revoke ALL on tiw.genre_type from 'user'@'%';
-grant select on tiw.genre_type to 'user'@'%';
+/*revoke ALL on tiw.genre_type from 'user'@'%';
+grant select on tiw.genre_type to 'user'@'%';*/
