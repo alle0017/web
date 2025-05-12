@@ -1,0 +1,125 @@
+:root {
+      --color: #191919;
+      --background: #e9e9e9;
+      --background-secondary: #c9c9c9;
+      --primary: #8ed597;
+      --font: monospace;
+      --radius: 5px;
+}
+
+@media (prefers-color-scheme: dark) {
+      :root {
+            --color: #eaeaea;
+            --background: #222222;
+            --background-secondary: #454545;
+
+            --primary: #6aa872;
+      }
+}
+* {
+      color: var(--color);
+      font-family: var(--font);
+}
+
+body {
+      background-color: var(--background);
+}
+
+.card {
+      width: 30%;
+      height: 90%;
+      min-width: 100px;
+      max-width: 300px;
+      min-height: 150px;
+      max-width: 300px;
+      background-color: var(--primary);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+}
+
+.card-title {
+      flex-basis: 100%;
+      display: block;
+      font-weight: bolder;
+      font-size: 18px;
+      height: calc(18px + 4%);
+      padding-top: 2%;
+      width: 100%;
+      min-width: 100%;
+      text-align: center;
+      text-transform: uppercase;
+}
+.card-content {
+      width: 100%;
+      height: 100%;
+      min-height: max-content;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+}
+
+input[type="text"] {
+      background-color: var(--background-secondary);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 16px;
+      padding: 5px;
+      width: 350px;
+}
+
+input[type="text"]:focus {
+      outline: none;
+}
+
+ul.navbar {
+      list-style-type: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      margin: 0;
+      padding: 1%;
+}
+ul.navbar > li {
+      padding: 10px;
+      font-size: 18px;
+      text-transform: uppercase;
+      width: 150px;
+}
+ul.navbar > li:hover {
+      background-color: var(--primary);
+      cursor: pointer;
+}
+ul.navbar > li.active {
+      border-bottom: 3px solid var(--primary);
+}
+
+ul.navbar.horizontal > li {
+      float: left;
+      display: inline;
+}
+
+button {
+      border: none;
+      border-radius: var(--radius);
+      padding: 10px;
+      width: 150px;
+      background-color: var(--primary);
+      font-size: 18px;
+      text-transform: uppercase;
+}
+
+button:hover {
+      filter: brightness(80%);     
+}
+
+button:active {
+      filter: brightness(60%);
+}
+
+.song-cover {
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+}
