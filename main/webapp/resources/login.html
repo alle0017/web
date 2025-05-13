@@ -5,15 +5,21 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Document</title>
       <link rel="stylesheet" href="../style.css"/>
+      <link rel="icon" type="image/x-icon" href="logo.png">
 </head>
 <body>
       <form class="card form" action="/login" method="post">
             <div class="card-title">
                   login
             </div>
-            <input type="text" id="username" name="username" placeholder="username"/>
-            <input type="password" id="password" name="password" placeholder="password"/>
-            <button class="bg-color" type="submit">hello</button>
+
+            <img src="logo.png" width="200"/>
+
+            <div class="card-content" style="display: grid; height: 300px">
+                  <input type="text" id="username" class="row" name="username" placeholder="username"/>
+                  <input type="password" id="password" class="row" name="password" placeholder="password"/>
+                  <button class="bg-color" class="row" type="submit">send</button>
+            </div>
       </form>
 </body>
 </html>
