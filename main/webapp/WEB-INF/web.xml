@@ -26,9 +26,15 @@
         <servlet-name>default</servlet-name>
         <url-pattern>/uploads/*</url-pattern>  <!-- Mapping static files under /uploads -->
     </servlet-mapping>
-    
+    <servlet>
+        <servlet-name>Login</servlet-name>
+        <servlet-class>com.webapp.Controller.Pages.Login</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Login</servlet-name>
+        <url-pattern>/Login</url-pattern>  <!-- Mapping Login servlet -->
+    </servlet-mapping>
     <welcome-file-list>
-    	<welcome-file>index.jsp</welcome-file>
-    </welcome-file-list>
-
+		<welcome-file>Login</welcome-file>
+	</welcome-file-list>
 </web-app>
