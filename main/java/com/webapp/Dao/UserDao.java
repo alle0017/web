@@ -1,6 +1,5 @@
 package com.webapp.Dao;
 
-import jakarta.servlet.annotation.WebServlet;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -8,10 +7,6 @@ import java.sql.SQLException;
 
 import com.webapp.Beans.User;
 
-/**
- * Servlet implementation class UserDAO
- */
-@WebServlet("/UserDAO")
 public class UserDao{
 	private static final String autenticate = 
 			"SELECT username, password, id" +
