@@ -33,5 +33,17 @@ public class AuthService {
 		return user;
 	}
 	
+	public User register(String username, String password) throws DataBaseProcessingException{
+		User user = null;
+		UserDao userDao = new UserDao(connection);
+		try {
+			user= userDao.register(username, password);
+		}
+		catch (SQLException e){
+			throw new DataBaseProcessingException();
+		}
+		return user;
+	}
+	
 
 }

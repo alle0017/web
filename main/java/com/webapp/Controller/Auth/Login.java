@@ -9,6 +9,10 @@ import com.webapp.Beans.User;
 import com.webapp.Exceptions.AutenticationFailedException;
 import com.webapp.Exceptions.DataBaseProcessingException;
 
+/*
+ * TODO:
+ * - add existing page to successful forward
+ */
 @WebServlet("/auth/login")
 public class Login extends AuthBaseServlet {
 	private static final long serialVersionUID = 1L;
@@ -17,15 +21,11 @@ public class Login extends AuthBaseServlet {
         super();
     }
 
+    @Override
     public void init() throws ServletException{
     	super.init();
     }
     
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
-	}
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
@@ -40,6 +40,9 @@ public class Login extends AuthBaseServlet {
 				
 				//if successful uses tokenService to create a new token
 				tokenService.createToken(response, u.getId());
+				
+				//forward to playlist page
+				request.getRequestDispatcher("app/playlistEditor").forward(request,response);
 			}
 			
 			catch (DataBaseProcessingException e){
