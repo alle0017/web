@@ -5,7 +5,9 @@ import jakarta.servlet.http.*;
 import java.sql.*;
 
 public abstract class DataBaseServlet extends HttpServlet {
-      private Connection connection;
+      private static final long serialVersionUID = 1L;
+      
+	private Connection connection;
 	
 	public void init() throws ServletException {
 		try {
