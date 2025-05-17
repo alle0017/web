@@ -16,7 +16,7 @@
     </context-param>
     <context-param>
     	<param-name>dbURL</param-name>
-    	<param-value>jdbc:mysql://localhost:3306/db</param-value>
+    	<param-value>jdbc:mysql://localhost:3306/tiw</param-value>
     </context-param>
     <context-param>
     	<param-name>dbDriver</param-name>
