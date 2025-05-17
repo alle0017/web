@@ -19,11 +19,11 @@ public class Login extends HttpServlet {
             Map<String, String> params = new HashMap<>();
             String error = request.getParameter("error");
 
-            System.out.println("called");
-
             if (error != null) {
                   params.put("error", error);
             }
+
+            params.put("type", "login");
 
             TemplateService
                         .instance(getServletContext())
