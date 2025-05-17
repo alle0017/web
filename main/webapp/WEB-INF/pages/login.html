@@ -8,14 +8,12 @@
       <link rel="icon" type="image/x-icon" th::href="@{/resources/logo.png}">
 </head>
 <body>
-      <form class="card form" action="/auth/login" method="post">
+      <form class="card form" action="#" th:action="@{/auth/login}" method="post">
             <div class="card-title">
                   login
             </div>
-            <div th::if="${error}" class="error" th::text="${error}">
-                  Default error message
-            </div>
-            <img src="../../resources/logo.png" th::src="@{/resources/logo.png}" width="200"/>
+            <div th:if="${error}" class="error" th:text="${error}"></div>
+            <img th:src="@{/resources/logo.png}" width="200"/>
 
             <div class="card-content" style="display: grid; height: 300px">
                   <input type="text" id="username" class="row" name="username" placeholder="username"/>
