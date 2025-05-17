@@ -10,40 +10,39 @@ import com.webapp.Exceptions.DataBaseProcessingException;
 
 public class AuthService {
 	private final Connection connection;
-	
+
 	public AuthService(Connection connection) {
 		this.connection = connection;
 	}
-	
-	public User autenticate(String username, String password) throws AutenticationFailedException, DataBaseProcessingException{
+
+	public User autenticate(String username, String password)
+			throws AutenticationFailedException, DataBaseProcessingException {
 		User user = null;
 		UserDao userDao = new UserDao(connection);
-		
+
 		try {
 			user = userDao.login(username, password);
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new DataBaseProcessingException(e);
 		}
-		
-		catch (SQLException e) {
-			throw new DataBaseProcessingException();
-		}
-		
-		if(user == null) {
+
+		if (user == null) {
 			throw new AutenticationFailedException();
 		}
 		return user;
 	}
-	
-	public User register(String username, String password) throws DataBaseProcessingException{
+
+	public User register(String username, String password) throws DataBaseProcessingException {
 		User user = null;
 		UserDao userDao = new UserDao(connection);
 		try {
-			user= userDao.register(username, password);
-		}
-		catch (SQLException e){
-			throw new DataBaseProcessingException();
+			user = userDao.register(username, password);
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new DataBaseProcessingException(e);
 		}
 		return user;
 	}
-	
 
 }

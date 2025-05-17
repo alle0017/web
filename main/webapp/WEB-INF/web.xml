@@ -5,22 +5,13 @@
          version="4.0">
 
     <display-name>Thymeleaf MySQL App</display-name>
-    
-    <context-param>
-    	<param-name>dbUser</param-name>
-    	<param-value>root</param-value>
-    </context-param>
-    <context-param>
-    	<param-name>dbPw</param-name>
-    	<param-value>FlyingLotus42</param-value>	<!-- Personal password!!! -->
-    </context-param>
     <context-param>
     	<param-name>dbURL</param-name>
-    	<param-value>jdbc:mysql://localhost:3306/tiw</param-value>
+    	<param-value>jdbc:sqlite:/Users/andrea/Desktop/web/tiw</param-value>
     </context-param>
     <context-param>
     	<param-name>dbDriver</param-name>
-    	<param-value>com.mysql.cj.jdbc.Driver</param-value>
+    	<param-value>org.sqlite.JDBC</param-value>
     </context-param>
     
     <!--	Parte di xml tolta rispetto all'originale

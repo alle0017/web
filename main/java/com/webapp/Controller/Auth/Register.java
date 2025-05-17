@@ -43,7 +43,7 @@ public class Register extends AuthBaseServlet {
 				request.getRequestDispatcher("app/playlistEditor").forward(request, response);
 			} catch (DataBaseProcessingException e) {
 				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-						"Internal database processing error");
+						"Internal database processing error" + e.getMessage());
 			}
 		}
 

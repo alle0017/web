@@ -1,4 +1,5 @@
 package com.webapp.Dao;
+
 import java.sql.*;
 import java.util.*;
 
@@ -6,27 +7,24 @@ import com.webapp.Beans.*;
 
 public class PlaylistDao {
       private static final String create = "insert into playlist (name,user_id) values(?,?)";
-      private static final String insertSong = 
-                        "insert into playlist_song (song_id,playlist_id,ui_order)" + 
-                        "select ?,playlist_id,?" +
-                        "from playlist as p" + 
-                        "where ? = name";
-      private static final String listPlaylist = 
-                        "select p.name,p.id" + 
-                        "from playlist as p" +
-                        "where p.user_id = ?";
+      private static final String insertSong = "insert into playlist_song (song_id,playlist_id,ui_order)" +
+                  "select ?,playlist_id,?\n" +
+                  "from playlist as p\n" +
+                  "where ? = name\n";
+      private static final String listPlaylist = "select p.name,p.id\n" +
+                  "from playlist as p\n" +
+                  "where p.user_id = ?";
 
-      private static final String listSongs = 
-                        "select s.name,s.audio_path,s.cover" + 
-                        "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = p.id" + 
-                        "where ? = ps.playlist_id and p.user_id = ?" + 
-                        "order by ps.ui_order asc";
+      private static final String listSongs = "select s.name,s.audio_path,s.cover\n" +
+                  "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = p.id\n"
+                  +
+                  "where ? = ps.playlist_id and p.user_id = ?\n" +
+                  "order by ps.ui_order asc";
 
-      private static final String updateSongOrder = 
-                        "UPDATE playlist_song ps" +
-                        "JOIN playlist p ON ps.playlist_id = p.id"  +
-                        "SET ps.ui_order = ?" +
-                        "WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;";
+      private static final String updateSongOrder = "UPDATE playlist_song ps\n" +
+                  "JOIN playlist p ON ps.playlist_id = p.id\n" +
+                  "SET ps.ui_order = ?\n" +
+                  "WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;";
 
       private final Connection connection;
 
@@ -34,7 +32,7 @@ public class PlaylistDao {
             this.connection = connect;
       }
 
-      private PreparedStatement createPlaylist(int userId, String name)  throws SQLException {
+      private PreparedStatement createPlaylist(int userId, String name) throws SQLException {
             PreparedStatement query;
 
             query = connection.prepareStatement(create);
@@ -55,7 +53,8 @@ public class PlaylistDao {
             return query;
       }
 
-      private PreparedStatement changeUiOrderOfSong( int userId, int playlistId, int songId, int uiOrder ) throws SQLException {
+      private PreparedStatement changeUiOrderOfSong(int userId, int playlistId, int songId, int uiOrder)
+                  throws SQLException {
             PreparedStatement query;
 
             query = connection.prepareStatement(updateSongOrder);
@@ -68,17 +67,17 @@ public class PlaylistDao {
             return query;
       }
 
-      public void createPlaylistWithSongs( int userId, String name, List<Song> songs ) throws SQLException {
+      public void createPlaylistWithSongs(int userId, String name, List<Song> songs) throws SQLException {
             List<PreparedStatement> p = new ArrayList<>();
 
             try {
                   connection.setAutoCommit(false);
 
-                  p.add( createPlaylist(userId, name) );
+                  p.add(createPlaylist(userId, name));
 
-                  songs.sort((s1,s2) -> s1.getPublication().compareTo(s2.getPublication()));
+                  songs.sort((s1, s2) -> s1.getPublication().compareTo(s2.getPublication()));
 
-                  for ( int i = 0; i < songs.size(); i++ ) {
+                  for (int i = 0; i < songs.size(); i++) {
                         Song song = songs.get(i);
 
                         p.add(addSongToPlaylist(name, song.getId(), i));
@@ -87,16 +86,17 @@ public class PlaylistDao {
                   connection.commit();
             } catch (SQLException e) {
                   connection.rollback();
+                  e.printStackTrace();
             } finally {
-			connection.setAutoCommit(true);
+                  connection.setAutoCommit(true);
 
-                  for ( PreparedStatement statement: p ) {
+                  for (PreparedStatement statement : p) {
                         statement.close();
                   }
             }
       }
 
-      public List<Playlist> listAllPlaylists( int userId ) {
+      public List<Playlist> listAllPlaylists(int userId) {
             PreparedStatement query = null;
             List<Playlist> found = new ArrayList<>();
 
@@ -110,17 +110,18 @@ public class PlaylistDao {
                         Playlist playlist = new Playlist();
 
                         playlist
-                        .setId(res.getInt("id"))
-                        .setName(res.getString("name"));
+                                    .setId(res.getInt("id"))
+                                    .setName(res.getString("name"));
 
                         found.add(playlist);
                   }
             } catch (SQLException e) {
+                  e.printStackTrace();
                   try {
-                        if ( query != null ) {
+                        if (query != null) {
                               query.close();
                         }
-                  }catch (Exception nested) {
+                  } catch (Exception nested) {
                         System.out.println("nested error in close of statement:" + nested.getMessage());
                         nested.printStackTrace();
                   }
@@ -129,7 +130,7 @@ public class PlaylistDao {
             return found;
       }
 
-      public List<Song> getSongsForPlaylist( int userId, int playlistId ) {
+      public List<Song> getSongsForPlaylist(int userId, int playlistId) {
             PreparedStatement query = null;
             List<Song> found = new ArrayList<>();
 
@@ -144,18 +145,19 @@ public class PlaylistDao {
                         Song song = new Song();
 
                         song
-                        .setAudioPath(res.getString("audio_path"))
-                        .setCover(res.getString("cover"))
-                        .setName(res.getString("name"));
+                                    .setAudioPath(res.getString("audio_path"))
+                                    .setCover(res.getString("cover"))
+                                    .setName(res.getString("name"));
 
                         found.add(song);
                   }
             } catch (SQLException e) {
+                  e.printStackTrace();
                   try {
-                        if ( query != null ) {
+                        if (query != null) {
                               query.close();
                         }
-                  }catch (Exception nested) {
+                  } catch (Exception nested) {
                         System.out.println("nested error in close of statement:" + nested.getMessage());
                         nested.printStackTrace();
                   }
@@ -164,20 +166,21 @@ public class PlaylistDao {
             return found;
       }
 
-      public void changeUiOrder( int userId, int playlistId, List<Order> changes ) throws SQLException {
+      public void changeUiOrder(int userId, int playlistId, List<Order> changes) throws SQLException {
             List<PreparedStatement> p = new ArrayList<>();
 
             try {
                   connection.setAutoCommit(false);
-                  for ( Order o: changes ) {
+                  for (Order o : changes) {
                         p.add(changeUiOrderOfSong(userId, playlistId, o.getSongId(), o.getOrder()));
                   }
             } catch (SQLException e) {
+                  e.printStackTrace();
                   connection.rollback();
             } finally {
-			connection.setAutoCommit(true);
+                  connection.setAutoCommit(true);
 
-                  for ( PreparedStatement statement: p ) {
+                  for (PreparedStatement statement : p) {
                         statement.close();
                   }
             }
