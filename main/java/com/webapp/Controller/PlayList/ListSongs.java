@@ -1,32 +1,76 @@
 package com.webapp.Controller.PlayList;
 
 import java.io.IOException;
+import java.util.*;
 
 import com.webapp.Beans.RequestContext;
+import com.webapp.Beans.Song;
+import com.webapp.Services.TemplateService;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
-@WebServlet("/list-playlist-song")
+@WebServlet("/app/list-playlist-song")
 public class ListSongs extends PlayListBaseServlet {
+
+      private static final String playlistPath = "playlist";
+
       @Override
       protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
             RequestContext ctx = new RequestContext(req);
             Integer playlistId = -1;
 
             if (req.getParameter("playlistId") == null) {
-                  res.sendError(HttpServletResponse.SC_BAD_REQUEST,"invalid playlist id");
-                  return;
-            }
-            
-            try {
-                  playlistId = Integer.parseInt(req.getParameter("playlistId"));
-            } catch (Exception e) {
-                  res.sendError(HttpServletResponse.SC_BAD_REQUEST,"invalid playlist id");
+                  res.sendError(HttpServletResponse.SC_BAD_REQUEST, "invalid playlist id");
                   return;
             }
 
-            req.setAttribute("songs", service.getSongs(ctx.getUserId(),playlistId));
+            try {
+                  playlistId = Integer.parseInt(req.getParameter("playlistId"));
+            } catch (Exception e) {
+                  res.sendError(HttpServletResponse.SC_BAD_REQUEST, "invalid playlist id");
+                  return;
+            }
+
+            Integer index = 0;
+            List<Song> songs = service.getSongs(ctx.getUserId(), playlistId);
+            Song current = null;
+
+            if (req.getParameter("index") != null) {
+                  try {
+                        index = Integer.parseInt(req.getParameter("index"));
+
+                        if (index < 0 || index * 5 >= songs.size()) {
+                              index = 0;
+                        }
+
+                  } catch (Exception e) {
+                        e.printStackTrace();
+                        index = 0;
+                  }
+            }
+
+            if (req.getParameter("current") != null) {
+                  try {
+                        Integer idx = Integer.parseInt(req.getParameter("current"));
+
+                        if (idx >= 0 && idx * 5 < songs.size()) {
+                              current = songs.get(idx);
+                        }
+
+                  } catch (Exception e) {
+                        e.printStackTrace();
+                        current = null;
+                  }
+            }
+
+            Map<String, Object> params = new HashMap<>();
+
+            params.put("songs", songs);
+            params.put("index", index);
+            params.put("current", current);
+
+            TemplateService.instance(getServletContext()).render(playlistPath, req, res, params);
       }
 }

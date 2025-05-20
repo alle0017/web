@@ -40,7 +40,7 @@ public class TemplateService {
       }
 
       public TemplateService render(String path, HttpServletRequest req, HttpServletResponse res,
-                  Map<String, String> params)
+                  Map<String, Object> params)
                   throws IOException {
             WebContext ctx = new WebContext(app.buildExchange(req, res), req.getLocale());
             // Set response encoding

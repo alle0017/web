@@ -16,7 +16,7 @@ public class Login extends HttpServlet {
 
       protected void doGet(HttpServletRequest request, HttpServletResponse response)
                   throws ServletException, IOException {
-            Map<String, String> params = new HashMap<>();
+            Map<String, Object> params = new HashMap<>();
             String error = request.getParameter("error");
 
             if (error != null) {

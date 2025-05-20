@@ -16,7 +16,8 @@
                         "Playlist title"
                   </div>
                   <div class="card-content" style="display: flex; gap: 10px;">
-                        <a class="button-anchor" th:if="${index > 0}" th:href="@{/playlist-get?idx=${index - 1}}"
+                        <a class="button-anchor" th:if="${index > 0}"
+                              th:href="@{/app/list-playlist-song?index=${index - 1},current=${songs.indexOf(current)}}"
                               title="previous group">
                               <img src="../../resources/icons/previous.svg" width="32" />
                         </a>
@@ -25,6 +26,7 @@
                                     <div
                                           th:each="song : ${songs.subList(index*5, songs.size() > index*5 + 5 ? index*5 + 5 : songs.size())}">
                                           <a class="card" style="padding: 10px;" th:title="reproduce ${song.title}"
+                                                th:href="@{/app/list-playlist-song?index=${index},current=${songs.indexOf(song)}}"
                                                 title="reproduce this song">
                                                 <div class="card-title" th:text="${song.title}">Song Title</div>
                                                 <div class="card-content">
@@ -35,7 +37,8 @@
                                     </div>
                               </div>
                         </div>
-                        <a class="button-anchor" th:href="@{/playlist-get?idx=${index + 1}}"
+                        <a class="button-anchor"
+                              th:href="@{/app/list-playlist-song?index=${index + 1},current=${songs.indexOf(current)}}"
                               th:if="${(index*5 + 5) < songs.size()}" title="next group">
                               <img src="../../resources/icons/next.svg" width="32" />
                         </a>
