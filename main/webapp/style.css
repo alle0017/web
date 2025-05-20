@@ -99,7 +99,7 @@ ul.navbar.horizontal > li {
       display: inline;
 }
 
-button {
+button, .button-anchor {
       border: none;
       border-radius: var(--radius);
       padding: 10px;
@@ -107,8 +107,12 @@ button {
       font-size: 18px;
       text-transform: uppercase;
 }
-
-button {
+.button-anchor {
+      max-width: 64px; 
+      display: flex; 
+      align-content: center;
+}
+button, .button-anchor {
       background-color: var(--primary);
 }
 
@@ -116,11 +120,14 @@ button {
       background-color: var(--background-secondary);
 }
 
-button:hover {
+.bg-primary {
+      background-color: var(--background);
+}
+button:hover, .button-anchor:hover {
       filter: brightness(80%);     
 }
 
-button:active {
+button:active, .button-anchor:active {
       filter: brightness(60%);
 }
 
@@ -145,4 +152,13 @@ button:active {
 
 .form > .card-title {
       font-size: 25px;
+}
+
+.carousel {
+      margin-top: 25%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      gap: 50px; 
+      height: 100%;
 }
