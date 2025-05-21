@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Document</title>
+      <link rel="stylesheet" type="text/css" media="all" href="../style.css" th:href="@{/style.css}" />
+      <link rel="icon" type="image/x-icon" th:href="@{/resources/logo.png}">
+</head>
+
+<body>
+      <form class="card form" th:action="@{/app/create-playlist}" method="post">
+            <div class="card-title">
+                  <span>create a playlist</span>
+            </div>
+            <div th:if="${error}" class="error" th:text="${error}"></div>
+            <div class="card-content" style="display: grid; height: 300px">
+                  <input type="text" id="playlistName" class="row" name="playlistName"
+                        placeholder="insert here the playlist name" />
+                  <button class="bg-color row" type="submit">send</button>
+            </div>
+      </form>
+</body>
+
+</html>

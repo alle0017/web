@@ -1,10 +1,13 @@
 package com.webapp.Controller.PlayList;
 
 import java.io.IOException;
+import java.sql.Connection;
 import java.util.*;
 
 import com.webapp.Beans.RequestContext;
 import com.webapp.Beans.Song;
+import com.webapp.Controller.DataBaseServlet;
+import com.webapp.Services.PlayListService;
 import com.webapp.Services.TemplateService;
 
 import jakarta.servlet.*;
@@ -12,7 +15,7 @@ import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
 @WebServlet("/app/list-playlist-song")
-public class ListSongs extends PlayListBaseServlet {
+public class ListSongs extends DataBaseServlet {
 
       private static final String playlistPath = "playlist";
 
@@ -34,8 +37,11 @@ public class ListSongs extends PlayListBaseServlet {
             }
 
             Integer index = 0;
-            List<Song> songs = service.getSongs(ctx.getUserId(), playlistId);
+            Connection connection = getConnection();
+            List<Song> songs = new PlayListService(connection).getSongs(ctx.getUserId(), playlistId);
             Song current = null;
+
+            releaseConnection(connection);
 
             if (req.getParameter("index") != null) {
                   try {
