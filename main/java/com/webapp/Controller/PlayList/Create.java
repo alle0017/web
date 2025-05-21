@@ -6,12 +6,14 @@ import jakarta.servlet.http.*;
 
 import java.io.*;
 import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.webapp.Beans.RequestContext;
 import com.webapp.Controller.DataBaseServlet;
 import com.webapp.Services.PlayListService;
 
-@WebServlet("/create-playlist")
+@WebServlet("/app/create-playlist")
 @MultipartConfig
 public class Create extends DataBaseServlet {
 
@@ -19,10 +21,10 @@ public class Create extends DataBaseServlet {
       protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
             RequestContext ctx = new RequestContext(req);
-            InputStream stream = req.getInputStream();
             String playlistName = req.getParameter("playlistName");
+            String[] songs = req.getParameterValues("songs");
 
-            if (stream == null) {
+            if (songs == null) {
                   res.sendError(HttpServletResponse.SC_BAD_REQUEST, "invalid list of songs");
                   return;
             }
@@ -34,7 +36,13 @@ public class Create extends DataBaseServlet {
 
             Connection connection = getConnection();
             try {
-                  new PlayListService(connection).create(ctx.getUserId(), playlistName, req.getInputStream());
+                  List<Integer> songIds = new ArrayList<>();
+
+                  for (int i = 0; i < songs.length; i++) {
+                        songIds.add(Integer.parseInt(songs[i]));
+                  }
+
+                  new PlayListService(connection).create(ctx.getUserId(), playlistName, songIds);
             } catch (Exception e) {
                   res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error in crating the playlist");
             } finally {

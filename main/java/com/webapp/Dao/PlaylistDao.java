@@ -42,23 +42,23 @@ public class PlaylistDao {
             return query;
       }
 
-      private PreparedStatement addSongToPlaylist(String playlist, int songId, int uiOrder) throws SQLException {
+      private PreparedStatement addSongToPlaylist(String playlist, int songId, long uiOrder) throws SQLException {
             PreparedStatement query;
 
             query = connection.prepareStatement(insertSong);
             query.setInt(1, songId);
-            query.setInt(2, uiOrder);
+            query.setLong(2, uiOrder);
             query.setString(3, playlist);
             query.executeUpdate();
             return query;
       }
 
-      private PreparedStatement changeUiOrderOfSong(int userId, int playlistId, int songId, int uiOrder)
+      private PreparedStatement changeUiOrderOfSong(int userId, int playlistId, int songId, long uiOrder)
                   throws SQLException {
             PreparedStatement query;
 
             query = connection.prepareStatement(updateSongOrder);
-            query.setInt(1, uiOrder);
+            query.setLong(1, uiOrder);
             query.setInt(2, songId);
             query.setInt(3, playlistId);
             query.setInt(4, userId);
@@ -166,14 +166,19 @@ public class PlaylistDao {
             return found;
       }
 
-      public void changeUiOrder(int userId, int playlistId, List<Order> changes) throws SQLException {
+      public void changeUiOrder(int userId, int playlistId, List<Integer> songs) throws SQLException {
             List<PreparedStatement> p = new ArrayList<>();
 
             try {
                   connection.setAutoCommit(false);
-                  for (Order o : changes) {
-                        p.add(changeUiOrderOfSong(userId, playlistId, o.getSongId(), o.getOrder()));
+
+                  for (int i = 0; i < songs.size(); i++) {
+                        PreparedStatement query = changeUiOrderOfSong(userId, playlistId, songs.get(i), i);
+                        p.add(query);
+                        query.executeUpdate();
                   }
+
+                  connection.commit();
             } catch (SQLException e) {
                   e.printStackTrace();
                   connection.rollback();
@@ -184,5 +189,70 @@ public class PlaylistDao {
                         statement.close();
                   }
             }
+      }
+
+      public void addSongsToPlaylist(int userId, String name, List<Integer> songs) throws SQLException {
+            List<PreparedStatement> toClose = new ArrayList<>();
+
+            try {
+                  List<PreparedStatement> p = new ArrayList<>();
+
+                  connection.setAutoCommit(false);
+
+                  PreparedStatement check = connection
+                              .prepareStatement("SELECT id FROM playlists WHERE name = ? AND user_id = ?");
+                  check.setString(1, name);
+                  check.setInt(2, userId);
+                  toClose.add(check);
+
+                  if (!check.executeQuery().next()) {
+                        PreparedStatement createStatement = connection
+                                    .prepareStatement(create);
+                        createStatement.setString(1, name);
+                        createStatement.setInt(2, userId);
+                        p.add(createStatement);
+                  }
+
+                  for (int i = 0; i < songs.size(); i++) {
+                        Integer id = songs.get(i);
+                        PreparedStatement checkSong = connection
+                                    .prepareStatement("SELECT id,publication FROM songs WHERE id = ? AND user_id = ?");
+
+                        checkSong.setInt(1, id);
+                        checkSong.setInt(2, userId);
+
+                        toClose.add(checkSong);
+
+                        ResultSet res = checkSong.executeQuery();
+
+                        if (res.next()) {
+                              res.getDate("publication").toInstant().toEpochMilli();
+                              p.add(
+                                          addSongToPlaylist(
+                                                      name,
+                                                      id,
+                                                      res.getDate("publication")
+                                                                  .toInstant()
+                                                                  .toEpochMilli()));
+                        }
+                  }
+
+                  for (PreparedStatement update : p) {
+                        update.executeUpdate();
+                        toClose.add(update);
+                  }
+
+                  connection.commit();
+            } catch (SQLException e) {
+                  e.printStackTrace();
+                  connection.rollback();
+            } finally {
+                  connection.setAutoCommit(true);
+
+                  for (PreparedStatement statement : toClose) {
+                        statement.close();
+                  }
+            }
+
       }
 }

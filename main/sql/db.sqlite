@@ -72,3 +72,4 @@ INSERT INTO genre_type (name) VALUES
 ('Ska'),
 ('Grunge'),
 ('Funk');
+
