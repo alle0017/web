@@ -10,7 +10,9 @@ import jakarta.servlet.annotation.*;
 
 @WebServlet("/list-playlists")
 public class ListPlaylists extends PlayListBaseServlet {
-      @Override
+      private static final long serialVersionUID = 1L;
+
+	@Override
       protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
             RequestContext ctx = new RequestContext(req);
 
