@@ -2,10 +2,13 @@ package com.webapp.Controller.PlayList;
 
 import java.io.IOException;
 import java.sql.Connection;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.webapp.Beans.RequestContext;
 import com.webapp.Controller.DataBaseServlet;
 import com.webapp.Services.PlayListService;
+import com.webapp.Services.TemplateService;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -13,12 +16,18 @@ import jakarta.servlet.annotation.*;
 
 @WebServlet("/app/home")
 public class ListPlaylists extends DataBaseServlet {
+      private static final String homePath = "home";
+
       @Override
-      protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+      protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
             RequestContext ctx = new RequestContext(req);
             Connection connection = getConnection();
+            Map<String, Object> params = new HashMap<>();
 
-            req.setAttribute("playlists", new PlayListService(connection).list(ctx.getUserId()));
+            params.put("playlists", new PlayListService(connection).list(ctx.getUserId()));
+
+            TemplateService.instance(getServletContext()).render(homePath, req, res, params);
+
             releaseConnection(connection);
       }
 }
