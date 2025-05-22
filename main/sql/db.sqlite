@@ -73,3 +73,5 @@ INSERT INTO genre_type (name) VALUES
 ('Grunge'),
 ('Funk');
 
+ALTER TABLE playlist ADD date DATE NOT NULL;
+
