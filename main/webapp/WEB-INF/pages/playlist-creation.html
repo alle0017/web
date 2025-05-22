@@ -5,22 +5,44 @@
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Document</title>
-      <link rel="stylesheet" type="text/css" media="all" href="../style.css" th:href="@{/style.css}" />
+      <link rel="stylesheet" type="text/css" media="all" href="../../style.css" th:href="@{/style.css}" />
       <link rel="icon" type="image/x-icon" th:href="@{/resources/logo.png}">
 </head>
 
 <body>
-      <form class="card form" th:action="@{/app/create-playlist}" method="post">
-            <div class="card-title">
-                  <span>create a playlist</span>
-            </div>
-            <div th:if="${error}" class="error" th:text="${error}"></div>
-            <div class="card-content" style="display: grid; height: 300px">
-                  <input type="text" id="playlistName" class="row" name="playlistName"
-                        placeholder="insert here the playlist name" />
-                  <button class="bg-color row" type="submit">send</button>
-            </div>
-      </form>
+      <ul class="navbar horizontal">
+            <li>
+                  <a href="./login.html" th:href="@{/app/home}">home</a>
+            </li>
+            <li class="active">
+                  create playlist
+            </li>
+            <li>
+                  <a href="./login.html" th:href="@{/app/}">new song</a>
+            </li>
+            <li>
+                  <a href="./login.html" th:href="@{/app/logout}">logout</a>
+            </li>
+      </ul>
+      <center>
+            <form th:action="@{/app/create-playlist}" method="post">
+                  <div class="card" style="min-width: max-content;">
+                        <div class="card-title">
+                              <span>create a playlist</span>
+                        </div>
+                        <div th:if="${error}" class="error" th:text="${error}"></div>
+                        <div class="card-content" style="display: grid; height: 300px">
+                              <input type="text" id="playlistName" class="row" name="playlistName"
+                                    placeholder="insert here the playlist name" />
+                              <button class="bg-color row" type="submit">create</button>
+                        </div>
+                  </div>
+                  <div style="overflow-y: scroll; max-height: 400px; margin-top: 30px;">
+                        <div th:replace="~{fragments/songs-list :: list(songs=${songs})}">
+                        </div>
+                  </div>
+            </form>
+      </center>
 </body>
 
 </html>
