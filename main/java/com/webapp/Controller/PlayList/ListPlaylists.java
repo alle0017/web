@@ -11,7 +11,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
-@WebServlet("/app/list-playlists")
+@WebServlet("/app/home")
 public class ListPlaylists extends DataBaseServlet {
       @Override
       protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

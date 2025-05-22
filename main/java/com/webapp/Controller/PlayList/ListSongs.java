@@ -73,6 +73,7 @@ public class ListSongs extends DataBaseServlet {
 
             Map<String, Object> params = new HashMap<>();
 
+            params.put("playlistId", playlistId);
             params.put("songs", songs);
             params.put("index", index);
             params.put("current", current);

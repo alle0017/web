@@ -1,17 +1,20 @@
 package com.webapp.Dao;
 
 import java.sql.*;
-import java.util.*;
+import java.sql.Date;
+import java.time.Instant;
+import java.util.List;
+import java.util.ArrayList;
 
 import com.webapp.Beans.*;
 
 public class PlaylistDao {
-      private static final String create = "insert into playlist (name,user_id) values(?,?)";
+      private static final String create = "insert into playlist (name,user_id,date) values(?,?,?)";
       private static final String insertSong = "insert into playlist_song (song_id,playlist_id,ui_order)" +
                   "select ?,playlist_id,?\n" +
                   "from playlist as p\n" +
                   "where ? = name\n";
-      private static final String listPlaylist = "select p.name,p.id\n" +
+      private static final String listPlaylist = "select p.name,p.id,p.date\n" +
                   "from playlist as p\n" +
                   "where p.user_id = ?";
 
@@ -111,7 +114,8 @@ public class PlaylistDao {
 
                         playlist
                                     .setId(res.getInt("id"))
-                                    .setName(res.getString("name"));
+                                    .setName(res.getString("name"))
+                                    .setDate(res.getDate("date"));
 
                         found.add(playlist);
                   }
@@ -210,6 +214,7 @@ public class PlaylistDao {
                                     .prepareStatement(create);
                         createStatement.setString(1, name);
                         createStatement.setInt(2, userId);
+                        createStatement.setDate(3, new Date(Instant.now().toEpochMilli()));
                         p.add(createStatement);
                   }
 
