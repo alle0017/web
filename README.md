@@ -5,10 +5,9 @@ be fixed
 
 ##OPEN
 
-## CLOSED
-
-### issue-1: registration non working (solved)
-- **assignee**: Alessandro
-- **date**: 17/5
-- **solved**: 21/5
-- **Solution**: added query.executeUpdate() on INSERT query instead of query.executeQuery()
+### issue: tokenService.validateRequest() not working
+- **assignee**: Andrea
+- **date**: 23/05
+- **description**: When autenticating in login, if right credentials are inserted sometimes AuthFilter autenticates correctly and sometimes not
+- **steps to reproduce**: Open the application, insert right credentials, Login page is again displayed because validateRequest() returns false in AuthFilter (switch case in getIDStringFormUID() goes to default case, token is 2008f70c18a-48a9-4b60-a070-2b6fa8f5885e).
+- **severity**: bug

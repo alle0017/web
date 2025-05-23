@@ -39,7 +39,7 @@ public class Login extends AuthBaseServlet {
 				tokenService.createToken(response, u.getId());
 
 				// forward to playlist page
-				request.getRequestDispatcher("/list-playlists").forward(request, response);
+				response.sendRedirect(request.getContextPath() + "/app/home");		
 			}
 
 			catch (DataBaseProcessingException e) {
@@ -50,9 +50,10 @@ public class Login extends AuthBaseServlet {
 			} catch (AutenticationFailedException e) {
 
 				// Wrong credentials, forwarding to Login to do another autentication
-				request.getRequestDispatcher("login").forward(request, response);
+				//request.setAttribute("error","Invalid username or password");
+				
+				response.sendRedirect(request.getContextPath() + "/login");
 			}
-
 		}
 	}
 

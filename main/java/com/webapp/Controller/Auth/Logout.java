@@ -11,7 +11,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/logout")
+@WebServlet("/app/logout")
 public class Logout extends AuthBaseServlet {
 	private static final long serialVersionUID = 1L;
 
@@ -24,7 +24,7 @@ public class Logout extends AuthBaseServlet {
 		super.init();
 	}
 
-	protected void doPost(HttpServletRequest request,
+	protected void doGet(HttpServletRequest request,
 			HttpServletResponse response) throws ServletException, IOException {
 		RequestContext ctx = new RequestContext(request);
 		UserDao userDao = new UserDao(getConnection());
@@ -53,8 +53,7 @@ public class Logout extends AuthBaseServlet {
 							tokenService.deleteToken(response);
 						}
 						// redirect to login
-						request.getRequestDispatcher("auth/login")
-								.forward(request, response);
+						response.sendRedirect(request.getContextPath() + "/auth/login");
 					} else {
 						response.sendError(
 								HttpServletResponse.SC_INTERNAL_SERVER_ERROR,

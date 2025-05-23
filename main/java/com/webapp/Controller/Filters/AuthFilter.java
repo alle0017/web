@@ -22,9 +22,11 @@ public class AuthFilter implements Filter {
                   chain.doFilter(request, response);
                   return;
             }
-            
+           
             //access denied
             //redirect to the login
-            res.sendRedirect("/login");
+            
+            //req.getRequestDispatcher().forward(request,response);
+            res.sendRedirect(req.getContextPath()+"/login");
       }     
 }

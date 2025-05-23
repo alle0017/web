@@ -43,6 +43,7 @@ public class UserDao {
 			result.next();
 			user.setId(result.getInt("id"));
 			user.setUsername(result.getString("username"));
+			
 			query.close();
 			return user;
 		}
@@ -58,8 +59,6 @@ public class UserDao {
 		
 		if (!result.isBeforeFirst()) {// result empty (user not autenticated)
 			
-			query.close();
-			
 			// insert new data into database
 			query = connection.prepareStatement(registerQuery);
 			query.setString(1, name);
@@ -71,7 +70,6 @@ public class UserDao {
 
 		// after inserting data (or if data is already present), we can obtain the User
 		// with its id
-		query.close();
 		query = connection.prepareStatement(loginQuery);
 		query.setString(1, username);
 		query.setString(2, password);
