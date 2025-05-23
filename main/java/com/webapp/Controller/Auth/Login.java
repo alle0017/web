@@ -12,46 +12,47 @@ import com.webapp.Exceptions.DataBaseProcessingException;
 @WebServlet("/auth/login")
 public class Login extends AuthBaseServlet {
 	private static final long serialVersionUID = 1L;
-       
-    public Login() {
-        super();
-    }
 
-    @Override
-    public void init() throws ServletException{
-    	super.init();
-    }
-    
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	public Login() {
+		super();
+	}
+
+	@Override
+	public void init() throws ServletException {
+		super.init();
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
-		if(username == null || username.isEmpty() || password == null || password.isEmpty()) {
-			response.sendError(HttpServletResponse.SC_BAD_REQUEST,"Incorrect arguments: passing null or empty arguments");
-		}
-		else {
-		
+		if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+					"Incorrect arguments: passing null or empty arguments");
+		} else {
+
 			try {
-				//tries to autenticate and gets informations about the user
+				// tries to autenticate and gets informations about the user
 				User u = authService.autenticate(username, password);
-				
-				//if successful uses tokenService to create a new token
+
+				// if successful uses tokenService to create a new token
 				tokenService.createToken(response, u.getId());
-				
-				//forward to playlist page
-				request.getRequestDispatcher("/list-playlists").forward(request,response);
+
+				// forward to playlist page
+				request.getRequestDispatcher("/list-playlists").forward(request, response);
 			}
-			
-			catch (DataBaseProcessingException e){
-				
-				//Error in userDao.login()
-				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,"Internal database processing error");
+
+			catch (DataBaseProcessingException e) {
+
+				// Error in userDao.login()
+				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+						"Internal database processing error");
+			} catch (AutenticationFailedException e) {
+
+				// Wrong credentials, forwarding to Login to do another autentication
+				request.getRequestDispatcher("login").forward(request, response);
 			}
-			catch (AutenticationFailedException e) {
-				
-				//Wrong credentials, forwarding to Login to do another autentication
-				request.getRequestDispatcher("login").forward(request,response);
-			}
-			
+
 		}
 	}
 
