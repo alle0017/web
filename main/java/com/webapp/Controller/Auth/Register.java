@@ -2,7 +2,6 @@ package com.webapp.Controller.Auth;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -29,14 +28,17 @@ public class Register extends AuthBaseServlet {
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		String name = request.getParameter("name");
+		String surname = request.getParameter("surname");
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
-		if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
+		if (username == null || username.isEmpty() || password == null || password.isEmpty() ||
+				name == null || name.isEmpty() || surname == null || surname.isEmpty()) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST,
 					"Incorrect arguments: passing null or empty arguments");
 		} else {
 			try {
-				User u = authService.register(username, password);
+				User u = authService.register(name, surname, username, password);
 
 				tokenService.createToken(response, u.getId());
 

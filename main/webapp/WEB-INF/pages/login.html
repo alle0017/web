@@ -19,6 +19,11 @@
             <img th:src="@{/resources/logo.png}" width="200" />
 
             <div class="card-content" style="display: grid; height: 300px">
+                  <span th:if="${type == 'register'}">Insert name and surname for registration:</span>
+                  <input th:if="${type == 'register'}" type="text" id="name" class="row" name="name" placeholder="name">
+                  <input th:if="${type == 'register'}" type="text" id="surname" class="row" name="surname"
+                        placeholder="surname">
+                  <span th:if="${type == 'register'}">Insert your new username and password:</span>
                   <input type="text" id="username" class="row" name="username" placeholder="username" />
                   <input type="password" id="password" class="row" name="password" placeholder="password" />
                   <a th:href="${type == 'login'} ? @{/register} : @{/login}" th:switch="${type}">

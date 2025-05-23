@@ -10,14 +10,14 @@ import com.webapp.Beans.User;
 public class UserDao {
 	private static final String loginQuery = "SELECT username, password, id\n" +
 			"FROM users\n" +
-			"WHERE username = ? AND password = ?\n";
+			"WHERE username = ? AND password = ?";
 
 	private static final String usernameExistsQuery = "SELECT username\n" +
 			"FROM users\n" +
 			"WHERE username = ?\n";
 
-	private static final String registerQuery = "insert into users (username, password)\n" +
-			"values (?,?)\n";
+	private static final String registerQuery = "INSERT INTO users (name, surname, username, password)\n" +
+			"VALUES (?,?,?,?)";
 
 	private Connection connection;
 
@@ -47,20 +47,22 @@ public class UserDao {
 	}
 
 	// made with autocommit(true)
-	public User register(String username, String password) throws SQLException {
+	public User register(String name, String surname, String username, String password) throws SQLException {
 		User user = null;
 		PreparedStatement query = connection.prepareStatement(usernameExistsQuery);
 		query.setString(1, username);
 		ResultSet result = query.executeQuery();
 
 		if (!result.isBeforeFirst()) {// result empty (user not autenticated)
-			query.close();
+			//query.close();
 
 			// insert new data into database
 			query = connection.prepareStatement(registerQuery);
-			query.setString(1, username);
-			query.setString(2, password);
-			result = query.executeQuery();
+			query.setString(1, name);
+			query.setString(2, surname);
+			query.setString(3, username);
+			query.setString(4, password);
+			query.executeUpdate();
 		}
 
 		// after inserting data (or if data is already present), we can obtain the User
@@ -74,7 +76,7 @@ public class UserDao {
 		user.setId(result.getInt("id"));
 		user.setUsername(result.getString("username"));
 
-		query.close();
+		//query.close();
 		return user;
 	}
 

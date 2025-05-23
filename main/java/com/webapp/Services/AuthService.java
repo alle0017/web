@@ -33,11 +33,11 @@ public class AuthService {
 		return user;
 	}
 
-	public User register(String username, String password) throws DataBaseProcessingException {
+	public User register(String name, String surname, String username, String password) throws DataBaseProcessingException {
 		User user = null;
 		UserDao userDao = new UserDao(connection);
 		try {
-			user = userDao.register(username, password);
+			user = userDao.register(name, surname, username, password);
 		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new DataBaseProcessingException(e);

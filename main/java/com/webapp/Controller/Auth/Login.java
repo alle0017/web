@@ -9,10 +9,6 @@ import com.webapp.Beans.User;
 import com.webapp.Exceptions.AutenticationFailedException;
 import com.webapp.Exceptions.DataBaseProcessingException;
 
-/*
- * TODO:
- * - add existing page to successful forward
- */
 @WebServlet("/auth/login")
 public class Login extends AuthBaseServlet {
 	private static final long serialVersionUID = 1L;
@@ -42,7 +38,7 @@ public class Login extends AuthBaseServlet {
 				tokenService.createToken(response, u.getId());
 				
 				//forward to playlist page
-				request.getRequestDispatcher("app/playlistEditor").forward(request,response);
+				request.getRequestDispatcher("/list-playlists").forward(request,response);
 			}
 			
 			catch (DataBaseProcessingException e){
@@ -53,7 +49,7 @@ public class Login extends AuthBaseServlet {
 			catch (AutenticationFailedException e) {
 				
 				//Wrong credentials, forwarding to Login to do another autentication
-				request.getRequestDispatcher("Login.jsp").forward(request,response);
+				request.getRequestDispatcher("login").forward(request,response);
 			}
 			
 		}
