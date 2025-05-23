@@ -40,9 +40,9 @@ public class Register extends AuthBaseServlet {
 			try {
 				User u = authService.register(name, surname, username, password);
 
-				tokenService.createToken(response, u.getId());
+				tokenService.createToken(request, response, u.getId());
 
-				request.getRequestDispatcher("app/playlistEditor").forward(request, response);
+				request.getRequestDispatcher("/app/home").forward(request, response);
 			} catch (DataBaseProcessingException e) {
 				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
 						"Internal database processing error" + e.getMessage());

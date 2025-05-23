@@ -33,7 +33,7 @@
             <div th:each="playlist:playlists">
                   <a class="card" style="padding: 10px; max-height: 150px; min-width: 200px; margin-bottom: 50px;"
                         th:title="reproduce ${song.title}"
-                        th:href="@{/app/list-playlist-song?playlistId=${playlist.id},index=0"
+                        th:href="@{/app/list-playlist-song?playlistId=${playlist.id},index=0}"
                         title="reproduce this song">
                         <div class="card-title" th:text="${playlist.name}">Playlist Title</div>
                         <div class="card-content" th:text="created ${playlist.date}">

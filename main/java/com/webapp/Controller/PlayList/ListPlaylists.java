@@ -30,4 +30,9 @@ public class ListPlaylists extends DataBaseServlet {
 
             releaseConnection(connection);
       }
+
+      @Override
+      protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+            doGet(req, resp);
+      }
 }

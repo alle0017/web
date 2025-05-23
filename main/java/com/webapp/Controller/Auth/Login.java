@@ -5,6 +5,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+
 import com.webapp.Beans.User;
 import com.webapp.Exceptions.AutenticationFailedException;
 import com.webapp.Exceptions.DataBaseProcessingException;
@@ -36,10 +37,10 @@ public class Login extends AuthBaseServlet {
 				User u = authService.autenticate(username, password);
 
 				// if successful uses tokenService to create a new token
-				tokenService.createToken(response, u.getId());
+				tokenService.createToken(request, response, u.getId());
 
 				// forward to playlist page
-				request.getRequestDispatcher("/list-playlists").forward(request, response);
+				request.getRequestDispatcher("/app/home").forward(request, response);
 			}
 
 			catch (DataBaseProcessingException e) {
@@ -50,7 +51,11 @@ public class Login extends AuthBaseServlet {
 			} catch (AutenticationFailedException e) {
 
 				// Wrong credentials, forwarding to Login to do another autentication
-				request.getRequestDispatcher("login").forward(request, response);
+				request.getRequestDispatcher("/login").forward(request, response);
+			} catch (Exception e) {
+
+				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+						e.getMessage());
 			}
 
 		}
