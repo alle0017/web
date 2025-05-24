@@ -18,13 +18,13 @@
                   create playlist
             </li>
             <li>
-                  <a href="./login.html" th:href="@{/app/}">new song</a>
+                  <a href="./login.html" th:href="@{/app/create}">new song</a>
             </li>
             <li>
                   <a href="./login.html" th:href="@{/app/logout}">logout</a>
             </li>
       </ul>
-      <center style="margin-top: 30%;">
+      <div style="margin-top: 30%; display: flex; align-content: center; justify-content: center; ">
             <form th:action="@{/app/create-playlist}" method="post">
                   <div class="card" style="min-width: max-content;">
                         <div class="card-title">
@@ -42,7 +42,7 @@
                         </div>
                   </div>
             </form>
-      </center>
+      </div>
 </body>
 
 </html>

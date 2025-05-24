@@ -18,14 +18,15 @@
                   <a href="./playlist-creation.html" th:href="@{/app/home}">create playlist</a>
             </li>
             <li>
-                  <a href="./login.html" th:href="@{/app/}">new song</a>
+                  <a href="./playlist-creation.html" th:href="@{/app/create}">new song</a>
             </li>
             <li>
                   <a href="./login.html" th:href="@{/app/logout}">logout</a>
             </li>
       </ul>
       <div class="title">
-            <img src="../../resources/icons/playlist.svg" th:src="@{/resources/icons/playlist.svg}" width="32" />
+            <img src="../../resources/icons/playlist.svg" th:src="@{/resources/icons/playlist.svg}" width="32"
+                  alt="playlist icon" />
             Explore your playlists
       </div>
       <div
@@ -34,7 +35,7 @@
                   <a class="card" style="padding: 10px; max-height: 150px; min-width: 200px; margin-bottom: 50px;"
                         th:title="reproduce ${song.title}"
                         th:href="@{/app/list-playlist-song?playlistId=${playlist.id},index=0}"
-                        title="reproduce this song">
+                        title="reproduce this song" href="./playlist.html">
                         <div class="card-title" th:text="${playlist.name}">Playlist Title</div>
                         <div class="card-content" th:text="created ${playlist.date}">
                               created 1/1/2025

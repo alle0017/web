@@ -16,7 +16,7 @@
                   <span th:case="*">register</span>
             </div>
             <div th:if="${error}" class="error" th:text="${error}"></div>
-            <img th:src="@{/resources/logo.png}" width="200" />
+            <img th:src="@{/resources/logo.png}" width="200" alt="logo" />
 
             <div class="card-content" style="display: grid; height: 300px">
                   <span th:if="${type == 'register'}">Insert name and surname for registration:</span>

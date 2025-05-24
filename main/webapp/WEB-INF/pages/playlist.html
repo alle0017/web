@@ -15,10 +15,10 @@
                   <a href="./login.html" th:href="@{/app/home}">home</a>
             </li>
             <li>
-                  <a href="./playlist-creation.html" th:href="@{/app/home}">create playlist</a>
+                  <a href="./playlist-creation.html" th:href="@{/app/create}">create playlist</a>
             </li>
             <li>
-                  <a href="./login.html" th:href="@{/app/}">new song</a>
+                  <a href="./playlist-creation.html" th:href="@{/app/create}">new song</a>
             </li>
             <li>
                   <a href="./login.html" th:href="@{/app/logout}">logout</a>
@@ -34,7 +34,7 @@
                               th:href="@{/app/list-playlist-song?playlistId=${playlistId},index=${index - 1},current=${songs.indexOf(current)}}"
                               title="previous group">
                               <img src="../../resources/icons/previous.svg" th:src="@{/resources/icons/previous.svg}"
-                                    width="32" />
+                                    width="32" alt="previous" />
                         </a>
                         <div style="width: 100%; padding: 20px; min-width: max-content;">
                               <div style="display: flex; gap: 20px; min-width: 500px;">
@@ -46,7 +46,7 @@
                                                 <div class="card-title" th:text="${song.title}">Song Title</div>
                                                 <div class="card-content">
                                                       <img class="song-cover" th:src="@{${song.cover}}"
-                                                            src="../../../../../Senza titolo.jpg" />
+                                                            src="../../../../../Senza titolo.jpg" alt="song cover" />
                                                 </div>
                                           </a>
                                     </div>
@@ -55,8 +55,8 @@
                         <a class="button-anchor"
                               th:href="@{/app/list-playlist-song?playlistId=${playlistId},index=${index + 1},current=${songs.indexOf(current)}}"
                               th:if="${(index*5 + 5) < songs.size()}" title="next group">
-                              <img src="../../resources/icons/next.svg" th:src="@{/resources/icons/next.svg}"
-                                    width="32" />
+                              <img src="../../resources/icons/next.svg" th:src="@{/resources/icons/next.svg}" width="32"
+                                    alt="next" />
                         </a>
                   </div>
                   <figure th:if="${current != null}">
