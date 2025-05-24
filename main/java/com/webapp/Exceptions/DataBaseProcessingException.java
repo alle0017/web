@@ -19,6 +19,6 @@ public class DataBaseProcessingException extends Exception {
 	}
 
 	public DataBaseProcessingException(Exception e) {
-		super("Database internal processing error " + e.getMessage() + "\n" + getStack(e));
+		super("Database internal processing error: " + e.getMessage() + "\n" + getStack(e));
 	}
 }

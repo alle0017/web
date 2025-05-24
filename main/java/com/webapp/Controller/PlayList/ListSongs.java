@@ -16,8 +16,8 @@ import jakarta.servlet.annotation.*;
 
 @WebServlet("/app/list-playlist-song")
 public class ListSongs extends DataBaseServlet {
-
-      private static final String playlistPath = "playlist";
+	private static final long serialVersionUID = 1L;
+	private static final String playlistPath = "playlist";
 
       @Override
       protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
