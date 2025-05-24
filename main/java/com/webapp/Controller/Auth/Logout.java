@@ -53,7 +53,9 @@ public class Logout extends AuthBaseServlet {
 							tokenService.deleteToken(response);
 						}
 						// redirect to login
-						response.sendRedirect(request.getContextPath() + "/auth/login");
+						
+						//response.sendRedirect(request.getContextPath() + "/auth/login");
+						request.getRequestDispatcher("/login").forward(request, response);
 					} else {
 						response.sendError(
 								HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
