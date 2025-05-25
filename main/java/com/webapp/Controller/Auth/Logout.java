@@ -50,7 +50,7 @@ public class Logout extends AuthBaseServlet {
 						if (tokenService.validateRequest(request)) {
 
 							// delete associated token
-							tokenService.deleteToken(response);
+							tokenService.deleteToken(request, response);
 						}
 						// redirect to login
 						

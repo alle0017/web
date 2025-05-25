@@ -55,7 +55,7 @@ public class Login extends AuthBaseServlet {
 				//request.getRequestDispatcher("/login").forward(request, response);
 				response.sendRedirect(request.getContextPath() + "/login");
 			} catch (Exception e) {
-
+				e.printStackTrace();
 				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
 						e.getMessage());
 			}
