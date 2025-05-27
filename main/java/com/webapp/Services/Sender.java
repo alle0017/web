@@ -1,0 +1,24 @@
+package com.webapp.Services;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import com.google.gson.Gson;
+
+import jakarta.servlet.http.HttpServletResponse;
+
+public class Sender {
+      private final PrintWriter writer;
+
+      public Sender(HttpServletResponse res) throws IOException {
+            writer = res.getWriter();
+      }
+
+      public void send(Object obj) {
+            Gson gson = new Gson();
+            String json = gson.toJson(obj);
+
+            writer.print(json);
+            writer.flush();
+      }
+}

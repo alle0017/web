@@ -32,7 +32,7 @@ public class SongDao {
 
 		query = connection.prepareStatement(getSongInfo);
 		query.setInt(1, userId);
-		query.setString(2, songName);
+		// query.setString(2, songName);
 		ResultSet queryResult = query.executeQuery();
 
 		if (!queryResult.isBeforeFirst()) {// result empty (song doesn't exist)
@@ -42,7 +42,7 @@ public class SongDao {
 			song = new Song();
 			queryResult.next();
 
-			song.setName(songName);
+			// song.setName(songName);
 			song.setAlbumName(queryResult.getString("album_name"));
 			song.setArtist(queryResult.getString("artist_name"));
 			song.setPublication(queryResult.getDate("pubblication"));

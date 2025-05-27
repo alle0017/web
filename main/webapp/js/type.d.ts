@@ -1,3 +1,4 @@
+
 type Song = {
       id: number;
       name: string;
@@ -7,4 +8,11 @@ type Song = {
       publication: string;
       cover: string;
       genre: string;
+}
+
+type Playlist = {
+      name: string,
+      date: string,
+      userId: number,
+      id: number,
 }
