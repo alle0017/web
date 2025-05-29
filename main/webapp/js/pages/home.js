@@ -5,7 +5,7 @@ import { playlistCarousel } from "./playlist.js";
 import { Home } from "../lang/home.js";
 
 
-export default  (() => {
+export const home = (() => {
       const root = div({
             style: `
                   padding: 50px; 

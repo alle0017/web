@@ -7,6 +7,8 @@
 export const baseUrl = 'http://localhost:8080/webapp';
 
 /**
+ * enum that collects all API/url related to the app
+ * @see {Icons} for more detailed url to icons
  * @readonly
  * @enum {Readonly<string>}
  */
@@ -15,6 +17,11 @@ export const Api = {
       ListSongsInPlaylist: `${baseUrl}/app/list-playlist-song`,
       Icon: `${baseUrl}/resources/icons`,
 }
+/**
+ * enum of all icons available 
+ * @readonly
+ * @enum {Readonly<string>}
+ */
 export const Icons = {
       Modify: `${Api.Icon}/modify.svg`,
       Next: `${Api.Icon}/next.svg`,

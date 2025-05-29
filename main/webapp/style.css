@@ -127,15 +127,18 @@ button, .button-anchor {
       width: 150px;
       font-size: 18px;
       text-transform: uppercase;
+      background-color: var(--primary);
 }
 .button-anchor {
       max-width: 64px; 
       display: flex; 
       align-content: center;
 }
-button, .button-anchor {
-      background-color: var(--primary);
+.btn {
+      padding: 5px;
+      border-radius: 5px;
 }
+
 
 .bg-color {
       background-color: var(--background-secondary);
@@ -144,11 +147,14 @@ button, .button-anchor {
 .bg-primary {
       background-color: var(--background);
 }
-button:hover, .button-anchor:hover {
+.btn:hover {
+      background-color: var(--background);
+}
+button:hover, .button-anchor:hover, .btn:hover {
       filter: brightness(80%);     
 }
 
-button:active, .button-anchor:active {
+button:active, .button-anchor:active, .btn:active {
       filter: brightness(60%);
 }
 

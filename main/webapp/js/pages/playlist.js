@@ -87,8 +87,15 @@ export const playlistCarousel = (() => {
                         children: [
                               div({
                                     class: "card-title",
-                                    style: "min-width: max-content; font-size: 24px;",
-                                    children: [text(Playlist.Playlist)]
+                                    style: "min-width: max-content; font-size: 24px; display: flex; gap: 20px;",
+                                    children: [
+                                          text(Playlist.Playlist),
+                                          img({ 
+                                                class: 'btn',
+                                                src: Icons.Modify, 
+                                                width: 18
+                                          })
+                                    ]
                               }),
                               div({
                                     class: "card-content",

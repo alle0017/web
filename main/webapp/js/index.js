@@ -1,4 +1,4 @@
-import home from "./pages/home.js";
+import { home } from "./pages/home.js";
 import { Api, get } from "./utils/router.js";
 
 window.addEventListener('load', () => {
