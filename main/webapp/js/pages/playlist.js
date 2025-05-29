@@ -13,26 +13,24 @@ import { baseUrl } from "../utils/router.js";
 export default function playlistCarousel(songs) {
       let current = 0;
       const PAGE_SIZE = 5;
-      const end = Math.min(PAGE_SIZE, songs.length);
       const audioLabel = text('');
-      const audio = /**@type {HTMLAudioElement}*/
-            (element("audio", {
-                  //@ts-ignore
-                  controls: true,
-                  innerText: "Your browser does not support the audio element.",
+      const audio = /**@type {HTMLAudioElement}*/(element("audio", {
+            //@ts-ignore
+            controls: true,
+            innerText: "Your browser does not support the audio element.",
 
-            }));
+      }));
       const audioPlayer =  div({
-                                    style: `margin-bottom: 10px; text-transform: uppercase; display: none;`,
-                                    children: [
-                                          div({
-                                                children: [
-                                                      audioLabel
-                                                ]
-                                          }),
-                                          audio
-                                    ]
-                              });
+            style: `margin-bottom: 10px; text-transform: uppercase; display: none;`,
+            children: [
+                  div({
+                        children: [
+                              audioLabel
+                        ]
+                  }),
+                  audio
+            ]
+      });
       const prev = div({
             class: "button-anchor",
             title: "previous group",
@@ -46,6 +44,7 @@ export default function playlistCarousel(songs) {
                   }
 
                   next.style.display = 'inline-block';
+                  carousel.style.marginLeft = (-700*current) + 'px';
             },
             children: [
                   img({
@@ -54,20 +53,21 @@ export default function playlistCarousel(songs) {
                         alt: "previous"
                   })
             ]
-      })
+      });
       const next = div({
             class: "button-anchor",
             title: "next group",
-            style: `display: ${end < songs.length? 'inline-block' : 'none'}`,
+            style: `display: ${PAGE_SIZE < songs.length? 'inline-block' : 'none'}`,
 
             click: () => {
                   current++;
 
-                  if (current*PAGE_SIZE > songs.length) {
+                  if ((current + 1)*PAGE_SIZE > songs.length) {
                         next.style.display = 'none';
                   }
 
                   prev.style.display = 'inline-block';
+                  carousel.style.marginLeft = (-700*current) + 'px';
             },
             children: [
                   img({
@@ -76,7 +76,20 @@ export default function playlistCarousel(songs) {
                         alt: "next"
                   })
             ]
-      })
+      });
+
+      const carousel = div({
+            style: "width: 100%; min-width: max-content;",
+            children: songs.map(s => song({
+                  style: 'width: 120px; max-width: 120px; display: inline-flex; margin-left: 20px;',
+                  song: s,
+                  click: () => {
+                        audioLabel.textContent = s.name;
+                        audio.src = s.audioPath;
+                        audioPlayer.style.display = 'block';
+                  }
+            }))
+      });
 
       return div({
             class: "carousel",
@@ -96,20 +109,8 @@ export default function playlistCarousel(songs) {
                                     children: [
                                           prev,
                                           div({
-                                                style: "width: 100%; padding: 20px; min-width: max-content;",
-                                                children: [
-                                                      div({
-                                                            style: "display: flex; gap: 20px; min-width: 500px;",
-                                                            children: songs.map(s => song({
-                                                                  song: s,
-                                                                  click: () => {
-                                                                        audioLabel.textContent = s.name;
-                                                                        audio.src = s.audioPath;
-                                                                        audioPlayer.style.display = 'block';
-                                                                  }
-                                                            }))
-                                                      })
-                                                ]
+                                                style: "min-width: 700px; max-width: 700px; overflow-x: hidden;",
+                                                children: [carousel]
                                           }),
                                           next
                                     ]

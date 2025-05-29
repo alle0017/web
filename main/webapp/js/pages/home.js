@@ -1,6 +1,7 @@
 import { div, img, text } from "../utils/lib.js";
 import { playlist } from "../utils/component.js";
 import { baseUrl, get } from "../utils/router.js";
+import playlistCarousel from "./playlist.js";
 
 /**
  * @param {Playlist[]} playlists 
@@ -10,6 +11,7 @@ export default function home(playlists) {
 
       if (!playlists || playlists.length < 1) {
             content = div({
+                  style: 'display: flex; justify-content: center; align-content: center; padding: 50px;',
                   children: [
                         text("no playlist created!")
                   ]
@@ -22,7 +24,7 @@ export default function home(playlists) {
                         playlist({
                               playlist: p, 
                               click: () => {
-                                    get(`${baseUrl}/app/list-playlist-song?playlistId=${p.id},index=0}`, () => null);
+                                    get(`${baseUrl}/app/list-playlist-song?playlistId=${p.id}`, playlistCarousel);
                               }
                         })
                   )
