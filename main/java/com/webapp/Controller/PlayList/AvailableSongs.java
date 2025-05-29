@@ -42,7 +42,7 @@ public class AvailableSongs extends DataBaseServlet {
                   }
 
                   Connection connection = getConnection();
-                  List<Song> songs = new PlayListService(connection).getSongs(ctx.getUserId(), playlistId);
+                  List<Song> songs = new PlayListService(connection).getSongsNotInPlaylist(ctx.getUserId(), playlistId);
 
                   releaseConnection(connection);
 

@@ -32,6 +32,10 @@ public class PlayListService {
             return new PlaylistDao(connection).getSongsForPlaylist(userId, playlistId);
       }
 
+      public List<Song> getSongsNotInPlaylist(int userId, int playlistId) {
+            return new PlaylistDao(connection).getSongsNotContainedInPlaylist(userId, playlistId);
+      }
+
       public void reorder(int userId, int playlistId, List<Integer> songs) throws PlayListOrderingException {
             try {
                   PlaylistDao dao = new PlaylistDao(connection);
