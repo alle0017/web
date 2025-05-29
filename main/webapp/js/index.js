@@ -1,5 +1,5 @@
 import home from "./pages/home.js";
-import { baseUrl, get } from "./utils/router.js";
+import { Api, get } from "./utils/router.js";
 
 window.addEventListener('load', () => {
       /**
@@ -18,10 +18,10 @@ window.addEventListener('load', () => {
             active = /**@type {HTMLElement}*/(e.target);
             active.classList.add('active');
 
-            get(`${baseUrl}/app/list-playlist`, home, () => console.error("error"));
+            get(Api.ListPlaylist, home, () => console.error("error"));
       });
       document.getElementById('create')
       document.getElementById('new-song')
 
-      get(`${baseUrl}/app/list-playlist`, home, () => console.error("error"));
+      get(Api.ListPlaylist, home, () => console.error("error"));
 });
