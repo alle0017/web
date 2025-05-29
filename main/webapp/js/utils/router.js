@@ -15,6 +15,7 @@ export const baseUrl = 'http://localhost:8080/webapp';
 export const Api = {
       ListPlaylist: `${baseUrl}/app/list-playlist`,
       ListSongsInPlaylist: `${baseUrl}/app/list-playlist-song`,
+      Reorder: `${baseUrl}/app/reorder`,
       Icon: `${baseUrl}/resources/icons`,
 }
 /**
@@ -27,7 +28,7 @@ export const Icons = {
       Next: `${Api.Icon}/next.svg`,
       Prev: `${Api.Icon}/previous.svg`,
       Playlist: `${Api.Icon}/playlist.svg`,
-
+      Save: `${Api.Icon}/save.svg`
 }
 /**
  * 
@@ -35,15 +36,31 @@ export const Icons = {
  * @returns 
  */
 export const listSongInPlaylist = playlistId => Api.ListSongsInPlaylist + `?playlistId=${playlistId}`;
+/**
+ * 
+ * @param {number} playlistId 
+ * @returns 
+ */
+export const reorderUrl = playlistId => Api.Reorder + `?playlistId=${playlistId}`;
+/**
+ * attaches an element as page. used for non-navigation triggered transitions
+ * @param {HTMLElement} page 
+ */
+export const mount = page => {
+      const root = document.getElementById('root');
 
+      root.childNodes.forEach(child => child.remove());
+      root.appendChild(page);
+}
 /**
  * 
  * @param {string} url url to query to get next page info
- * @param {(data: {}) => HTMLElement} callback - function that converts 
- * XMLHTTPRequest result into a DOM node, that will be used as next page
+ * @param {(data: {}, extra: {}) => HTMLElement} callback - function that converts 
+ * XMLHTTPRequest result into a DOM node, that will be used as next page. Extra parameter 
+ * is any message that should be passed across pages without requesting it
  * @param {() => void} [error=null] - function that is used in case of error
  */
-export function get(url, callback, error = null) {
+export function get(url, callback, error = null, extra = {}) {
       const req = new XMLHttpRequest();
 
       req.open('GET', url, true);
@@ -54,11 +71,42 @@ export function get(url, callback, error = null) {
             if (req.status >= 200 && req.status < 300) {
                   try {
                         const data = JSON.parse(req.responseText);
-                        const page = callback(data);
-                        const root = document.getElementById('root');
+                        const page = callback(data, extra);
+                        mount(page);
+                  } catch {
+                        if (error) {
+                              error();
+                        }
+                  }
+                  
+            } else if (error) {
+                  error();
+            }
+      }
 
-                        root.childNodes.forEach(child => child.remove());
-                        root.appendChild(page);
+      if (error) {
+            req.onerror = error;
+      }
+
+}
+
+/**
+ * 
+ * @param {string} url url where to POST something
+ * @param {unknown} data data to post
+ * @param {() => void} callback - function that performs a side effect after the post return a successful status
+ * @param {() => void} [error=null] - function that is used in case of error
+ */
+export function post(url, data, callback, error = null) {
+      const req = new XMLHttpRequest();
+
+      req.open('POST', url, true);
+      req.send(JSON.stringify(data));
+
+      req.onload = () => {
+            if (req.status >= 200 && req.status < 300) {
+                  try {
+                        callback();
                   } catch {
                         if (error) {
                               error();

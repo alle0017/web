@@ -6,6 +6,9 @@ import { div, img, text } from "./lib.js"
  *    song: Song,
  *    click?: () => void,
  *    style?: string,
+ *    drag?: (e: DragEvent) => void,
+ *    drop?: (e: DragEvent) => void,
+ *    dragover?: (e: DragEvent) => void,
  * }} props 
  * @fires ClickEvent
  * @example
@@ -45,6 +48,10 @@ export const song = props => {
             class: 'card',
             click: props.click,
             style: props.style,
+            dragstart: props.drag,
+            dragover: props.dragover,
+            drop: props.drop,
+            draggable: props.drag? 'true': 'false',
             children: [
                   div({
                         class: "card-title",
@@ -86,4 +93,33 @@ export const playlist = props => {
                   }),
             ]
       })
+}
+
+
+/**
+ * display an error message
+ * @param {string} message 
+ */
+export const error = message => {
+      const toast = div({
+            style: `
+                  width: 300px; 
+                  height: 100px; 
+                  border-radius: 5px; 
+                  text-align: center; 
+                  color:rgb(255, 255, 255); 
+                  background-color: #e57070; 
+                  font-size: 18px; 
+                  padding: 10px; 
+                  text-transform: uppercase; 
+                  position: fixed; 
+                  top: 20px; 
+                  right: 10px;`,
+            children: [
+                  text(message)
+            ]
+      })
+      document.body.appendChild(toast);
+
+      setTimeout(() => toast.remove(), 5000);
 }

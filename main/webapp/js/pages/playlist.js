@@ -1,12 +1,17 @@
 import { div, element, img, text } from "../utils/lib.js";
 import { song } from "../utils/component.js";
-import { Icons, } from "../utils/router.js";
+import { Icons, mount, } from "../utils/router.js";
 import { Playlist } from "../lang/playlist.js";
+import { reorder } from "./reorder.js";
 
 
 export const playlistCarousel = (() => {
       let current = 0;
-      let len = 0;
+      /**
+       * @type {Song[]}
+       */
+      let currSongs = [];
+      let playlist = -1;
 
       const PAGE_SIZE = 5;
       const audioLabel = text('');
@@ -58,7 +63,7 @@ export const playlistCarousel = (() => {
             click: () => {
                   current++;
 
-                  if ((current + 1)*PAGE_SIZE > len) {
+                  if ((current + 1)*PAGE_SIZE > currSongs.length) {
                         next.style.display = 'none';
                   }
 
@@ -93,7 +98,10 @@ export const playlistCarousel = (() => {
                                           img({ 
                                                 class: 'btn',
                                                 src: Icons.Modify, 
-                                                width: 18
+                                                width: 18,
+                                                click: () => {
+                                                      mount(reorder(currSongs, playlist));
+                                                }
                                           })
                                     ]
                               }),
@@ -119,10 +127,15 @@ export const playlistCarousel = (() => {
       /**
        * Renders a playlist carousel with paginated songs and audio preview.
        * @param {Song[]} songs 
+       * @param {{id: number}} data
        * @returns {HTMLElement}
        */
-      return songs => {
-            len = songs.length;
+      return (songs, data) => {
+            currSongs = songs;
+            // ?. is conditional operator. If data is undefined it doesn't 
+            // check for id, but returns undefined
+            // undefined || -1 => -1 is a fallback to number type
+            playlist = data?.id || -1;
 
             if (PAGE_SIZE >= songs.length) {
                   next.style.display = 'none';

@@ -18,7 +18,7 @@ public class PlaylistDao {
                   "from playlist as p\n" +
                   "where p.user_id = ?";
 
-      private static final String listSongs = "select s.name,s.audio_path,s.cover\n" +
+      private static final String listSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" +
                   "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = p.id\n"
                   +
                   "where ? = ps.playlist_id and p.user_id = ?\n" +
@@ -151,8 +151,9 @@ public class PlaylistDao {
                         song
                                     .setAudioPath(res.getString("audio_path"))
                                     .setCover(res.getString("cover"))
-                                    .setName(res.getString("name"));
-
+                                    .setName(res.getString("name"))
+                                    .setId(res.getInt("id"))
+                                    .setGenre(res.getInt("genre"));
                         found.add(song);
                   }
             } catch (SQLException e) {
@@ -181,7 +182,6 @@ public class PlaylistDao {
                         p.add(query);
                         query.executeUpdate();
                   }
-
                   connection.commit();
             } catch (SQLException e) {
                   e.printStackTrace();

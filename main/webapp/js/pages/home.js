@@ -1,5 +1,5 @@
 import { div, img, text } from "../utils/lib.js";
-import { playlist } from "../utils/component.js";
+import { error, playlist } from "../utils/component.js";
 import { get, Icons, listSongInPlaylist } from "../utils/router.js";
 import { playlistCarousel } from "./playlist.js";
 import { Home } from "../lang/home.js";
@@ -54,7 +54,12 @@ export const home = (() => {
                               playlist({
                                     playlist: p, 
                                     click: () => {
-                                          get(listSongInPlaylist(p.id), playlistCarousel);
+                                          get(
+                                                listSongInPlaylist(p.id), 
+                                                playlistCarousel, 
+                                                () => error(Home.Error),
+                                                { id: p.id }
+                                          );
                                     }
                               })
                         )

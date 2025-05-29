@@ -31,9 +31,8 @@ public class Reader<T> {
             return gson.fromJson(body.toString(), c);
       }
 
-      public List<T> readList() throws IOException {
-            Type type = new TypeToken<List<T>>() {
-            }.getType();
+      public <X> X readAs(TypeToken<X> token) throws IOException {
+            Type type = token.getType();
 
             Gson gson = new Gson();
             StringBuilder body = new StringBuilder();

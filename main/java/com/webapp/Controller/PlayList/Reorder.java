@@ -12,6 +12,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 import com.webapp.Services.endpoint.Reader;
+import com.google.gson.reflect.TypeToken;
 
 @WebServlet("/app/reorder")
 public class Reorder extends DataBaseServlet {
@@ -28,11 +29,13 @@ public class Reorder extends DataBaseServlet {
             }
             try {
                   playlistId = Integer.parseInt(req.getParameter("playlistId"));
-                  songs = new Reader<Integer>(req).readList();
             } catch (Exception e) {
                   res.sendError(HttpServletResponse.SC_BAD_REQUEST, "invalid playlist id");
                   return;
             }
+
+            songs = new Reader<Integer>(req).readAs(new TypeToken<List<Integer>>() {
+            });
 
             Connection connection = getConnection();
 
