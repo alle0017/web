@@ -134,5 +134,6 @@ public class TokenBucket<T> {
             }
 
             dirty.clear();
+            cleaner.interrupt();
       }
 }
