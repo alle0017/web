@@ -1,8 +1,9 @@
 import { div, element, img, text } from "../utils/lib.js";
 import { song } from "../utils/component.js";
-import { Icons, mount, } from "../utils/router.js";
+import { createPlaylist, get, Icons, listSongNotInPlaylist, mount, } from "../utils/router.js";
 import { PlaylistLabel } from "../lang/playlist.js";
 import { reorder } from "./reorder.js";
+import { newPlaylist } from "./new-playlist.js";
 
 
 export const playlistCarousel = (() => {
@@ -11,7 +12,10 @@ export const playlistCarousel = (() => {
        * @type {Song[]}
        */
       let currSongs = [];
-      let playlist = -1;
+      /**
+       * @type {Playlist}
+       */
+      let playlist;
 
       const PAGE_SIZE = 5;
       const audioLabel = text('');
@@ -108,6 +112,12 @@ export const playlistCarousel = (() => {
                                                 src: Icons.Add, 
                                                 width: 18,
                                                 click: () => {
+                                                      get(
+                                                            listSongNotInPlaylist(playlist.id),
+                                                            newPlaylist,
+                                                            null, 
+                                                            playlist
+                                                      );
                                                 }
                                           }),
                                     ]
@@ -142,7 +152,7 @@ export const playlistCarousel = (() => {
             // ?. is conditional operator. If data is undefined it doesn't 
             // check for id, but returns undefined
             // undefined || -1 => -1 is a fallback to number type
-            playlist = data.id || -1;
+            playlist = data;
 
             if (PAGE_SIZE >= songs.length) {
                   next.style.display = 'none';

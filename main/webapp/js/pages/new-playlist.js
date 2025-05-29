@@ -41,7 +41,7 @@ export const newPlaylist = (() => {
       const input = /**@type {HTMLInputElement} */(element('input', {id: 'text', class: 'row'}));
       const form = div({
             class: "card-content",
-            style: "display: grid; height: 300px",
+            style: "display: grid; padding: 30px;",
             children: [
                   input,
                   button({
@@ -55,7 +55,7 @@ export const newPlaylist = (() => {
                               .forEach(node => {
                                     const inp = /**@type {HTMLInputElement} */(node);
 
-                                    songs += 'songs='+inp.value;
+                                    songs += 'songs='+inp.value + '&';
                               });
                               post(
                                     createPlaylist(input.value, songs), 

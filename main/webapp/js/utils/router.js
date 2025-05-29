@@ -17,6 +17,8 @@ export const Api = {
       ListSongsInPlaylist: `${baseUrl}/app/list-playlist-song`,
       Reorder: `${baseUrl}/app/reorder`,
       CreatePlaylist: `${baseUrl}/app/create-playlist`,
+      AvailableSongs: `${baseUrl}/app/list-available-song`,
+
       Icon: `${baseUrl}/resources/icons`,
 }
 /**
@@ -40,11 +42,21 @@ export const Icons = {
 export const listSongInPlaylist = playlistId => Api.ListSongsInPlaylist + `?playlistId=${playlistId}`;
 /**
  * 
+ * @param {number} playlistId 
+ * @returns 
+ */
+export const listSongNotInPlaylist = playlistId => Api.AvailableSongs + `?playlistId=${playlistId}`;
+/**
+ * 
  * @param {string} playlist name of the playlist
  * @param {string} songs song inserted into the playlist
  * @returns 
  */
-export const createPlaylist = (playlist, songs) => Api.CreatePlaylist + `?name=${playlist},${songs}`;
+export const createPlaylist = (playlist, songs) =>{
+      const res = Api.CreatePlaylist + `?playlistName=${playlist.replace(' ', '%20')}&${songs}`;
+      console.log(res);
+      return res;
+};
 
 /**
  * 

@@ -5,7 +5,10 @@ import { Icons, mount, post, reorderUrl } from "../utils/router.js";
 import { playlistCarousel } from "./playlist.js";
 
 export const reorder = (() => {
-      let playlist = -1;
+      /**
+       * @type {Playlist}
+       */
+      let playlist;
       /**
        * @type {Map<HTMLElement,Song>}
        */
@@ -44,8 +47,8 @@ export const reorder = (() => {
                                     res.push(map.get(node));
                               });
 
-                              post(reorderUrl(playlist), res.map(song => song.id), () => {
-                                    mount(playlistCarousel(res, {id: playlist}));
+                              post(reorderUrl(playlist.id), res.map(song => song.id), () => {
+                                    mount(playlistCarousel(res, playlist));
                               }, () => error(Reorder.Error))
                         },
                         children: [
@@ -61,17 +64,16 @@ export const reorder = (() => {
 
       /**
        * @param {Song[]} songs
-       * @param {number} id
+       * @param {Playlist} data
        */
-      return (songs, id) => {
-            playlist = id;
+      return (songs, data) => {
+            playlist = data;
             map.clear();
             /**
              * @type {HTMLElement}
              */
             let current;
 
-            console.log(songs);
             root.replaceChildren(
                   ...songs.map(s => {
                         const self = song({

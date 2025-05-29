@@ -14,7 +14,7 @@ import com.webapp.Beans.*;
 public class PlaylistDao {
       private static final String create = "insert into playlist (name,user_id,date) values(?,?,?)";
       private static final String insertSong = "insert into playlist_song (song_id,playlist_id,ui_order)" +
-                  "select ?,playlist_id,?\n" +
+                  "select ?,p.id as playlist_id,?\n" +
                   "from playlist as p\n" +
                   "where ? = name\n";
       private static final String listPlaylist = "select p.name,p.id,p.date\n" +
@@ -27,10 +27,13 @@ public class PlaylistDao {
                   "where ? = ps.playlist_id and p.user_id = ?\n" +
                   "order by ps.ui_order asc";
 
-      private static final String updateSongOrder = "UPDATE playlist_song ps\n" +
-                  "JOIN playlist p ON ps.playlist_id = p.id\n" +
-                  "SET ps.ui_order = ?\n" +
-                  "WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;";
+      private static final String updateSongOrder = "UPDATE playlist_song AS ps\n" + //
+                  "SET ui_order = ? \n" + //
+                  "WHERE song_id = ? AND playlist_id = ? AND ? = (\n" + //
+                  "      SELECT user_id\n" + //
+                  "      FROM playlist\n" + //
+                  "      WHERE playlist_id = playlist.id\n" + //
+                  ")";
       private static final String listAvailableSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" + //
                   "from \n" + //
                   "      song as s\n" + //
@@ -44,7 +47,7 @@ public class PlaylistDao {
 
       private void create(int userId, String name) throws SQLException {
             try (PreparedStatement check = connection
-                        .prepareStatement("SELECT id FROM playlists WHERE name = ? AND user_id = ?");) {
+                        .prepareStatement("SELECT id FROM playlist WHERE name = ? AND user_id = ?");) {
 
                   check.setString(1, name);
                   check.setInt(2, userId);
@@ -67,9 +70,9 @@ public class PlaylistDao {
 
             try (PreparedStatement checkSong = connection
                         .prepareStatement(
-                                    "SELECT id FROM songs WHERE user_id = ? AND id IN ("
+                                    "SELECT id FROM song WHERE user_id = ? AND id IN ("
                                                 + songs.stream().map(s -> "?").collect(Collectors.joining(", "))
-                                                + ")  ORDER BY publication ASC");) {
+                                                + ")  ORDER BY artist ASC,publication ASC");) {
                   checkSong.setInt(1, userid);
 
                   for (int i = 0; i < songs.size(); i++) {
