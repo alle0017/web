@@ -7,6 +7,29 @@
 export const baseUrl = 'http://localhost:8080/webapp';
 
 /**
+ * @readonly
+ * @enum {Readonly<string>}
+ */
+export const Api = {
+      ListPlaylist: `${baseUrl}/app/list-playlist`,
+      ListSongsInPlaylist: `${baseUrl}/app/list-playlist-song`,
+      Icon: `${baseUrl}/resources/icons`,
+}
+export const Icons = {
+      Modify: `${Api.Icon}/modify.svg`,
+      Next: `${Api.Icon}/next.svg`,
+      Prev: `${Api.Icon}/previous.svg`,
+      Playlist: `${Api.Icon}/playlist.svg`,
+
+}
+/**
+ * 
+ * @param {number} playlistId 
+ * @returns 
+ */
+export const listSongInPlaylist = playlistId => Api.ListSongsInPlaylist + `?playlistId=${playlistId}`;
+
+/**
  * 
  * @param {string} url url to query to get next page info
  * @param {(data: {}) => HTMLElement} callback - function that converts 
@@ -29,7 +52,7 @@ export function get(url, callback, error = null) {
 
                         root.childNodes.forEach(child => child.remove());
                         root.appendChild(page);
-                  } catch (e) {
+                  } catch {
                         if (error) {
                               error();
                         }
