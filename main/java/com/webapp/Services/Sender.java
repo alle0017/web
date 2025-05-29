@@ -12,6 +12,9 @@ public class Sender {
 
       public Sender(HttpServletResponse res) throws IOException {
             writer = res.getWriter();
+
+            res.setContentType("application/json");
+            res.setCharacterEncoding("UTF-8");
       }
 
       public void send(Object obj) {

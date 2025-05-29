@@ -8,6 +8,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import com.webapp.Services.TemplateService;
+import com.webapp.Services.TokenService;
 
 @WebServlet("/login")
 public class Login extends HttpServlet {
@@ -16,6 +17,10 @@ public class Login extends HttpServlet {
 
       protected void doGet(HttpServletRequest request, HttpServletResponse response)
                   throws ServletException, IOException {
+            if (new TokenService().validateRequest(request)) {
+                  response.sendRedirect(request.getContextPath() + "/app/home");
+                  return;
+            }
             Map<String, Object> params = new HashMap<>();
             String error = request.getParameter("error");
 

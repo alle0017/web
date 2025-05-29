@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.webapp.Services.TemplateService;
+import com.webapp.Services.TokenService;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,6 +20,12 @@ public class Register extends HttpServlet {
 
       protected void doGet(HttpServletRequest request, HttpServletResponse response)
                   throws ServletException, IOException {
+
+            if (new TokenService().validateRequest(request)) {
+                  response.sendRedirect("/app/home");
+                  return;
+            }
+
             Map<String, Object> params = new HashMap<>();
             String error = request.getParameter("error");
 

@@ -5,24 +5,18 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.HashMap;
 
 import com.webapp.Beans.User;
 import com.webapp.Exceptions.AutenticationFailedException;
 import com.webapp.Exceptions.DataBaseProcessingException;
+import com.webapp.Services.TemplateService;
 
 @WebServlet("/auth/login")
 public class Login extends AuthBaseServlet {
 	private static final long serialVersionUID = 1L;
 
-	public Login() {
-		super();
-	}
-
 	@Override
-	public void init() throws ServletException {
-		super.init();
-	}
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		String username = request.getParameter("username");
@@ -39,20 +33,13 @@ public class Login extends AuthBaseServlet {
 				// if successful uses tokenService to create a new token
 				tokenService.createToken(request, response, u.getId());
 
-				// forward to playlist page
 				response.sendRedirect(request.getContextPath() + "/app/home");
-				//request.getRequestDispatcher("/app/home").forward(request, response);
-			}
-
-			catch (DataBaseProcessingException e) {
+			} catch (DataBaseProcessingException e) {
 
 				// Error in userDao.login()
 				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
 						"Internal database processing error");
 			} catch (AutenticationFailedException e) {
-
-				// Wrong credentials, forwarding to Login to do another autentication
-				//request.getRequestDispatcher("/login").forward(request, response);
 				response.sendRedirect(request.getContextPath() + "/login");
 			} catch (Exception e) {
 				e.printStackTrace();
