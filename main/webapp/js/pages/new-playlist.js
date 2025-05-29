@@ -1,11 +1,21 @@
-import { NewPlaylist } from "../lang/new-playlist";
-import { div, text, button, element, img, span } from "../utils/lib";
+import { NewPlaylist } from "../lang/new-playlist.js";
+import { error } from "../utils/component.js";
+import { div, text, button, element, img, } from "../utils/lib.js";
+import { createPlaylist, post, Api, get } from "../utils/router.js";
+import { home } from "./home.js";
 
 /**
  * 
  * @param {Song} song 
  */
 function songCheckbox(song) {
+      const input = /**@type {HTMLInputElement} */(element('input', {style: "width: 80px;"}));
+
+      input.type = 'checkbox';
+      input.name = 'songs';
+      input.value = song.id + '';
+
+
       return div({
             class: "card bg-color",
             style: "padding: 20px; margin-top: 10%; width: 100px; height: 100px; max-height: 100px; max-width: 100px; justify-content: center;",
@@ -15,15 +25,9 @@ function songCheckbox(song) {
                         class: "song-cover"
                   }),
                   text(song.name),
-
+                  input
             ]
       });
-      /*<div class="card bg-color" th:each="song: ${songs}"
-            style="padding: 20px; margin-top: 10%; width: 100px; height: 100px; max-height: 100px; max-width: 100px; justify-content: center;">
-            <img th:src="${song.cover}" src="../../../../../Senza titolo.jpg" class="song-cover" />
-            <span th:text="${song.title}">title</span>
-            <input type="checkbox" name="songs" th:value="${song.id}" style="width: 80px;" />
-      </div>*/
 }
 /**
  * Renders the playlist creation form.
@@ -35,6 +39,33 @@ function songCheckbox(song) {
 export const newPlaylist = (() => {
 
       const input = /**@type {HTMLInputElement} */(element('input', {id: 'text', class: 'row'}));
+      const form = div({
+            class: "card-content",
+            style: "display: grid; height: 300px",
+            children: [
+                  input,
+                  button({
+                        class: "bg-color row",
+                        children: [text(NewPlaylist.Create)],
+                        click: () => {
+                              let songs = '';
+
+                              page
+                              .querySelectorAll('input[name="songs"][type="checkbox"]:checked')
+                              .forEach(node => {
+                                    const inp = /**@type {HTMLInputElement} */(node);
+
+                                    songs += 'songs='+inp.value;
+                              });
+                              post(
+                                    createPlaylist(input.value, songs), 
+                                    () =>  get(Api.ListPlaylist, home, () => console.error("error")), 
+                                    () => error(NewPlaylist.Error)
+                              );
+                        }     
+                  })
+            ]
+      });
       const root = div({style: "overflow-y: scroll; max-height: 400px; margin-top: 30px;"});
       const page = div({
             style: "margin-top: 30%; display: flex; align-content: center; justify-content: center;",
@@ -45,26 +76,13 @@ export const newPlaylist = (() => {
                                     class: "card",
                                     style: "min-width: max-content;",
                                     children: [
-                                    div({
-                                          class: "card-title",
-                                          children: [
-                                                text(NewPlaylist.CreateLabel)
-                                          ]
-                                    }),
-                                    div({
-                                          class: "card-content",
-                                          style: "display: grid; height: 300px",
-                                          children: [
-                                                input,
-                                                button({
-                                                      class: "bg-color row",
-                                                      children: [text(NewPlaylist.Create)],
-                                                      click: () => {
-
-                                                      }
-                                                })
-                                          ]
-                                    })
+                                          div({
+                                                class: "card-title",
+                                                children: [
+                                                      text(NewPlaylist.CreateLabel)
+                                                ]
+                                          }),
+                                          form
                                     ]
                               }),
                               root,
@@ -80,8 +98,21 @@ export const newPlaylist = (() => {
 
       /**
        * @param {Song[]} songs
+       * @param {Playlist | null} playlist
        */
-      return songs =>{ 
+      return (songs, playlist = null) => { 
+
+            if (playlist) {
+                  input.remove();
+                  input.value = playlist.name;
+            } else if (!input.isConnected) {
+                  form.firstChild.before(input);
+            }
+
+            root.replaceChildren(
+                  ...songs.map(song => songCheckbox(song))
+            );
+
             return page;
       }
 })()

@@ -28,6 +28,10 @@ public class PlaylistDao {
                   "JOIN playlist p ON ps.playlist_id = p.id\n" +
                   "SET ps.ui_order = ?\n" +
                   "WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;";
+      private static final String listAvailableSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" +
+                  "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = ?\n"
+                  +
+                  "where (s.id,p.id) not in ps and p.user_id = ?";
 
       private final Connection connection;
 
@@ -141,6 +145,43 @@ public class PlaylistDao {
             try {
 
                   query = connection.prepareStatement(listSongs);
+                  query.setInt(1, playlistId);
+                  query.setInt(2, userId);
+                  ResultSet res = query.executeQuery();
+
+                  while (res.next()) {
+                        Song song = new Song();
+
+                        song
+                                    .setAudioPath(res.getString("audio_path"))
+                                    .setCover(res.getString("cover"))
+                                    .setName(res.getString("name"))
+                                    .setId(res.getInt("id"))
+                                    .setGenre(res.getInt("genre"));
+                        found.add(song);
+                  }
+            } catch (SQLException e) {
+                  e.printStackTrace();
+                  try {
+                        if (query != null) {
+                              query.close();
+                        }
+                  } catch (Exception nested) {
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
+                  }
+            }
+
+            return found;
+      }
+
+      public List<Song> getSongsNotContainedInPlaylist(int userId, int playlistId) {
+            PreparedStatement query = null;
+            List<Song> found = new ArrayList<>();
+
+            try {
+
+                  query = connection.prepareStatement(listAvailableSongs);
                   query.setInt(1, playlistId);
                   query.setInt(2, userId);
                   ResultSet res = query.executeQuery();

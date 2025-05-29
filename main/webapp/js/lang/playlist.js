@@ -1,7 +1,7 @@
 /**
  * @enum {Readonly<string>}
  */
-export const Playlist = {
+export const PlaylistLabel = {
       AudioNotSupported: 'Your browser does not support the audio element.',
       Previous: 'Previous',
       Next: 'Next',

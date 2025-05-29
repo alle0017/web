@@ -1,7 +1,7 @@
 import { div, element, img, text } from "../utils/lib.js";
 import { song } from "../utils/component.js";
 import { Icons, mount, } from "../utils/router.js";
-import { Playlist } from "../lang/playlist.js";
+import { PlaylistLabel } from "../lang/playlist.js";
 import { reorder } from "./reorder.js";
 
 
@@ -18,7 +18,7 @@ export const playlistCarousel = (() => {
       const audio = /**@type {HTMLAudioElement}*/(element("audio", {
             //@ts-ignore
             controls: true,
-            innerText: Playlist.AudioNotSupported,
+            innerText: PlaylistLabel.AudioNotSupported,
 
       }));
       const audioPlayer =  div({
@@ -34,7 +34,7 @@ export const playlistCarousel = (() => {
       });
       const prev = div({
             class: "button-anchor",
-            title: Playlist.Previous,
+            title: PlaylistLabel.Previous,
             style: 'display: none',
             click: () => {
                   current--;
@@ -51,13 +51,13 @@ export const playlistCarousel = (() => {
                   img({
                         src: Icons.Prev,
                         width: 32,
-                        alt: Playlist.Previous
+                        alt: PlaylistLabel.Previous
                   })
             ]
       });
       const next = div({
             class: "button-anchor",
-            title: Playlist.Next,
+            title: PlaylistLabel.Next,
             style: `display: none`,
 
             click: () => {
@@ -74,7 +74,7 @@ export const playlistCarousel = (() => {
                   img({
                         src: Icons.Next,
                         width: 32,
-                        alt: Playlist.Next
+                        alt: PlaylistLabel.Next
                   })
             ]
       });
@@ -94,7 +94,7 @@ export const playlistCarousel = (() => {
                                     class: "card-title",
                                     style: "min-width: max-content; font-size: 24px; display: flex; gap: 20px;",
                                     children: [
-                                          text(Playlist.Playlist),
+                                          text(PlaylistLabel.Playlist),
                                           img({ 
                                                 class: 'btn',
                                                 src: Icons.Modify, 
@@ -102,7 +102,14 @@ export const playlistCarousel = (() => {
                                                 click: () => {
                                                       mount(reorder(currSongs, playlist));
                                                 }
-                                          })
+                                          }),
+                                          img({ 
+                                                class: 'btn',
+                                                src: Icons.Add, 
+                                                width: 18,
+                                                click: () => {
+                                                }
+                                          }),
                                     ]
                               }),
                               div({
@@ -127,7 +134,7 @@ export const playlistCarousel = (() => {
       /**
        * Renders a playlist carousel with paginated songs and audio preview.
        * @param {Song[]} songs 
-       * @param {{id: number}} data
+       * @param {Playlist} data
        * @returns {HTMLElement}
        */
       return (songs, data) => {
@@ -135,7 +142,7 @@ export const playlistCarousel = (() => {
             // ?. is conditional operator. If data is undefined it doesn't 
             // check for id, but returns undefined
             // undefined || -1 => -1 is a fallback to number type
-            playlist = data?.id || -1;
+            playlist = data.id || -1;
 
             if (PAGE_SIZE >= songs.length) {
                   next.style.display = 'none';

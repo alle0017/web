@@ -58,7 +58,7 @@ export const home = (() => {
                                                 listSongInPlaylist(p.id), 
                                                 playlistCarousel, 
                                                 () => error(Home.Error),
-                                                { id: p.id }
+                                                p
                                           );
                                     }
                               })

@@ -16,6 +16,7 @@ export const Api = {
       ListPlaylist: `${baseUrl}/app/list-playlist`,
       ListSongsInPlaylist: `${baseUrl}/app/list-playlist-song`,
       Reorder: `${baseUrl}/app/reorder`,
+      CreatePlaylist: `${baseUrl}/app/create-playlist`,
       Icon: `${baseUrl}/resources/icons`,
 }
 /**
@@ -28,7 +29,8 @@ export const Icons = {
       Next: `${Api.Icon}/next.svg`,
       Prev: `${Api.Icon}/previous.svg`,
       Playlist: `${Api.Icon}/playlist.svg`,
-      Save: `${Api.Icon}/save.svg`
+      Save: `${Api.Icon}/save.svg`,
+      Add: `${Api.Icon}/add.svg`,
 }
 /**
  * 
@@ -36,6 +38,14 @@ export const Icons = {
  * @returns 
  */
 export const listSongInPlaylist = playlistId => Api.ListSongsInPlaylist + `?playlistId=${playlistId}`;
+/**
+ * 
+ * @param {string} playlist name of the playlist
+ * @param {string} songs song inserted into the playlist
+ * @returns 
+ */
+export const createPlaylist = (playlist, songs) => Api.CreatePlaylist + `?name=${playlist},${songs}`;
+
 /**
  * 
  * @param {number} playlistId 
@@ -60,7 +70,7 @@ export const mount = page => {
  * is any message that should be passed across pages without requesting it
  * @param {() => void} [error=null] - function that is used in case of error
  */
-export function get(url, callback, error = null, extra = {}) {
+export function get(url, callback, error = null, extra = null) {
       const req = new XMLHttpRequest();
 
       req.open('GET', url, true);
