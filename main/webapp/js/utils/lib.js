@@ -69,7 +69,7 @@ export const div = prop => /**@type {HTMLDivElement}*/(element('div', prop));
  */
 export const span = prop => /**@type {HTMLSpanElement}*/(element('span', prop));
 /**
- * @param {HTMLProp & {type: string}} prop 
+ * @param {HTMLProp} prop 
  * @returns {HTMLButtonElement}
  */
 export const button = prop => /**@type {HTMLButtonElement}*/(element('button', prop));
