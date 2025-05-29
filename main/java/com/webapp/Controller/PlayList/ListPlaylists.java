@@ -6,7 +6,7 @@ import java.sql.Connection;
 import com.webapp.Beans.RequestContext;
 import com.webapp.Controller.DataBaseServlet;
 import com.webapp.Services.PlayListService;
-import com.webapp.Services.Sender;
+import com.webapp.Services.endpoint.Sender;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
