@@ -4,7 +4,8 @@ import { div, img, text } from "./lib.js"
  * can trigger action on click
  * @param {{
  *    song: Song,
- *    click?: () => void
+ *    click?: () => void,
+ *    style?: string,
  * }} props 
  * @fires ClickEvent
  * @example
@@ -43,6 +44,7 @@ export const song = props => {
       return div({
             class: 'card',
             click: props.click,
+            style: props.style,
             children: [
                   div({
                         class: "card-title",
@@ -67,37 +69,6 @@ export const song = props => {
  *    click?: () => void
  * }} props 
  * @fires ClickEvent
- * @example
- * ``` javascript
- * const list = [song({
-      song: {
-            id: 0,
-            name: "first song",
-            audioPath: "",
-            albumName: "",
-            artist: "",
-            publication: "",
-            cover: "./senza titolo.jpg",
-            genre: ""
-      },
-
-}),song({
-      song: {
-            id: 0,
-            name: "second song",
-            audioPath: "",
-            albumName: "",
-            artist: "",
-            publication: "",
-            cover: "./senza titolo.jpg",
-            genre: ""
-      },
-
-})]
-
-
-document.body.append(...list);
- * ```
  */
 export const playlist = props => {
       return div({
