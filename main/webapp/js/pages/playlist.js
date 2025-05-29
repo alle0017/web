@@ -1,23 +1,19 @@
 import { div, element, img, text } from "../utils/lib.js";
 import { song } from "../utils/component.js";
-import { baseUrl } from "../utils/router.js";
+import { Icons, } from "../utils/router.js";
+import { Playlist } from "../lang/playlist.js";
 
-/**
- * Renders a playlist carousel with paginated songs and audio preview.
- * @param {Song[]} songs 
- * @param {Object} [options]
- * @param {number} [options.index=0] - Current page index
- * @param {number} [options.current=0] - Index of the current song to preview
- * @returns {HTMLElement}
- */
-export default function playlistCarousel(songs) {
+
+export const playlistCarousel = (() => {
       let current = 0;
+      let len = 0;
+
       const PAGE_SIZE = 5;
       const audioLabel = text('');
       const audio = /**@type {HTMLAudioElement}*/(element("audio", {
             //@ts-ignore
             controls: true,
-            innerText: "Your browser does not support the audio element.",
+            innerText: Playlist.AudioNotSupported,
 
       }));
       const audioPlayer =  div({
@@ -33,7 +29,7 @@ export default function playlistCarousel(songs) {
       });
       const prev = div({
             class: "button-anchor",
-            title: "previous group",
+            title: Playlist.Previous,
             style: 'display: none',
             click: () => {
                   current--;
@@ -48,21 +44,21 @@ export default function playlistCarousel(songs) {
             },
             children: [
                   img({
-                        src: `${baseUrl}/resources/icons/previous.svg`,
+                        src: Icons.Prev,
                         width: 32,
-                        alt: "previous"
+                        alt: Playlist.Previous
                   })
             ]
       });
       const next = div({
             class: "button-anchor",
-            title: "next group",
-            style: `display: ${PAGE_SIZE < songs.length? 'inline-block' : 'none'}`,
+            title: Playlist.Next,
+            style: `display: none`,
 
             click: () => {
                   current++;
 
-                  if ((current + 1)*PAGE_SIZE > songs.length) {
+                  if ((current + 1)*PAGE_SIZE > len) {
                         next.style.display = 'none';
                   }
 
@@ -71,27 +67,18 @@ export default function playlistCarousel(songs) {
             },
             children: [
                   img({
-                        src: `${baseUrl}/resources/icons/next.svg`,
+                        src: Icons.Next,
                         width: 32,
-                        alt: "next"
+                        alt: Playlist.Next
                   })
             ]
       });
 
       const carousel = div({
-            style: "width: 100%; min-width: max-content;",
-            children: songs.map(s => song({
-                  style: 'width: 120px; max-width: 120px; display: inline-flex; margin-left: 20px;',
-                  song: s,
-                  click: () => {
-                        audioLabel.textContent = s.name;
-                        audio.src = s.audioPath;
-                        audioPlayer.style.display = 'block';
-                  }
-            }))
+            style: "width: 100%; min-width: max-content;"
       });
 
-      return div({
+      const page = div({
             class: "carousel",
             children: [
                   div({
@@ -101,7 +88,7 @@ export default function playlistCarousel(songs) {
                               div({
                                     class: "card-title",
                                     style: "min-width: max-content; font-size: 24px;",
-                                    children: [text("Playlist")]
+                                    children: [text(Playlist.Playlist)]
                               }),
                               div({
                                     class: "card-content",
@@ -120,4 +107,32 @@ export default function playlistCarousel(songs) {
                   })
             ]
       });
-}
+
+
+      /**
+       * Renders a playlist carousel with paginated songs and audio preview.
+       * @param {Song[]} songs 
+       * @returns {HTMLElement}
+       */
+      return songs => {
+            len = songs.length;
+
+            if (PAGE_SIZE >= songs.length) {
+                  next.style.display = 'none';
+            }
+
+            carousel.replaceChildren(
+                  ...songs.map(s => song({
+                        style: 'width: 120px; max-width: 120px; display: inline-flex; margin-left: 20px;',
+                        song: s,
+                        click: () => {
+                              audioLabel.textContent = s.name;
+                              audio.src = s.audioPath;
+                              audioPlayer.style.display = 'block';
+                        }
+                  }))
+            );
+            
+            return page;
+      }
+})();

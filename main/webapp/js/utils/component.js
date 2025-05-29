@@ -66,7 +66,7 @@ export const song = props => {
  * can trigger action on click
  * @param {{
  *    playlist: Playlist,
- *    click?: () => void
+ *    click?: () => void,
  * }} props 
  * @fires ClickEvent
  */
