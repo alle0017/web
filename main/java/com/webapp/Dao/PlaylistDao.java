@@ -1,33 +1,35 @@
 package com.webapp.Dao;
 
 import java.sql.*;
-import java.sql.Date;
 import java.time.Instant;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.ArrayList;
+import java.util.HashSet;
 
 import com.webapp.Beans.*;
 
 public class PlaylistDao {
       private static final String create = "insert into playlist (name,user_id,date) values(?,?,?)";
       private static final String insertSong = "insert into playlist_song (song_id,playlist_id,ui_order)" +
-                  "select ?,playlist_id,?\n" +
+                  "select ?,p.id as playlist_id,?\n" +
                   "from playlist as p\n" +
                   "where ? = name\n";
       private static final String listPlaylist = "select p.name,p.id,p.date\n" +
                   "from playlist as p\n" +
                   "where p.user_id = ?";
 
-      private static final String listSongs = "select s.name,s.audio_path,s.cover\n" +
+      private static final String listSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" +
                   "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = p.id\n"
                   +
                   "where ? = ps.playlist_id and p.user_id = ?\n" +
                   "order by ps.ui_order asc";
 
-      private static final String updateSongOrder = "UPDATE playlist_song ps\n" +
-                  "JOIN playlist p ON ps.playlist_id = p.id\n" +
-                  "SET ps.ui_order = ?\n" +
-                  "WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;";
+      private static final String listAvailableSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" + //
+                  "from \n" + //
+                  "      song as s\n" + //
+                  "where s.user_id = ? and (?,s.id) not in (select playlist_id, song_id from playlist_song)";
 
       private final Connection connection;
 
@@ -35,68 +37,51 @@ public class PlaylistDao {
             this.connection = connect;
       }
 
-      private PreparedStatement createPlaylist(int userId, String name) throws SQLException {
-            PreparedStatement query;
+      private void create(int userId, String name) throws SQLException {
+            try (PreparedStatement check = connection
+                        .prepareStatement("SELECT id FROM playlist WHERE name = ? AND user_id = ?");) {
 
-            query = connection.prepareStatement(create);
-            query.setString(1, name);
-            query.setInt(2, userId);
-            query.executeUpdate();
-            return query;
-      }
+                  check.setString(1, name);
+                  check.setInt(2, userId);
 
-      private PreparedStatement addSongToPlaylist(String playlist, int songId, long uiOrder) throws SQLException {
-            PreparedStatement query;
+                  if (!check.executeQuery().next()) {
 
-            query = connection.prepareStatement(insertSong);
-            query.setInt(1, songId);
-            query.setLong(2, uiOrder);
-            query.setString(3, playlist);
-            query.executeUpdate();
-            return query;
-      }
-
-      private PreparedStatement changeUiOrderOfSong(int userId, int playlistId, int songId, long uiOrder)
-                  throws SQLException {
-            PreparedStatement query;
-
-            query = connection.prepareStatement(updateSongOrder);
-            query.setLong(1, uiOrder);
-            query.setInt(2, songId);
-            query.setInt(3, playlistId);
-            query.setInt(4, userId);
-
-            query.executeUpdate();
-            return query;
-      }
-
-      public void createPlaylistWithSongs(int userId, String name, List<Song> songs) throws SQLException {
-            List<PreparedStatement> p = new ArrayList<>();
-
-            try {
-                  connection.setAutoCommit(false);
-
-                  p.add(createPlaylist(userId, name));
-
-                  songs.sort((s1, s2) -> s1.getPublication().compareTo(s2.getPublication()));
-
-                  for (int i = 0; i < songs.size(); i++) {
-                        Song song = songs.get(i);
-
-                        p.add(addSongToPlaylist(name, song.getId(), i));
-                  }
-
-                  connection.commit();
-            } catch (SQLException e) {
-                  connection.rollback();
-                  e.printStackTrace();
-            } finally {
-                  connection.setAutoCommit(true);
-
-                  for (PreparedStatement statement : p) {
-                        statement.close();
+                        try (PreparedStatement createStatement = connection
+                                    .prepareStatement(create);) {
+                              createStatement.setString(1, name);
+                              createStatement.setInt(2, userId);
+                              createStatement.setDate(3, new Date(Instant.now().toEpochMilli()));
+                              createStatement.executeUpdate();
+                        }
                   }
             }
+      }
+
+      private List<Integer> filterPossessed(int userid, List<Integer> songs) throws SQLException {
+            List<Integer> filtered = new ArrayList<>();
+
+            try (PreparedStatement checkSong = connection
+                        .prepareStatement(
+                                    "SELECT id FROM song WHERE user_id = ? AND id IN ("
+                                                + songs.stream().map(s -> "?").collect(Collectors.joining(", "))
+                                                + ")  ORDER BY artist ASC,publication ASC");) {
+                  checkSong.setInt(1, userid);
+
+                  for (int i = 0; i < songs.size(); i++) {
+                        checkSong.setInt(i + 2, songs.get(i));
+                  }
+
+                  ResultSet res = checkSong.executeQuery();
+                  Set<Integer> existingIds = new HashSet<>();
+
+                  while (res.next()) {
+                        existingIds.add(res.getInt("id"));
+                  }
+
+                  filtered = existingIds.stream().collect(Collectors.toList());
+            }
+
+            return filtered;
       }
 
       public List<Playlist> listAllPlaylists(int userId) {
@@ -129,6 +114,15 @@ public class PlaylistDao {
                         System.out.println("nested error in close of statement:" + nested.getMessage());
                         nested.printStackTrace();
                   }
+            } finally {
+                  try {
+                        if (query != null) {
+                              query.close();
+                        }
+                  } catch (Exception nested) {
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
+                  }
             }
 
             return found;
@@ -151,12 +145,14 @@ public class PlaylistDao {
                         song
                                     .setAudioPath(res.getString("audio_path"))
                                     .setCover(res.getString("cover"))
-                                    .setName(res.getString("name"));
-
+                                    .setName(res.getString("name"))
+                                    .setId(res.getInt("id"))
+                                    .setGenre(res.getInt("genre"));
                         found.add(song);
                   }
             } catch (SQLException e) {
                   e.printStackTrace();
+            } finally {
                   try {
                         if (query != null) {
                               query.close();
@@ -170,82 +166,64 @@ public class PlaylistDao {
             return found;
       }
 
-      public void changeUiOrder(int userId, int playlistId, List<Integer> songs) throws SQLException {
-            List<PreparedStatement> p = new ArrayList<>();
+      public List<Song> getSongsNotContainedInPlaylist(int userId, int playlistId) {
+            PreparedStatement query = null;
+            List<Song> found = new ArrayList<>();
 
             try {
-                  connection.setAutoCommit(false);
 
-                  for (int i = 0; i < songs.size(); i++) {
-                        PreparedStatement query = changeUiOrderOfSong(userId, playlistId, songs.get(i), i);
-                        p.add(query);
-                        query.executeUpdate();
+                  query = connection.prepareStatement(listAvailableSongs);
+                  query.setInt(1, userId);
+                  query.setInt(2, playlistId);
+                  ResultSet res = query.executeQuery();
+
+                  while (res.next()) {
+                        Song song = new Song();
+
+                        song
+                                    .setAudioPath(res.getString("audio_path"))
+                                    .setCover(res.getString("cover"))
+                                    .setName(res.getString("name"))
+                                    .setId(res.getInt("id"))
+                                    .setGenre(res.getInt("genre"));
+                        found.add(song);
                   }
-
-                  connection.commit();
             } catch (SQLException e) {
                   e.printStackTrace();
-                  connection.rollback();
             } finally {
-                  connection.setAutoCommit(true);
-
-                  for (PreparedStatement statement : p) {
-                        statement.close();
+                  try {
+                        if (query != null) {
+                              query.close();
+                        }
+                  } catch (Exception nested) {
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
                   }
             }
+
+            return found;
       }
 
       public void addSongsToPlaylist(int userId, String name, List<Integer> songs) throws SQLException {
-            List<PreparedStatement> toClose = new ArrayList<>();
+            PreparedStatement query = null;
 
             try {
-                  List<PreparedStatement> p = new ArrayList<>();
-
                   connection.setAutoCommit(false);
+                  create(userId, name);
 
-                  PreparedStatement check = connection
-                              .prepareStatement("SELECT id FROM playlists WHERE name = ? AND user_id = ?");
-                  check.setString(1, name);
-                  check.setInt(2, userId);
-                  toClose.add(check);
+                  List<Integer> filtered = filterPossessed(userId, songs);
 
-                  if (!check.executeQuery().next()) {
-                        PreparedStatement createStatement = connection
-                                    .prepareStatement(create);
-                        createStatement.setString(1, name);
-                        createStatement.setInt(2, userId);
-                        createStatement.setDate(3, new Date(Instant.now().toEpochMilli()));
-                        p.add(createStatement);
+                  query = connection.prepareStatement(insertSong);
+
+                  query.setString(3, name);
+
+                  for (int i = 0; i < filtered.size(); i++) {
+                        query.setInt(1, filtered.get(i));
+                        query.setLong(2, i);
+                        query.addBatch();
                   }
 
-                  for (int i = 0; i < songs.size(); i++) {
-                        Integer id = songs.get(i);
-                        PreparedStatement checkSong = connection
-                                    .prepareStatement("SELECT id,publication FROM songs WHERE id = ? AND user_id = ?");
-
-                        checkSong.setInt(1, id);
-                        checkSong.setInt(2, userId);
-
-                        toClose.add(checkSong);
-
-                        ResultSet res = checkSong.executeQuery();
-
-                        if (res.next()) {
-                              res.getDate("publication").toInstant().toEpochMilli();
-                              p.add(
-                                          addSongToPlaylist(
-                                                      name,
-                                                      id,
-                                                      res.getDate("publication")
-                                                                  .toInstant()
-                                                                  .toEpochMilli()));
-                        }
-                  }
-
-                  for (PreparedStatement update : p) {
-                        update.executeUpdate();
-                        toClose.add(update);
-                  }
+                  query.executeBatch();
 
                   connection.commit();
             } catch (SQLException e) {
@@ -253,9 +231,8 @@ public class PlaylistDao {
                   connection.rollback();
             } finally {
                   connection.setAutoCommit(true);
-
-                  for (PreparedStatement statement : toClose) {
-                        statement.close();
+                  if (query != null) {
+                        query.close();
                   }
             }
 

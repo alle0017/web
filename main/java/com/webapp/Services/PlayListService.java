@@ -31,13 +31,4 @@ public class PlayListService {
       public List<Song> getSongs(int userId, int playlistId) {
             return new PlaylistDao(connection).getSongsForPlaylist(userId, playlistId);
       }
-
-      public void reorder(int userId, int playlistId, List<Integer> songs) throws PlayListOrderingException {
-            try {
-                  PlaylistDao dao = new PlaylistDao(connection);
-                  dao.changeUiOrder(userId, playlistId, songs);
-            } catch (Exception e) {
-                  throw new PlayListOrderingException();
-            }
-      }
 }
