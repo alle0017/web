@@ -1,0 +1,7 @@
+/**
+ * @enum {string}
+ */
+export const Home = {
+      Explore: 'Explore your playlists',
+      NoPlaylist: 'No playlist available!'
+}
