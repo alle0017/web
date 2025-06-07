@@ -18,7 +18,7 @@ public class UserDao {
 
 	private static final String registerQuery = "INSERT INTO users (name, surname, username, password)\n" +
 			"VALUES (?,?,?,?)";
-	
+
 	private static final String logoutQuery = "DELETE FROM users " +
 			"WHERE id = ?";
 
@@ -43,7 +43,7 @@ public class UserDao {
 			result.next();
 			user.setId(result.getInt("id"));
 			user.setUsername(result.getString("username"));
-			
+
 			query.close();
 			return user;
 		}
@@ -56,9 +56,9 @@ public class UserDao {
 		PreparedStatement query = connection.prepareStatement(usernameExistsQuery);
 		query.setString(1, username);
 		ResultSet result = query.executeQuery();
-		
+
 		if (!result.isBeforeFirst()) {// result empty (user not autenticated)
-			
+
 			// insert new data into database
 			query = connection.prepareStatement(registerQuery);
 			query.setString(1, name);
@@ -82,8 +82,8 @@ public class UserDao {
 		query.close();
 		return user;
 	}
-	
-	public boolean logout (int id) throws SQLException{
+
+	public boolean logout(int id) throws SQLException {
 		PreparedStatement query = connection.prepareStatement(logoutQuery);
 		query.setInt(1, id);
 		query.executeUpdate();

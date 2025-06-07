@@ -21,7 +21,8 @@ public class Login extends AuthBaseServlet {
 			throws ServletException, IOException {
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
-		if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
+		if (username == null || username.isEmpty() || password == null || password.isEmpty()
+				|| username.length() >= 250 || password.length() >= 250) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST,
 					"Incorrect arguments: passing null or empty arguments");
 		} else {

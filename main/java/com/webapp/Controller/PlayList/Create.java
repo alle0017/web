@@ -29,7 +29,7 @@ public class Create extends DataBaseServlet {
                   return;
             }
 
-            if (playlistName == null) {
+            if (playlistName == null || playlistName.isEmpty() || playlistName.length() >= 250) {
                   res.sendError(HttpServletResponse.SC_BAD_REQUEST, "invalid playlist name");
                   return;
             }
