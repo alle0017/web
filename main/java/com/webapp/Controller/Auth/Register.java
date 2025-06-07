@@ -44,8 +44,8 @@ public class Register extends AuthBaseServlet {
 				|| password.length() >= 250
 				|| surname.length() >= 250
 				|| name.length() >= 250) {
-			response.sendError(HttpServletResponse.SC_BAD_REQUEST,
-					"Incorrect arguments: passing null or empty arguments");
+			response.sendRedirect(request.getContextPath()
+					+ "/login?error=Incorrect arguments: passing null or empty arguments");
 		} else {
 			try {
 				User u = authService.register(name, surname, username, password);
@@ -55,8 +55,7 @@ public class Register extends AuthBaseServlet {
 				request.getRequestDispatcher("/app/home").forward(request, response);
 
 			} catch (DataBaseProcessingException e) {
-				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-						"Internal database processing error" + e.getMessage());
+				response.sendRedirect(request.getContextPath() + "/login?error=internal error");
 			}
 		}
 

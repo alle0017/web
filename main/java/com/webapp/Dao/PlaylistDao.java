@@ -4,7 +4,6 @@ import java.sql.*;
 import java.time.Instant;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -14,7 +13,7 @@ import com.webapp.Beans.*;
 public class PlaylistDao {
       private static final String create = "insert into playlist (name,user_id,date) values(?,?,?)";
       private static final String insertSong = "insert into playlist_song (song_id,playlist_id,ui_order)" +
-                  "select ?,p.id as playlist_id,?\n" +
+                  "select ?,p.id as playlist_id, (SELECT IFNULL(MAX(ui_order), 0) + 1 FROM playlist_song)\n" +
                   "from playlist as p\n" +
                   "where ? = name\n";
       private static final String listPlaylist = "select p.name,p.id,p.date\n" +

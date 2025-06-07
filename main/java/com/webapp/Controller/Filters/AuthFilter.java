@@ -27,7 +27,6 @@ public class AuthFilter implements Filter {
             // access denied
             // redirect to the login
 
-            // req.getRequestDispatcher().forward(request,response);
             res.sendRedirect(req.getContextPath() + "/login");
       }
 }
