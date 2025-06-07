@@ -32,8 +32,18 @@ public class Register extends AuthBaseServlet {
 		String surname = request.getParameter("surname");
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
-		if (username == null || username.isEmpty() || password == null || password.isEmpty() ||
-				name == null || name.isEmpty() || surname == null || surname.isEmpty()) {
+		if (username == null
+				|| username.isEmpty()
+				|| password == null
+				|| password.isEmpty()
+				|| name == null
+				|| name.isEmpty()
+				|| surname == null
+				|| surname.isEmpty()
+				|| password.length() >= 250
+				|| username.length() >= 250
+				|| name.length() >= 250
+				|| surname.length() >= 250) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST,
 					"Incorrect arguments: passing null or empty arguments");
 		} else {

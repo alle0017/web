@@ -24,12 +24,12 @@ public class Create extends DataBaseServlet {
             String playlistName = req.getParameter("playlistName");
             String[] songs = req.getParameterValues("songs");
 
-            if (songs == null) {
+            if (songs == null || songs.length <= 0) {
                   res.sendError(HttpServletResponse.SC_BAD_REQUEST, "invalid list of songs");
                   return;
             }
 
-            if (playlistName == null) {
+            if (playlistName == null || playlistName.isEmpty() || playlistName.length() >= 250) {
                   res.sendError(HttpServletResponse.SC_BAD_REQUEST, "invalid playlist name");
                   return;
             }

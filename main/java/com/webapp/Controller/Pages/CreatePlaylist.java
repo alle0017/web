@@ -18,6 +18,7 @@ public class CreatePlaylist extends DataBaseServlet {
       private static final long serialVersionUID = 1L;
       private static final String PATH = "playlist-creation";
 
+      @Override
       protected void doGet(HttpServletRequest request, HttpServletResponse response)
                   throws ServletException, IOException {
             Map<String, Object> params = new HashMap<>();
@@ -28,9 +29,6 @@ public class CreatePlaylist extends DataBaseServlet {
             }
 
             Connection connection = getConnection();
-
-            // params.put("songs", new SongService(connection).getSongs(new
-            // RequestContext(request).getUserId()));
 
             releaseConnection(connection);
 

@@ -27,7 +27,12 @@ public class Login extends AuthBaseServlet {
 			throws ServletException, IOException {
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
-		if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
+		if (username == null
+				|| username.isEmpty()
+				|| password == null
+				|| password.isEmpty()
+				|| password.length() >= 250
+				|| username.length() >= 250) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST,
 					"Incorrect arguments: passing null or empty arguments");
 		} else {
@@ -41,7 +46,7 @@ public class Login extends AuthBaseServlet {
 
 				// forward to playlist page
 				response.sendRedirect(request.getContextPath() + "/app/home");
-				//request.getRequestDispatcher("/app/home").forward(request, response);
+				// request.getRequestDispatcher("/app/home").forward(request, response);
 			}
 
 			catch (DataBaseProcessingException e) {
@@ -52,7 +57,7 @@ public class Login extends AuthBaseServlet {
 			} catch (AutenticationFailedException e) {
 
 				// Wrong credentials, forwarding to Login to do another autentication
-				//request.getRequestDispatcher("/login").forward(request, response);
+				// request.getRequestDispatcher("/login").forward(request, response);
 				response.sendRedirect(request.getContextPath() + "/login");
 			} catch (Exception e) {
 				e.printStackTrace();
