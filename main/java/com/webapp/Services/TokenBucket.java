@@ -1,7 +1,10 @@
 package com.webapp.Services;
 
+import java.io.Serializable;
 import java.util.*;
 import java.util.function.*;
+
+import com.webapp.Exceptions.ShutdownException;
 
 /**
  * class that implements a token bucket architecture.
@@ -18,7 +21,7 @@ import java.util.function.*;
  * deletion schedule of
  * instances.
  */
-public class TokenBucket<T> {
+public class TokenBucket<T> implements Serializable {
       private class Token {
             private final T value;
             private int creation;
@@ -29,14 +32,17 @@ public class TokenBucket<T> {
             }
       }
 
-      private final static long SLEEP_TIME = 5000;
-      private final static int TTL = 3; // wait for 5000*3 before deleting a token;
+      private static final long SLEEP_TIME = 5000;
+      /* wait for 15000 before deleting a token */
+      private static final int TTL = 3;
 
       private final List<T> bucket;
       private final List<Token> dirty;
       private final Thread cleaner;
       private final Supplier<T> constructor;
       private final Consumer<T> destroyer;
+
+      private boolean running = true;
 
       public TokenBucket(Supplier<T> constructor, Consumer<T> destroyer) {
             this.bucket = new ArrayList<>();
@@ -48,15 +54,17 @@ public class TokenBucket<T> {
             // https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html#GUID-6444CF1A-FCAD-4F8A-877F-4A72AA0143B7
             // as reference
             cleaner = new Thread(() -> {
-                  while (true) {
+                  while (running) {
                         try {
                               Thread.sleep(SLEEP_TIME);
                               clean();
                         } catch (InterruptedException e) {
+                              Thread.currentThread().interrupt();
                               e.printStackTrace();
                         }
                   }
             });
+
             cleaner.start();
             cleaner.setPriority(Thread.MIN_PRIORITY);
       }
@@ -91,7 +99,7 @@ public class TokenBucket<T> {
       public synchronized T create() {
             T token = null;
 
-            if (dirty.size() > 0) {
+            if (!dirty.isEmpty()) {
                   token = dirty.remove(0).value;
             } else {
                   token = constructor.get();
@@ -123,8 +131,10 @@ public class TokenBucket<T> {
       /**
        * call the destroyer on each object, even if is currently active (a.k.a was not
        * deleted with {@link TokenBucket#destroy(Object)} )
+       * 
+       * @throws ShutdownException if the thread throws error while joining
        */
-      public void clear() {
+      public void clear() throws ShutdownException {
             for (Token token : dirty) {
                   destroyer.accept(token.value);
             }
@@ -134,6 +144,12 @@ public class TokenBucket<T> {
             }
 
             dirty.clear();
-            cleaner.interrupt();
+            running = false;
+            try {
+                  cleaner.join();
+            } catch (InterruptedException e) {
+                  cleaner.interrupt();
+                  throw new ShutdownException();
+            }
       }
 }

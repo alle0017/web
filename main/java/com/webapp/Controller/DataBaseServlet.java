@@ -4,6 +4,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import java.sql.*;
 
+import com.webapp.Exceptions.ShutdownException;
 import com.webapp.Services.TokenBucket;
 
 public abstract class DataBaseServlet extends HttpServlet {
@@ -11,6 +12,7 @@ public abstract class DataBaseServlet extends HttpServlet {
 
       private TokenBucket<Connection> bucket;
 
+      @Override
       public void init() throws ServletException {
             try {
                   ServletContext context = getServletContext();
@@ -23,7 +25,6 @@ public abstract class DataBaseServlet extends HttpServlet {
                                           return DriverManager.getConnection(url);
                                     } catch (SQLException e) {
                                           e.printStackTrace();
-                                          // throw new UnavailableException("Cannot load database driver!");
                                     }
                                     return null;
                               },
@@ -52,9 +53,16 @@ public abstract class DataBaseServlet extends HttpServlet {
             bucket.destroy(connection);
       }
 
+      @Override
       public void destroy() {
-            if (bucket != null) {
+            if (bucket == null) {
+                  return;
+            }
+
+            try {
                   bucket.clear();
+            } catch (ShutdownException e) {
+                  System.out.println(e.getMessage());
             }
       }
 }
