@@ -68,7 +68,7 @@
                   </figure>
                   <div th:text="Page ${index + 1}">Page 2</div>
                   <div style="margin-top: 150px; display: flex; align-content: center; justify-content: center; ">
-                        <form th:action="@{/app/create-playlist}" method="post">
+                        <form th:action="@{/app/create-playlist}?playlistName=${playlist.title}" method="post">
       
                               <button class="row" type="submit">update</button>
                               <div style="overflow-y: scroll; max-height: 400px; margin-top: 30px; display: flex; justify-content: center;">
