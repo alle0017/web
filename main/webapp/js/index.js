@@ -1,6 +1,6 @@
 import { home } from "./pages/home.js";
 import { newPlaylist } from "./pages/new-playlist.js";
-import { Api, get, mount } from "./utils/router.js";
+import { Api, get, } from "./utils/router.js";
 
 window.addEventListener('load', () => {
       /**
@@ -32,12 +32,7 @@ window.addEventListener('load', () => {
             active = /**@type {HTMLElement}*/(e.target);
             active.classList.add('active');
 
-            //get(Api.ListPlaylist, home, () => console.error("error"));
-            mount(      
-                  newPlaylist([
-                        
-                  ])
-            );
+            get(Api.AvailableSongs, newPlaylist, () => console.error("error"));
       });
       document.getElementById('new-song')
 

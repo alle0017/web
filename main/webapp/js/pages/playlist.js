@@ -1,6 +1,6 @@
 import { div, element, img, text } from "../utils/lib.js";
 import { song } from "../utils/component.js";
-import { createPlaylist, get, Icons, listSongNotInPlaylist, mount, } from "../utils/router.js";
+import { get, Icons, listSongNotInPlaylist, mount, } from "../utils/router.js";
 import { PlaylistLabel } from "../lang/playlist.js";
 import { reorder } from "./reorder.js";
 import { newPlaylist } from "./new-playlist.js";
@@ -134,7 +134,8 @@ export const playlistCarousel = (() => {
                                           next
                                     ]
                               }),
-                              audioPlayer
+                              audioPlayer,
+                              
                         ]
                   })
             ]

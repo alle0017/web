@@ -41,7 +41,7 @@ export const newPlaylist = (() => {
       const input = /**@type {HTMLInputElement} */(element('input', {id: 'text', class: 'row'}));
       const form = div({
             class: "card-content",
-            style: "display: grid; padding: 30px;",
+            style: "display: grid;",
             children: [
                   input,
                   button({
@@ -66,15 +66,15 @@ export const newPlaylist = (() => {
                   })
             ]
       });
-      const root = div({style: "overflow-y: scroll; max-height: 400px; margin-top: 30px;"});
+      const root = div({style: "overflow-y: scroll; max-height: 400px; margin-top: 30px; justify-content: center; display: grid;"});
       const page = div({
-            style: "margin-top: 30%; display: flex; align-content: center; justify-content: center;",
+            style: "margin-top: 150px; display: flex; align-content: center; justify-content: center;",
             children: [
                   div({
                         children: [
                               div({
                                     class: "card",
-                                    style: "min-width: max-content;",
+                                    style: "min-width: max-content; height: 250px; padding: 20px;",
                                     children: [
                                           div({
                                                 class: "card-title",
@@ -102,7 +102,7 @@ export const newPlaylist = (() => {
        */
       return (songs, playlist = null) => { 
 
-            if (playlist) {
+            if (playlist || songs.length <= 0) {
                   input.remove();
                   input.value = playlist.name;
             } else if (!input.isConnected) {
