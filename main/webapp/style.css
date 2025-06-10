@@ -158,6 +158,17 @@ button:active, .button-anchor:active {
       height: 100px;
       object-fit: cover;
 }
+.song-form {
+      padding: 20px; 
+      margin-top: 10%; 
+      width: 100px; 
+      height: 100px; 
+      max-height: 100px; 
+      max-width: 300px; 
+      justify-content: center;
+      gap: 10px;
+      font-size: 20px;
+}
 
 .form {
       position: absolute;

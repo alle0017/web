@@ -24,9 +24,9 @@
                   <a href="./login.html" th:href="@{/app/logout}">logout</a>
             </li>
       </ul>
-      <div style="margin-top: 30%; display: flex; align-content: center; justify-content: center; ">
+      <div style="margin-top: 150px; display: flex; align-content: center; justify-content: center; ">
             <form th:action="@{/app/create-playlist}" method="post">
-                  <div class="card" style="min-width: max-content;">
+                  <div class="card" style="min-width: max-content; max-height: 300px;">
                         <div class="card-title">
                               <span>create a playlist</span>
                         </div>
@@ -37,8 +37,15 @@
                               <button class="bg-color row" type="submit">create</button>
                         </div>
                   </div>
-                  <div style="overflow-y: scroll; max-height: 400px; margin-top: 30px;">
-                        <div th:replace="~{fragments/songs-list :: list(songs=${songs})}">
+                  <div style="overflow-y: scroll; max-height: 400px; margin-top: 30px; display: flex; justify-content: center;">
+                        <div th:each="song: ${songs}">
+                              <div>
+                                    <div class="card bg-color song-form" th:each="song: ${songs}">
+                                          <img th:src="${song.cover}" src="../../../../../Senza titolo.jpg" class="song-cover" />
+                                          <span th:text="${song.name}">title</span>
+                                          <input type="checkbox" name="songs" th:value="${song.id}" style="width: 80px;" />
+                                    </div>
+                              </div>
                         </div>
                   </div>
             </form>
