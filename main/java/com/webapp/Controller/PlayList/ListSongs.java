@@ -38,7 +38,9 @@ public class ListSongs extends DataBaseServlet {
 
             Integer index = 0;
             Connection connection = getConnection();
-            List<Song> songs = new PlayListService(connection).getSongs(ctx.getUserId(), playlistId);
+            PlayListService service = new PlayListService(connection);
+            List<Song> songs = service.getSongs(ctx.getUserId(), playlistId);
+            List<Song> update = service.getSongsNotInPlaylist(ctx.getUserId(), playlistId);
             Song current = null;
 
             releaseConnection(connection);
@@ -77,6 +79,7 @@ public class ListSongs extends DataBaseServlet {
             params.put("songs", songs);
             params.put("index", index);
             params.put("current", current);
+            params.put("updates", update);
 
             TemplateService.instance(getServletContext()).render(playlistPath, req, res, params);
       }

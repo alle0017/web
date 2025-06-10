@@ -31,4 +31,8 @@ public class PlayListService {
       public List<Song> getSongs(int userId, int playlistId) {
             return new PlaylistDao(connection).getSongsForPlaylist(userId, playlistId);
       }
+
+      public List<Song> getSongsNotInPlaylist(int userId, int playlistId) {
+            return new PlaylistDao(connection).getSongsNotContainedInPlaylist(userId, playlistId);
+      }
 }
