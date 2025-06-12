@@ -7,8 +7,8 @@ public class DataBaseProcessingException extends Exception {
 		String stack = "";
 		StackTraceElement[] trace = e.getStackTrace();
 
-		for (int i = 0; i < trace.length; i++) {
-			stack += trace[i].toString() + "\n";
+		for (StackTraceElement element : trace) {
+			stack += element.toString() + "\n";
 		}
 
 		return stack;

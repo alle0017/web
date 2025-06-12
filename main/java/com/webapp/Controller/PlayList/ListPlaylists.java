@@ -4,15 +4,14 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.util.HashMap;
 import java.util.Map;
-
 import com.webapp.Beans.RequestContext;
 import com.webapp.Controller.DataBaseServlet;
 import com.webapp.Services.PlayListService;
 import com.webapp.Services.TemplateService;
-
-import jakarta.servlet.*;
-import jakarta.servlet.http.*;
-import jakarta.servlet.annotation.*;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/app/home")
 public class ListPlaylists extends DataBaseServlet {

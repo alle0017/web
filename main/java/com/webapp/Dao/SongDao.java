@@ -5,7 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import com.webapp.Beans.Song;
-
 import jakarta.servlet.http.Part;
 
 public class SongDao {
@@ -18,7 +17,12 @@ public class SongDao {
 			+ "FROM song "
 			+ "WHERE user_id = ? AND id = ?";
 
-	public static final String create = "";
+	public static final String getGenre = "SELECT name"
+	        + "FROM genre_type"
+	        + "WHERE name = ?";
+
+	public static final String createSong = "INSERT INTO song (name, audio_path, user_id, album_name, artist, publication, cover, genre)\n"
+	        + "VALUES (?,?,?,?,?,?,?,?)";
 
 	private final Connection connection;
 
@@ -32,7 +36,7 @@ public class SongDao {
 
 		query = connection.prepareStatement(getSongInfo);
 		query.setInt(1, userId);
-		query.setString(2, songName);
+		// query.setString(2, songName);
 		ResultSet queryResult = query.executeQuery();
 
 		if (!queryResult.isBeforeFirst()) {// result empty (song doesn't exist)
@@ -42,7 +46,7 @@ public class SongDao {
 			song = new Song();
 			queryResult.next();
 
-			song.setName(songName);
+			// song.setName(songName);
 			song.setAlbumName(queryResult.getString("album_name"));
 			song.setArtist(queryResult.getString("artist_name"));
 			song.setPublication(queryResult.getDate("pubblication"));
@@ -80,4 +84,37 @@ public class SongDao {
 		return null;
 	}
 
+	public boolean isGenreValid(String genre) throws SQLException{
+	    PreparedStatement query;
+        query = connection.prepareStatement(getGenre);
+        query.setString(1,genre);
+        ResultSet result = query.executeQuery();
+
+        //if result contains a value, genre is correct
+        if(!result.isBeforeFirst()) {
+            query.close();
+            return true;
+        }
+        //if it isn't, return false
+        query.close();
+        return false;
+	}
+
+	public void create(int userId, String songName, String artistName, String date,
+            String albumName, String genre, String audioPath, String albumImagePath) throws SQLException{
+	    PreparedStatement query;
+	    query = connection.prepareStatement(createSong);
+	    query.setString(1,songName);
+	    query.setString(2, audioPath);
+	    query.setInt(3, userId);
+	    query.setString(4, albumName);
+	    query.setString(5, artistName);
+	    query.setDate(6,java.sql.Date.valueOf(date));
+	    query.setString(7, albumImagePath);
+	    query.setString(8, genre);
+
+	    query.executeUpdate();
+	    query.close();
+	    return;
+    }
 }

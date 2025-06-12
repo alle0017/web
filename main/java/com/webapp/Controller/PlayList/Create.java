@@ -1,17 +1,17 @@
 package com.webapp.Controller.PlayList;
 
-import jakarta.servlet.*;
-import jakarta.servlet.annotation.*;
-import jakarta.servlet.http.*;
-
-import java.io.*;
+import java.io.IOException;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
-
 import com.webapp.Beans.RequestContext;
 import com.webapp.Controller.DataBaseServlet;
 import com.webapp.Services.PlayListService;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/app/create-playlist")
 @MultipartConfig
@@ -38,8 +38,8 @@ public class Create extends DataBaseServlet {
             try {
                   List<Integer> songIds = new ArrayList<>();
 
-                  for (int i = 0; i < songs.length; i++) {
-                        songIds.add(Integer.parseInt(songs[i]));
+                  for (String song : songs) {
+                        songIds.add(Integer.parseInt(song));
                   }
 
                   new PlayListService(connection).create(ctx.getUserId(), playlistName, songIds);

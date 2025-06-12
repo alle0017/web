@@ -24,7 +24,30 @@
 body {
       background-color: var(--background);
       overflow-x: hidden;
+      margin: 0;
 }
+
+.two-column-container {
+    display: flex;
+    gap: 20px; /* space between columns */
+}
+
+.column {
+    flex: 1; /* both take up equal width */
+}
+
+.song-creation-card{
+	  width: 30%;
+      height: 90%;
+      min-width: 100px;
+      min-height: 100px;
+      background-color: var(--primary);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+}
+
 
 .card {
       width: 30%;

@@ -2,57 +2,63 @@ package com.webapp.Services;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-
 import com.webapp.Beans.Song;
 import com.webapp.Dao.SongDao;
 import com.webapp.Exceptions.DataBaseProcessingException;
+import com.webapp.Exceptions.GenreNotValidException;
 import com.webapp.Exceptions.SongNotFoundException;
 
 public class SongService {
 	private final Connection connection;
-	
+
 	public SongService(Connection connection) {
 		this.connection = connection;
 	}
-	
+
 	/**
 	 * Returns the infos of requested user Song
+	 *
 	 * @param userId
 	 * @param songId
 	 * @return requested song
 	 * @throws DataBaseProcessingException SongNotFoundException
 	 */
-	public Song getSongInfo(int userId, int songId) throws Exception{
+	public Song getSongInfo(int userId, int songId)
+	        throws DataBaseProcessingException, SongNotFoundException{
+
 		SongDao songDao = new SongDao(connection);
 		Song song = null;
+
 		try {
 			song = songDao.getSongInfo(userId, songId);
-		}
-		catch (SQLException e){
+
+		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new DataBaseProcessingException(e);
 		}
-		if(song == null) {
+
+		if (song == null) {
 			throw new SongNotFoundException();
+
 		}
 		return song;
 	}
-		
+
 	/**
 	 * Returns audio file of selected song
+	 *
 	 * @param userId
 	 * @param songId
 	 * @return
 	 * @throws Exception
 	 */
-	public String getAudio(int userId, int songId) throws Exception{
+	public String getAudio(int userId, int songId) throws Exception {
 		SongDao songDao = new SongDao(connection);
 		String audioPath = null;
 		try {
 			audioPath = songDao.getAudioPath(userId, songId);
-			
-		}
-		catch (SQLException e){
+
+		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new DataBaseProcessingException(e);
 		}
@@ -61,14 +67,32 @@ public class SongService {
 		}
 		return audioPath;
 	}
-		
-	//get all songs from user
-	
-	//create song
-	
-	
-	
-	
-	
+
+	// get all songs from user
+
+	// create song
+	public void create (int userId, String songName, String artistName, String date,
+	        String albumName, String genre, String audioPath, String albumImagePath) throws DataBaseProcessingException, GenreNotValidException{
+
+	    SongDao songDao = new SongDao(this.connection);
+	    try {
+	        //verify that selected genre actually exists
+	        if(songDao.isGenreValid(genre)) {
+
+	            songDao.create(userId, songName, artistName, date, albumName, genre, audioPath, albumImagePath);
+
+	        }
+	        else {
+	            throw new GenreNotValidException();
+	        }
+
+
+	    } catch(SQLException e) {
+	        e.printStackTrace();
+	        throw new DataBaseProcessingException();
+	    }
+
+
+	}
 
 }

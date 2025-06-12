@@ -1,11 +1,11 @@
 package com.webapp.Services;
 
 import java.sql.Connection;
-import java.util.*;
-
-import com.webapp.Beans.*;
+import java.util.List;
+import com.webapp.Beans.Playlist;
+import com.webapp.Beans.Song;
 import com.webapp.Dao.PlaylistDao;
-import com.webapp.Exceptions.*;
+import com.webapp.Exceptions.PlayListCreationException;
 
 public class PlayListService {
       private final Connection connection;

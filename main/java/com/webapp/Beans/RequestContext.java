@@ -6,7 +6,7 @@ import jakarta.servlet.http.HttpSession;
 public class RequestContext {
       private final HttpSession session;
 
-      public RequestContext(HttpServletRequest req) {    
+      public RequestContext(HttpServletRequest req) {
             session = req.getSession();
       }
 

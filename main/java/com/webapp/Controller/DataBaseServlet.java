@@ -1,17 +1,21 @@
 package com.webapp.Controller;
 
-import jakarta.servlet.*;
-import jakarta.servlet.http.*;
-import java.sql.*;
-
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import com.webapp.Services.TokenBucket;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.UnavailableException;
+import jakarta.servlet.http.HttpServlet;
 
 public abstract class DataBaseServlet extends HttpServlet {
       private static final long serialVersionUID = 1L;
 
       private TokenBucket<Connection> bucket;
 
-      public void init() throws ServletException {
+      @Override
+    public void init() throws ServletException {
             try {
                   ServletContext context = getServletContext();
                   String url = context.getInitParameter("dbURL");
@@ -52,7 +56,8 @@ public abstract class DataBaseServlet extends HttpServlet {
             bucket.destroy(connection);
       }
 
-      public void destroy() {
+      @Override
+    public void destroy() {
             if (bucket != null) {
                   bucket.clear();
             }

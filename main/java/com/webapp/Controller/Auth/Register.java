@@ -1,13 +1,12 @@
 package com.webapp.Controller.Auth;
 
+import java.io.IOException;
+import com.webapp.Beans.User;
+import com.webapp.Exceptions.DataBaseProcessingException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
-
-import com.webapp.Beans.User;
-import com.webapp.Exceptions.DataBaseProcessingException;
 
 /*
  * TODO:
@@ -26,7 +25,8 @@ public class Register extends AuthBaseServlet {
 		super.init();
 	}
 
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+	@Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		String name = request.getParameter("name");
 		String surname = request.getParameter("surname");

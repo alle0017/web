@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Listen to your favorite music!</title>
+      <link rel="stylesheet" type="text/css" media="all" href="../../style.css" th:href="@{/style.css}" />
+      <link rel="icon" type="image/x-icon" th:href="@{/resources/logo.png}" href="../../resources/logo.png">
+</head>
+
+<body>
+      <ul class="navbar horizontal">
+            <li>
+                  <a href="./login.html" th:href="@{/app/home}">home</a>
+            </li>
+            <li>
+                  <a href="./playlist-creation.html" th:href="@{/app/create}">create playlist</a>
+            </li>
+            <li>
+                  <a href="./playlist-creation.html" th:href="@{/app/song-creation}">new song</a>
+            </li>
+            <li>
+                  <a href="./login.html" th:href="@{/app/logout}">logout</a>
+            </li>
+      </ul>
+      
+      <div class="card-title" style="min-width: max-content; font-size: 24px;" th:text="${song.name}">
+		"Song Name"
+      </div>
+      <div class="card-title" style="min-width: max-content; font-size: 18px;" th:text="${song.artist}">
+		"Artist Name"
+      </div>
+      
+      <img class="song-cover" th:src="@{${song.cover}}" src="../../../../../Senza titolo.jpg" alt="song cover" />
+      
+      <figure>
+        <audio controls th:src="@{${current.audioPath}}">
+       		Your browser does not support the audio element.
+        </audio>
+      </figure>
+      
+      <div class="card-title" style="min-width: max-content; font-size: 18px;" th:text="${song.album}">
+		"Album Name"
+      </div>
+      
+      <div class="card-title" style="min-width: max-content; font-size: 18px;" th:text="${song.pubblication}">
+		"Pubblication Date"
+      </div>
+      
+      <div class="card-title" style="min-width: max-content; font-size: 18px;" th:text="${song.genre}">
+		"Genre"
+      </div>
+      
+      <div th:if="${error}" class="error" th:text="${error}"></div>
+      
+</body>
+
+</html>

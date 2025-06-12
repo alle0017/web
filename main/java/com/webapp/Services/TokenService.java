@@ -2,10 +2,8 @@ package com.webapp.Services;
 
 import java.util.Random;
 import java.util.UUID;
-
 import com.webapp.Beans.RequestContext;
 import com.webapp.Exceptions.ParameterValidationException;
-
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -124,9 +122,7 @@ public class TokenService {
                   return false;
             }
 
-            for (int i = 0; i < cookies.length; i++) {
-                  Cookie c = cookies[i];
-
+            for (Cookie c : cookies) {
                   if (c.getName().equals(AuthTokenName)) {
                         String userId = c.getValue();
                         // do stuff with the username ex. decrypt

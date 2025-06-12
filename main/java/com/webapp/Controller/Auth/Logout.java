@@ -2,10 +2,8 @@ package com.webapp.Controller.Auth;
 
 import java.io.IOException;
 import java.sql.SQLException;
-
 import com.webapp.Beans.RequestContext;
 import com.webapp.Dao.UserDao;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,7 +22,8 @@ public class Logout extends AuthBaseServlet {
 		super.init();
 	}
 
-	protected void doGet(HttpServletRequest request,
+	@Override
+    protected void doGet(HttpServletRequest request,
 			HttpServletResponse response) throws ServletException, IOException {
 		RequestContext ctx = new RequestContext(request);
 		UserDao userDao = new UserDao(getConnection());
@@ -53,7 +52,7 @@ public class Logout extends AuthBaseServlet {
 							tokenService.deleteToken(request, response);
 						}
 						// redirect to login
-						
+
 						//response.sendRedirect(request.getContextPath() + "/auth/login");
 						request.getRequestDispatcher("/login").forward(request, response);
 					} else {
