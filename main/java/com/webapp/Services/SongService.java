@@ -2,6 +2,9 @@ package com.webapp.Services;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.webapp.Beans.Song;
 import com.webapp.Dao.SongDao;
 import com.webapp.Exceptions.DataBaseProcessingException;
@@ -23,8 +26,7 @@ public class SongService {
 	 * @return requested song
 	 * @throws DataBaseProcessingException SongNotFoundException
 	 */
-	public Song getSongInfo(int userId, int songId)
-	        throws DataBaseProcessingException, SongNotFoundException{
+	public Song getSongInfo(int userId, int songId) throws DataBaseProcessingException, SongNotFoundException {
 
 		SongDao songDao = new SongDao(connection);
 		Song song = null;
@@ -67,31 +69,35 @@ public class SongService {
 		}
 		return audioPath;
 	}
+	
+	public List<String> getAllGenres() throws SQLException{
+		SongDao songDao = new SongDao(connection);
+		List<String> genres = new ArrayList<>();
+		genres = songDao.getAllGenres();
+		return genres;
+	}
 
 	// get all songs from user
 
 	// create song
-	public void create (int userId, String songName, String artistName, String date,
-	        String albumName, String genre, String audioPath, String albumImagePath) throws DataBaseProcessingException, GenreNotValidException{
+	public void create(int userId, String songName, String artistName, String date, String albumName, String genre,
+			String audioPath, String albumImagePath) throws DataBaseProcessingException, GenreNotValidException {
 
-	    SongDao songDao = new SongDao(this.connection);
-	    try {
-	        //verify that selected genre actually exists
-	        if(songDao.isGenreValid(genre)) {
+		SongDao songDao = new SongDao(this.connection);
+		try {
+			// verify that selected genre actually exists
+			if (songDao.isGenreValid(genre)) {
 
-	            songDao.create(userId, songName, artistName, date, albumName, genre, audioPath, albumImagePath);
+				songDao.create(userId, songName, artistName, date, albumName, genre, audioPath, albumImagePath);
 
-	        }
-	        else {
-	            throw new GenreNotValidException();
-	        }
+			} else {
+				throw new GenreNotValidException();
+			}
 
-
-	    } catch(SQLException e) {
-	        e.printStackTrace();
-	        throw new DataBaseProcessingException();
-	    }
-
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new DataBaseProcessingException();
+		}
 
 	}
 

@@ -28,7 +28,6 @@ public class Logout extends AuthBaseServlet {
 		RequestContext ctx = new RequestContext(request);
 		UserDao userDao = new UserDao(getConnection());
 		int id;
-		boolean loggedOut = false;
 
 		// check if user has context
 		if (!request.getSession().isNew()) {
@@ -37,30 +36,22 @@ public class Logout extends AuthBaseServlet {
 			if (ctx.hasUserId()) {
 
 				id = ctx.getUserId();
-				try {
-					loggedOut = userDao.logout(id);
-				} catch (SQLException e) {
-					response.sendError(
-							HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-							"Internal database processing error");
-				} finally {
-					if (loggedOut) {
-						// check if user has token
-						if (tokenService.validateRequest(request)) {
-
-							// delete associated token
-							tokenService.deleteToken(request, response);
-						}
-						// redirect to login
-
-						//response.sendRedirect(request.getContextPath() + "/auth/login");
-						request.getRequestDispatcher("/login").forward(request, response);
-					} else {
-						response.sendError(
-								HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-								"Database could not remove user data from table");
-					}
+				
+				// check if user has token
+				if (tokenService.validateRequest(request)) {
+					// delete associated token
+					tokenService.deleteToken(request, response);
 				}
+				// redirect to login
+
+				//response.sendRedirect(request.getContextPath() + "/auth/login");
+				request.getRequestDispatcher("/login").forward(request, response);
+			}
+			else {
+				response.sendError(
+						HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+						"Database could not remove user data from table");
+				
 			}
 		}
 	}

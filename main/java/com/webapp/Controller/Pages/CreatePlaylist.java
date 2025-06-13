@@ -13,25 +13,23 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/app/create")
 public class CreatePlaylist extends DataBaseServlet {
-      private static final long serialVersionUID = 1L;
-      private static final String PATH = "playlist-creation";
+	private static final long serialVersionUID = 1L;
+	private static final String PATH = "playlist-creation";
 
-      @Override
-      protected void doGet(HttpServletRequest request, HttpServletResponse response)
-                  throws ServletException, IOException {
-            Map<String, Object> params = new HashMap<>();
-            String error = request.getParameter("error");
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		Map<String, Object> params = new HashMap<>();
+		String error = request.getParameter("error");
 
-            if (error != null) {
-                  params.put("error", error);
-            }
+		if (error != null) {
+			params.put("error", error);
+		}
 
-            Connection connection = getConnection();
+		Connection connection = getConnection();
 
-            releaseConnection(connection);
+		releaseConnection(connection);
 
-            TemplateService
-                        .instance(getServletContext())
-                        .render(PATH, request, response, params);
-      }
+		TemplateService.instance(getServletContext()).render(PATH, request, response, params);
+	}
 }

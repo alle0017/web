@@ -4,6 +4,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.webapp.Beans.Song;
 import jakarta.servlet.http.Part;
 
@@ -17,9 +20,12 @@ public class SongDao {
 			+ "FROM song "
 			+ "WHERE user_id = ? AND id = ?";
 
-	public static final String getGenre = "SELECT name"
-	        + "FROM genre_type"
+	public static final String getGenre = "SELECT name "
+	        + "FROM genre_type "
 	        + "WHERE name = ?";
+	
+	public static final String getAllGenres = "Select name "
+			+ "FROM genre_type";
 
 	public static final String createSong = "INSERT INTO song (name, audio_path, user_id, album_name, artist, publication, cover, genre)\n"
 	        + "VALUES (?,?,?,?,?,?,?,?)";
@@ -98,6 +104,18 @@ public class SongDao {
         //if it isn't, return false
         query.close();
         return false;
+	}
+	
+	public List<String> getAllGenres() throws SQLException{
+		List<String> genres = new ArrayList<>();
+		PreparedStatement query;
+		query = connection.prepareStatement(getAllGenres);
+		ResultSet result = query.executeQuery();
+		
+		while(result.next()) {
+			genres.add(result.getString("name"));
+		}
+		return genres;
 	}
 
 	public void create(int userId, String songName, String artistName, String date,
