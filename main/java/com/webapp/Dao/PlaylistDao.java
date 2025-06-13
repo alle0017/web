@@ -23,6 +23,9 @@ public class PlaylistDao {
       private static final String listPlaylist = "select p.name,p.id,p.date\n" +
                   "from playlist as p\n" +
                   "where p.user_id = ?";
+      private static final String playlist = "select p.name,p.id,p.date\n" +
+                  "from playlist as p\n" +
+                  "where p.user_id = ? and p.id = ?";
 
       private static final String listSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" +
                   "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = p.id\n"
@@ -130,6 +133,49 @@ public class PlaylistDao {
             }
 
             return found;
+      }
+
+      public Playlist getPlaylist(int userId, int id) {
+            PreparedStatement query = null;
+            Playlist playlist = null;
+
+            try {
+
+                  query = connection.prepareStatement(PlaylistDao.playlist);
+                  query.setInt(1, userId);
+                  query.setInt(2, id);
+                  ResultSet res = query.executeQuery();
+
+                  if (res.next()) {
+                        playlist = new Playlist();
+
+                        playlist
+                                    .setId(res.getInt("id"))
+                                    .setName(res.getString("name"))
+                                    .setDate(res.getDate("date"));
+                  }
+            } catch (SQLException e) {
+                  e.printStackTrace();
+                  try {
+                        if (query != null) {
+                              query.close();
+                        }
+                  } catch (Exception nested) {
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
+                  }
+            } finally {
+                  try {
+                        if (query != null) {
+                              query.close();
+                        }
+                  } catch (Exception nested) {
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
+                  }
+            }
+
+            return playlist;
       }
 
       public List<Song> getSongsForPlaylist(int userId, int playlistId) {

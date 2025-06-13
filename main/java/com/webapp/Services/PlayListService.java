@@ -28,6 +28,10 @@ public class PlayListService {
             return new PlaylistDao(connection).listAllPlaylists(userId);
       }
 
+      public Playlist getPlaylist(int userId, int playlistId) {
+            return new PlaylistDao(connection).getPlaylist(userId, playlistId);
+      }
+
       public List<Song> getSongs(int userId, int playlistId) {
             return new PlaylistDao(connection).getSongsForPlaylist(userId, playlistId);
       }

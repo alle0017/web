@@ -14,7 +14,7 @@
 	<ul class="navbar horizontal">
 		<li><a href="./home.html" th:href="@{/app/home}">home</a></li>
 		<li><a href="./playlist-creation.html"
-			th:href="@{/app/create-playlist}">create playlist</a></li>
+			th:href="@{/app/create}">create playlist</a></li>
 		<li class="active">new song</li>
 		<li><a href="./login.html" th:href="@{/app/logout}">logout</a></li>
 	</ul>
@@ -22,10 +22,10 @@
 		style="display: flex; justify-content: center; align-items: flex-start; min-height: 80vh; padding-top: 50px; width: 100%;">
 		<form th:action="@{/app/create-song}" method="post"
 			enctype="multipart/form-data" style="width: 900px; max-width: 90vw;">
-			<div class="card-title">
+			<div class="card-title" style="margin-bottom: 50px;">
 				<span>create a song</span>
 			</div>
-			<div class="two-column-container">
+			<div class="two-column-container" style="margin-bottom: 50px;">
 
 				<div class="column card-like" style="height: 500px; min-width: max-content;">
 					<div class="song-creation-card"
@@ -109,7 +109,7 @@
 				</div>
 
 			</div>
-			<div th:if="${error}" class="error" th:text="${error}"></div>
+			<div th:if="${error}" class="error" style="margin-bottom: 50px;" th:text="${error}"></div>
 
 			<button class="centered-submit-button" type="submit">create</button>
 		</form>

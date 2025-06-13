@@ -21,14 +21,14 @@ public class SongDao {
 			+ "WHERE user_id = ? AND id = ?";
 
 	public static final String getGenre = "SELECT name "
-	        + "FROM genre_type "
-	        + "WHERE name = ?";
-	
+			+ "FROM genre_type "
+			+ "WHERE name = ?";
+
 	public static final String getAllGenres = "Select name "
 			+ "FROM genre_type";
 
 	public static final String createSong = "INSERT INTO song (name, audio_path, user_id, album_name, artist, publication, cover, genre)\n"
-	        + "VALUES (?,?,?,?,?,?,?,?)";
+			+ "VALUES (?,?,?,?,?,?,?,?)";
 
 	private final Connection connection;
 
@@ -73,66 +73,67 @@ public class SongDao {
 		query.setInt(2, songId);
 		ResultSet queryResult = query.executeQuery();
 
-		if (!queryResult.isBeforeFirst()) {// result empty (song doesn't exist)
-			query.close();
-			return null;
-		} else {
-			queryResult.next();
+		if (!queryResult.next()) {
 			audioPath = queryResult.getString("audio_path");
-			return audioPath;
+		} else {
+			audioPath = "";
 		}
 
+		query.close();
+
+		return audioPath;
 	}
 
-	public Part getSong(int userId, int songId) {
+	public Part getSong(String absolutePath, int userId, int songId) {
 		Part audio = null;
-		FileSystemDao fileSystemDao = new FileSystemDao();
+		FileSystemDao fileSystemDao = new FileSystemDao(absolutePath);
 		return null;
 	}
 
-	public boolean isGenreValid(String genre) throws SQLException{
-	    PreparedStatement query;
-        query = connection.prepareStatement(getGenre);
-        query.setString(1,genre);
-        ResultSet result = query.executeQuery();
+	public boolean isGenreValid(String genre) throws SQLException {
+		PreparedStatement query;
+		query = connection.prepareStatement(getGenre);
+		query.setString(1, genre);
+		ResultSet result = query.executeQuery();
 
-        //if result contains a value, genre is correct
-        if(!result.isBeforeFirst()) {
-            query.close();
-            return true;
-        }
-        //if it isn't, return false
-        query.close();
-        return false;
+
+		// if result contains a value, genre is correct
+		if (result.next()) {
+			query.close();
+			return true;
+		}
+		// if it isn't, return false
+		query.close();
+		return false;
 	}
-	
-	public List<String> getAllGenres() throws SQLException{
+
+	public List<String> getAllGenres() throws SQLException {
 		List<String> genres = new ArrayList<>();
 		PreparedStatement query;
 		query = connection.prepareStatement(getAllGenres);
 		ResultSet result = query.executeQuery();
-		
-		while(result.next()) {
+
+		while (result.next()) {
 			genres.add(result.getString("name"));
 		}
 		return genres;
 	}
 
 	public void create(int userId, String songName, String artistName, String date,
-            String albumName, String genre, String audioPath, String albumImagePath) throws SQLException{
-	    PreparedStatement query;
-	    query = connection.prepareStatement(createSong);
-	    query.setString(1,songName);
-	    query.setString(2, audioPath);
-	    query.setInt(3, userId);
-	    query.setString(4, albumName);
-	    query.setString(5, artistName);
-	    query.setDate(6,java.sql.Date.valueOf(date));
-	    query.setString(7, albumImagePath);
-	    query.setString(8, genre);
+			String albumName, String genre, String audioPath, String albumImagePath) throws SQLException {
+		PreparedStatement query;
+		query = connection.prepareStatement(createSong);
+		query.setString(1, songName);
+		query.setString(2, audioPath);
+		query.setInt(3, userId);
+		query.setString(4, albumName);
+		query.setString(5, artistName);
+		query.setDate(6, java.sql.Date.valueOf(date));
+		query.setString(7, albumImagePath);
+		query.setString(8, genre);
 
-	    query.executeUpdate();
-	    query.close();
-	    return;
-    }
+		query.executeUpdate();
+		query.close();
+		return;
+	}
 }

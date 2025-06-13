@@ -31,7 +31,11 @@ body {
 	display: flex;
 	gap: 20px; /* space between columns */
 }
-
+.error {
+      font-weight: bolder;
+      font-size: 24px;
+      color: var(--error);
+}
 .column {
 	flex: 1; /* both take up equal width */
 }

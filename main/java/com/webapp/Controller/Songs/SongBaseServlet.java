@@ -16,7 +16,7 @@ public class SongBaseServlet extends DataBaseServlet{
     public void init() throws ServletException{
     	super.init();
     	songService = new SongService(this.getConnection());
-    	fileSystemDao = new FileSystemDao();
+    	fileSystemDao = new FileSystemDao(getServletContext().getRealPath("/uploads"));
     	userDao = new UserDao(this.getConnection());
     }
 }

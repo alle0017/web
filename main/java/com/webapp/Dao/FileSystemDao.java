@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+
 import com.webapp.Exceptions.DuplicatedFileException;
 import com.webapp.Exceptions.FileIOException;
 
@@ -12,100 +13,104 @@ import jakarta.servlet.http.Part;
 
 public class FileSystemDao {
 
-	/**
-	 * path is referred from "webapp" in java
-	 */
-	private static final String ROOT = "../../../webapp/uploads";
+	private final Path root;
 
-	private String getPathToPrivateFile(String username, String name) {
-		return ROOT + "/" + username + "/" + name;
+	public FileSystemDao(String path) {
+		this.root = Paths.get(path).toAbsolutePath().normalize();
 	}
 
-	private String audioDir(String username) {
-		return username + "/audio";
+	private Path getPathToFile(String username, String category, String filename) {
+		return root.resolve(Paths.get(username, category, filename)).normalize();
 	}
 
-	private String imageDir(String username) {
-		return username + "/images";
+	public String getFileExtension(Part part) {
+		String filename = Paths.get(part.getSubmittedFileName()).getFileName().toString();
+		int dotIndex = filename.lastIndexOf('.');
+		if (dotIndex != -1 && dotIndex < filename.length() - 1) {
+			return filename.substring(dotIndex).toLowerCase();
+		}
+		return ""; // No extension found
 	}
 
-	private void storeFile(String username, Part webFile) throws DuplicatedFileException, FileIOException {
-		String name = webFile.getName();
-
-		Path path = Paths.get(getPathToPrivateFile(username, name));
+	private void storeFile(String username, String category, String name, Part webFile)
+			throws DuplicatedFileException, FileIOException {
+		String extension = getFileExtension(webFile);
+		String filename = name + extension;
+		Path path = getPathToFile(username, category, filename);
 
 		if (Files.exists(path)) {
-			throw new DuplicatedFileException(name);
+			throw new DuplicatedFileException(filename);
 		}
 
 		try {
+			Files.createDirectories(path.getParent());
 			Files.copy(webFile.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
 		} catch (IOException e) {
-			throw new FileIOException(name, e.getMessage());
+			throw new FileIOException(filename, e.getMessage());
 		}
 	}
 
-	private String asUrl(String servername, String username, String filename) throws FileIOException {
-		Path path = Paths.get(getPathToPrivateFile(username, filename));
+	private String asUrl(String scheme, String serverName, String username, String category, String filename)
+			throws FileIOException {
+		Path path = getPathToFile(username, category, filename);
 
 		if (!Files.exists(path)) {
-			throw new FileIOException(filename, "file doesn't exists");
+			throw new FileIOException(path.toString(), "File does not exist");
 		}
 
-		return "http://" + servername + "/uploads/" + username + "/" + filename;
+		return scheme + "://" + serverName + "/uploads/" + username + "/" + category + "/" + filename;
 	}
 
 	/**
-	 * store an user sended Audio
-	 * 
-	 * @param username - user that uploaded the audio
-	 * @param webFile  - part present in the request
-	 * @throws DuplicatedFileException fired if a file ith the same name already
-	 *                                 exists
-	 * @throws FileIOException         fired if Write operation fails
+	 * Stores an audio file uploaded by the user.
+	 *
+	 * @param username the user who uploaded the file
+	 * @param webFile  the file part from the request
+	 * @throws DuplicatedFileException if a file with the same name already exists
+	 * @throws FileIOException         if writing the file fails
 	 */
-	public void storeAudio(String username, Part webFile) throws DuplicatedFileException, FileIOException {
-		storeFile(audioDir(username), webFile);
+	public void storeAudio(String username, String name, Part webFile) throws DuplicatedFileException, FileIOException {
+		storeFile(username, "audio", name, webFile);
 	}
 
 	/**
-	 * @param servername - name of the server. Can be retrieved using
-	 *                   `request.getServerName()`. used to compose the url to send
-	 *                   to the client. Cannot be retrieved reliably except in
-	 *                   doGet/doPost
-	 * @param username   - name of the user that made the request
-	 * @param filename   - audio requested
-	 * @return url that points at the audio
-	 * @throws FileIOException if the audio doesn't exists
+	 * Returns the public URL to the user's uploaded audio.
+	 *
+	 * @param serverName the name of the server (from request.getServerName())
+	 * @param username   the user who owns the file
+	 * @param filename   the audio filename
+	 * @return the public URL to access the audio file
+	 * @throws FileIOException if the file doesn't exist
 	 */
-	public String getAudioUrl(String servername, String username, String filename) throws FileIOException {
-		return asUrl(servername, audioDir(username), filename);
+	public String getAudioUrl(String serverName, String username, String filename, Part file)
+			throws FileIOException {
+		return asUrl("http", serverName, username, "audio", filename + getFileExtension(file));
 	}
 
 	/**
-	 * store an user sended Image
-	 * 
-	 * @param username - user that uploaded the image
-	 * @param webFile  - part present in the request
-	 * @throws DuplicatedFileException fired if a file ith the same name already
-	 *                                 exists
-	 * @throws FileIOException         fired if Write operation fails
+	 * Stores an image file uploaded by the user.
+	 *
+	 * @param username the user who uploaded the file
+	 * @param webFile  the file part from the request
+	 * @throws DuplicatedFileException if a file with the same name already exists
+	 * @throws FileIOException         if writing the file fails
 	 */
-	public void storeImage(String username, Part webFile) throws DuplicatedFileException, FileIOException {
-		storeFile(imageDir(username), webFile);
+	public void storeImage(String username, String name, Part webFile) throws DuplicatedFileException, FileIOException {
+		storeFile(username, "images", name, webFile);
+		
 	}
 
 	/**
-	 * @param servername - name of the server. Can be retrieved using
-	 *                   `request.getServerName()`. used to compose the url to send
-	 *                   to the client. Cannot be retrieved reliably except in
-	 *                   doGet/doPost
-	 * @param username   - name of the user that made the request
-	 * @param filename   - image requested
-	 * @return url that points at the image
-	 * @throws FileIOException if the image doesn't exists
+	 * Returns the public URL to the user's uploaded image.
+	 *
+	 * @param serverName the name of the server (from request.getServerName())
+	 * @param username   the user who owns the file
+	 * @param filename   the image filename
+	 * @return the public URL to access the image file
+	 * @throws FileIOException if the file doesn't exist
 	 */
-	public String getImageUrl(String servername, String username, String filename) throws FileIOException {
-		return asUrl(servername, imageDir(username), filename);
+	public String getImageUrl(String serverName, String username, String filename, Part file)
+			throws FileIOException {
+		return asUrl("http", serverName, username, "images", filename + getFileExtension(file));
 	}
 }

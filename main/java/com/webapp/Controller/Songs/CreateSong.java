@@ -9,14 +9,12 @@ import com.webapp.Exceptions.FileIOException;
 import com.webapp.Exceptions.GenreNotValidException;
 import com.webapp.Exceptions.UserNotFoundException;
 
-import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
-import com.webapp.Dao.UserDao;
 
 @MultipartConfig
 @WebServlet("/app/create-song")
@@ -42,9 +40,8 @@ public class CreateSong extends SongBaseServlet {
 		Part audioPart = request.getPart("audioFile"); // Retrieves <input type="file" name="audioFile">
 
 		// basic checks
-		if (songName == "" || songName.isEmpty() || artistName == "" || artistName.isEmpty() || date == ""
-				|| date.isEmpty() || genre == "" || genre.isEmpty() || albumName == "" || albumName.isEmpty()
-				|| albumImagePart == null || audioPart == null) {
+		if (albumImagePart == null || audioPart == null || songName.isEmpty() || artistName.isEmpty()
+				|| date.isEmpty() || genre.isEmpty() || albumName.isEmpty()) {
 
 			response.sendRedirect(request.getContextPath()
 					+ "/app/create-song-page?error=Incorrect arguments: passing null or empty arguments");
@@ -74,19 +71,19 @@ public class CreateSong extends SongBaseServlet {
 					if (username != null) {
 
 						// storing locally all the media
-						fileSystemDao.storeImage(username, albumImagePart);
-						fileSystemDao.storeAudio(username, audioPart);
+						fileSystemDao.storeImage(username, songName, albumImagePart);
+						fileSystemDao.storeAudio(username, songName, audioPart);
 
 						// retrieving path where media is saved
-						String audioPath = fileSystemDao.getAudioUrl(request.getServerName(), username, songName);
-						String albumImagePath = fileSystemDao.getImageUrl(request.getServerName(), username, albumName);
+						String audioPath = fileSystemDao.getAudioUrl(request.getServerName(), username, songName, audioPart);
+						String albumImagePath = fileSystemDao.getImageUrl(request.getServerName(), username, albumName, albumImagePart);
 
 						// create song
 						songService.create(ctx.getUserId(), songName, artistName, date, albumName, genre, audioPath,
 								albumImagePath);
 
 						// if creation is successful, redirect to home with message (not nice)
-						response.sendRedirect(request.getContextPath() + "/home?error=Song created successfully!");
+						response.sendRedirect(request.getContextPath() + "/app/home?error=Song created successfully!");
 					} else {
 						// username is null
 						response.sendRedirect(
