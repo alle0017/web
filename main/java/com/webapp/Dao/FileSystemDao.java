@@ -8,7 +8,6 @@ import java.nio.file.StandardCopyOption;
 import com.webapp.Exceptions.DuplicatedFileException;
 import com.webapp.Exceptions.FileIOException;
 
-import jakarta.servlet.ServletContext;
 import jakarta.servlet.http.Part;
 
 public class FileSystemDao {
@@ -16,7 +15,7 @@ public class FileSystemDao {
 	/**
 	 * path is referred from "webapp" in java
 	 */
-	final private static String ROOT = "../../../webapp/uploads";
+	private static final String ROOT = "../../../webapp/uploads";
 
 	private String getPathToPrivateFile(String username, String name) {
 		return ROOT + "/" + username + "/" + name;

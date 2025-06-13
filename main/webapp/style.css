@@ -40,8 +40,6 @@ body {
 	height: 90%;
 	min-width: 100px;
 	min-height: 100px;
-	background-color: var(--primary);
-	border-radius: var(--radius);
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -62,6 +60,11 @@ body {
 	border-radius: var(--radius);
 	display: flex;
 	flex-wrap: wrap;
+}
+
+.card-like {
+	background-color: var(--primary);
+	border-radius: var(--radius);
 }
 
 .card-title {
@@ -96,7 +99,7 @@ body {
 	margin-top: 30%;
 }
 
-input[type="text"], input[type="password"] {
+input[type="text"], input[type="password"], input[type="date"], input[type="file"], select {
 	background-color: var(--background-secondary);
 	border: none;
 	border-radius: var(--radius);
