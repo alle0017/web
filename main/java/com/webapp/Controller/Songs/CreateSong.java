@@ -72,9 +72,9 @@ public class CreateSong extends SongBaseServlet {
 						fileSystemDao.storeAudio(username, songName, audioPart);
 
 						// retrieving path where media is saved
-						String albumImagePath = fileSystemDao.getImageUrl(request.getServerName(), username, albumName,
+						String albumImagePath = fileSystemDao.getImageUrl(request.getContextPath(), username, albumName,
 								albumImagePart);
-						String audioPath = fileSystemDao.getAudioUrl(request.getServerName(), username, songName,
+						String audioPath = fileSystemDao.getAudioUrl(request.getContextPath(), username, songName,
 								audioPart);
 
 						// create song

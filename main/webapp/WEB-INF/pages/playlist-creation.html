@@ -25,7 +25,6 @@
 				<div class="card-title">
 					<span>create a playlist</span>
 				</div>
-				<div th:if="${error}" class="error" th:text="${error}"></div>
 				<div class="card-content" style="display: grid; height: 300px">
 					<input type="text" id="playlistName" class="row"
 						name="playlistName" placeholder="insert here the playlist name" />
@@ -50,6 +49,7 @@
 		No songs are available, start adding one! <a href="./login.html"
 			th:href="@{/app/}">new song</a>
 	</div>
+	<div th:if="${error}" class="error" th:text="${error}"></div>
 </body>
 
 </html>

@@ -52,7 +52,7 @@ public class FileSystemDao {
 		}
 	}
 
-	private String asUrl(String scheme, String serverName, String username, String category, String filename)
+	private String asUrl(String serverPath, String username, String category, String filename)
 			throws FileIOException {
 		Path path = getPathToFile(username, category, filename);
 
@@ -60,7 +60,7 @@ public class FileSystemDao {
 			throw new FileIOException(path.toString(), "File does not exist");
 		}
 
-		return scheme + "://" + serverName + "/uploads/" + username + "/" + category + "/" + filename;
+		return serverPath + "/uploads/" + username + "/" + category + "/" + filename;
 	}
 
 	/**
@@ -86,7 +86,7 @@ public class FileSystemDao {
 	 */
 	public String getAudioUrl(String serverName, String username, String filename, Part file)
 			throws FileIOException {
-		return asUrl("http", serverName, username, "audio", filename + getFileExtension(file));
+		return asUrl(serverName, username, "audio", filename + getFileExtension(file));
 	}
 
 	/**
@@ -113,6 +113,6 @@ public class FileSystemDao {
 	 */
 	public String getImageUrl(String serverName, String username, String filename, Part file)
 			throws FileIOException {
-		return asUrl("http", serverName, username, "images", filename + getFileExtension(file));
+		return asUrl(serverName, username, "images", filename + getFileExtension(file));
 	}
 }

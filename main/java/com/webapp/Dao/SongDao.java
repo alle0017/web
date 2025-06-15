@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +16,7 @@ public class SongDao {
                   "SELECT name, album_name, artist, publication, cover, genre " + "FROM song "
                               + "WHERE user_id = ? AND id = ?";
       public static final String getSongsFromUser =
-                  "SELECT name, album_name, artist, publication, cover, genre " + "FROM song "
+                  "SELECT name, album_name, artist, publication, cover, genre, id " + "FROM song "
                               + "WHERE user_id = ?";
 
       public static final String getAudioPath =
@@ -27,7 +28,7 @@ public class SongDao {
 
       public static final String createSong =
                   "INSERT INTO song (name, audio_path, user_id, album_name, artist, publication, cover, genre)\n"
-                              + "VALUES (?,?,?,?,?,?,?,?)";
+                              + "SELECT ?,?,?,?,?,?,?,id from genre_type where name = ?";
 
       private final Connection connection;
 
@@ -82,18 +83,20 @@ public class SongDao {
                   query = connection.prepareStatement(getSongsFromUser);
                   query.setInt(1, userId);
 
+                  System.out.println(userId);
                   ResultSet result = query.executeQuery();
                   if (result.isBeforeFirst()) {// result exist
 
                         while (result.next()) {
                               Song userSong = new Song();
 
-                              userSong.setName(result.getString("album_name"));
+                              userSong.setName(result.getString("name"));
                               userSong.setAlbumName(result.getString("album_name"));
                               userSong.setArtist(result.getString("artist"));
                               userSong.setPublication(result.getDate("publication"));
                               userSong.setCover(result.getString("cover"));
                               userSong.setGenre(result.getInt("genre"));
+                              userSong.setId(result.getInt("id"));
 
                               songs.add(userSong);
                         }
@@ -186,6 +189,7 @@ public class SongDao {
             PreparedStatement query = null;
 
             try {
+                  System.out.println(date);
                   query = connection.prepareStatement(createSong);
                   query.setString(1, songName);
                   query.setString(2, audioPath);

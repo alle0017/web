@@ -41,9 +41,8 @@ public class CreatePlaylist extends DataBaseServlet {
 			if (error == null) {
 				error = "Songs could not be displayed due to internal database error";
 			} else {
-				error.concat(" and songs could not be displayed due to internal database error");
+				error = error.concat(" and songs could not be displayed due to internal database error");
 			}
-
 		}
 		
 		params.put("error", error);

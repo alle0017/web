@@ -61,7 +61,8 @@
                   </div>
                   <figure th:if="${current != null}">
                         <figcaption th:text="${current.name}" style="margin-bottom: 10px; text-transform: uppercase;">
-                              song title</figcaption>
+                              song title
+                        </figcaption>
                         <audio controls th:src="@{${current.audioPath}}">
                               Your browser does not support the audio element.
                         </audio>
