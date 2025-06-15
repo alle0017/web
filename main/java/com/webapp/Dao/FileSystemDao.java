@@ -38,9 +38,11 @@ public class FileSystemDao {
 		String filename = name + extension;
 		Path path = getPathToFile(username, category, filename);
 
+		/*
 		if (Files.exists(path)) {
 			throw new DuplicatedFileException(filename);
 		}
+		*/
 
 		try {
 			Files.createDirectories(path.getParent());

@@ -77,7 +77,26 @@ public class SongService {
 		return genres;
 	}
 
-	// get all songs from user
+	/**
+	 * Gets all the user's songs given a user id (doesn't return null, but can return empty list)
+	 * @param userId
+	 * @return
+	 * @throws DataBaseProcessingException
+	 */
+	public List<Song> getAllSongsFromUser(int userId) throws DataBaseProcessingException{
+
+		List<Song> songs = new ArrayList<>();
+		
+		try {
+			songs = new SongDao(connection).getAllSongsFromUser(userId);
+		}
+		catch(SQLException e) {
+			e.printStackTrace();
+			throw new DataBaseProcessingException();
+		}
+		
+		return songs;
+	}
 
 	// create song
 	public void create(int userId, String songName, String artistName, String date, String albumName, String genre,

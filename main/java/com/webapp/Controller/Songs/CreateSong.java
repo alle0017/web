@@ -21,10 +21,7 @@ import jakarta.servlet.http.Part;
 public class CreateSong extends SongBaseServlet {
 	private static final long serialVersionUID = 1L;
 
-	@Override
-	public void init() throws ServletException {
-		super.init();
-	}
+	// init is inherited
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -40,8 +37,8 @@ public class CreateSong extends SongBaseServlet {
 		Part audioPart = request.getPart("audioFile"); // Retrieves <input type="file" name="audioFile">
 
 		// basic checks
-		if (albumImagePart == null || audioPart == null || songName.isEmpty() || artistName.isEmpty()
-				|| date.isEmpty() || genre.isEmpty() || albumName.isEmpty()) {
+		if (albumImagePart == null || audioPart == null || songName.isEmpty() || artistName.isEmpty() || date.isEmpty()
+				|| genre.isEmpty() || albumName.isEmpty()) {
 
 			response.sendRedirect(request.getContextPath()
 					+ "/app/create-song-page?error=Incorrect arguments: passing null or empty arguments");
@@ -71,12 +68,14 @@ public class CreateSong extends SongBaseServlet {
 					if (username != null) {
 
 						// storing locally all the media
-						fileSystemDao.storeImage(username, songName, albumImagePart);
+						fileSystemDao.storeImage(username, albumName, albumImagePart);
 						fileSystemDao.storeAudio(username, songName, audioPart);
 
 						// retrieving path where media is saved
-						String audioPath = fileSystemDao.getAudioUrl(request.getServerName(), username, songName, audioPart);
-						String albumImagePath = fileSystemDao.getImageUrl(request.getServerName(), username, albumName, albumImagePart);
+						String albumImagePath = fileSystemDao.getImageUrl(request.getServerName(), username, albumName,
+								albumImagePart);
+						String audioPath = fileSystemDao.getAudioUrl(request.getServerName(), username, songName,
+								audioPart);
 
 						// create song
 						songService.create(ctx.getUserId(), songName, artistName, date, albumName, genre, audioPath,

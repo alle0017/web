@@ -20,7 +20,7 @@
 	</ul>
 	<div th:if="${songs.size() > 0}"
 		style="margin-top: 150px; display: flex; align-content: center; justify-content: center;">
-		<form th:action="@{/app/create-playlist}" method="get">
+		<form th:action="@{/app/create-playlist}" method="post">
 			<div class="card" style="min-width: max-content; max-height: 300px;">
 				<div class="card-title">
 					<span>create a playlist</span>

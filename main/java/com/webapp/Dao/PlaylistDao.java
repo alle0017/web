@@ -30,7 +30,7 @@ public class PlaylistDao {
       private static final String listSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" +
                   "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = p.id\n"
                   +
-                  "where ? = ps.playlist_id and p.user_id = ?\n" +
+                  "where ps.playlist_id = ? and p.user_id = ?\n" +
                   "order by ps.ui_order asc";
 
       private static final String listAvailableSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" + //

@@ -36,13 +36,13 @@
                         th:title="reproduce" th:href="@{/app/list-playlist-song(playlistId=${playlist.id}, index=0)}"
                         title="reproduce this song" href="./playlist.html">
                         <div class="card-title" th:text="${playlist.name}">Playlist Title</div>
-                        <div class="card-content" th:text="created ${playlist.date}">
+                        <div class="card-content" th:text="${playlist.date}">
                               created 1/1/2025
                         </div>
                   </a>
             </div>
             <div th:if="${playlists == null || playlists.isEmpty()}">
-                  no songs available
+                  no playlists available
             </div>
       </div>
 </body>
