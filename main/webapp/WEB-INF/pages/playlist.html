@@ -2,89 +2,91 @@
 <html lang="en">
 
 <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Listen to your favorite music!</title>
-      <link rel="stylesheet" type="text/css" media="all" href="../../style.css" th:href="@{/style.css}" />
-      <link rel="icon" type="image/x-icon" th:href="@{/resources/logo.png}" href="../../resources/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listen to your favorite music!</title>
+<link rel="stylesheet" type="text/css" media="all"
+	href="../../style.css" th:href="@{/style.css}" />
+<link rel="icon" type="image/x-icon" th:href="@{/resources/logo.png}"
+	href="../../resources/logo.png">
 </head>
 
 <body>
-      <ul class="navbar horizontal">
-            <li>
-                  <a href="./login.html" th:href="@{/app/home}">home</a>
-            </li>
-            <li>
-                  <a href="./playlist-creation.html" th:href="@{/app/create}">create playlist</a>
-            </li>
-            <li>
-                  <a href="./playlist-creation.html" th:href="@{/app/create-song-page}">new song</a>
-            </li>
-            <li>
-                  <a href="./login.html" th:href="@{/app/logout}">logout</a>
-            </li>
-      </ul>
-      <div class="carousel" th:if="${index * 5 < songs.size()}">
-            <div class="card bg-primary" style="gap: 30px;">
-                  <div class="card-title" style="min-width: max-content; font-size: 24px;" th:text="${playlist.name}">
-                        "Playlist title"
-                  </div>
-                  <div class="card-content" style="display: flex; gap: 10px;">
-                        <a class="button-anchor" th:if="${index > 0}"
-                              th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index - 1},current=${songs.indexOf(current)})}"
-                              title="previous group">
-                              <img src="../../resources/icons/previous.svg" th:src="@{/resources/icons/previous.svg}"
-                                    width="32" alt="previous" />
-                        </a>
-                        <div style="width: 100%; padding: 20px; min-width: max-content;">
-                              <div style="display: flex; gap: 20px; min-width: 500px;">
-                                    <div
-                                          th:each="song : ${songs.subList(index*5, songs.size() > index*5 + 5 ? index*5 + 5 : songs.size())}">
-                                          <a class="card" style="padding: 10px;"
-                                                th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index},current=${songs.indexOf(song)})}"
-                                                title="reproduce this song">
-                                                <div class="card-title" th:text="${song.name}">Song Title</div>
-                                                <div class="card-content">
-                                                      <img class="song-cover" th:src="@{${song.cover}}"
-                                                            src="../../../../../Senza titolo.jpg" alt="song cover" />
-                                                </div>
-                                          </a>
-                                    </div>
-                              </div>
-                        </div>
-                        <a class="button-anchor"
-                              th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index + 1},current=${songs.indexOf(current)})}"
-                              th:if="${(index*5 + 5) < songs.size()}" title="next group">
-                              <img src="../../resources/icons/next.svg" th:src="@{/resources/icons/next.svg}" width="32"
-                                    alt="next" />
-                        </a>
-                  </div>
-                  <figure th:if="${current != null}">
-                        <figcaption th:text="${current.name}" style="margin-bottom: 10px; text-transform: uppercase;">
-                              song title
-                        </figcaption>
-                        <audio controls th:src="@{${current.audioPath}}">
-                              Your browser does not support the audio element.
-                        </audio>
-                  </figure>
-                  <div th:text="Page ${index + 1}">Page 2</div>
-                  <div th:if="${updates.size() > 0}" style="margin-top: 150px; display: flex; align-content: center; justify-content: center; ">
-                        <form th:action="@{/app/create-playlist}?playlistName=${playlist.name}" method="post">
-      
-                              <button class="row" type="submit">update</button>
-                              <div style="overflow-y: scroll; max-height: 400px; margin-top: 30px; display: flex; justify-content: center;">
-                                    <div>
-                                         <div class="card bg-color song-form" th:each="update: ${updates}">
-                                                <img th:src="${update.cover}" src="../../../../../Senza titolo.jpg" class="song-cover" />
-                                                <span th:text="${update.name}">title</span>
-                                                <input type="checkbox" name="songs" th:value="${update.id}" style="width: 80px;" />
-                                          </div>
-                                    </div>
-                              </div>
-                        </form>
-                  </div>
-            </div>
-      </div>
+	<ul class="navbar horizontal">
+		<li><a href="./login.html" th:href="@{/app/home}">home</a></li>
+		<li><a href="./playlist-creation.html" th:href="@{/app/create}">create
+				playlist</a></li>
+		<li><a href="./playlist-creation.html"
+			th:href="@{/app/create-song-page}">new song</a></li>
+		<li><a href="./login.html" th:href="@{/app/logout}">logout</a></li>
+	</ul>
+	<div class="carousel" th:if="${index * 5 < songs.size()}">
+		<div class="card bg-primary" style="gap: 30px;">
+			<div class="card-title"
+				style="min-width: max-content; font-size: 24px;"
+				th:text="${playlist.name}">"Playlist title"</div>
+			<div class="card-content" style="display: flex; gap: 10px;">
+				<a class="button-anchor" th:if="${index > 0}"
+					th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index - 1},current=${songs.indexOf(current)})}"
+					title="previous group"> <img
+					src="../../resources/icons/previous.svg"
+					th:src="@{/resources/icons/previous.svg}" width="32" alt="previous" />
+				</a>
+				<div style="width: 100%; padding: 20px; min-width: max-content;">
+					<div style="display: flex; gap: 20px; min-width: 500px;">
+
+						<a class="card"
+							th:each="song : ${songs.subList(index*5, songs.size() > index*5 + 5 ? index*5 + 5 : songs.size())}"
+							style="padding: 10px;"
+							th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index},current=${songs.indexOf(song)})}"
+							title="reproduce this song">
+							<div class="card-title" th:text="${song.name}">Song Title</div>
+							<div class="card-content">
+								<img class="song-cover" th:src="@{${song.cover}}"
+									src="../../../../../Senza titolo.jpg" alt="song cover" />
+							</div>
+						</a>
+
+					</div>
+				</div>
+				<a class="button-anchor"
+					th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index + 1},current=${songs.indexOf(current)})}"
+					th:if="${(index*5 + 5) < songs.size()}" title="next group"> <img
+					src="../../resources/icons/next.svg"
+					th:src="@{/resources/icons/next.svg}" width="32" alt="next" />
+				</a>
+			</div>
+			<figure th:if="${current != null}">
+				<figcaption th:text="${current.name}"
+					style="margin-bottom: 10px; text-transform: uppercase;">
+					song title</figcaption>
+				<audio controls th:src="@{${current.audioPath}}"> Your
+					browser does not support the audio element.
+				</audio>
+			</figure>
+			<div th:text="'Page ' + ${index + 1}">Page 2</div>
+			<div th:if="${updates.size() > 0}"
+				style="margin-top: 150px; display: flex; align-content: center; justify-content: center;">
+				<form
+					th:action="@{/app/create-playlist(playlistName=${playlist.name})}"
+					method="post">
+
+					<button class="row" type="submit">update</button>
+					<div
+						style="overflow-y: scroll; max-height: 400px; margin-top: 30px; display: flex; justify-content: center;">
+						<div>
+							<div class="card bg-color song-form" th:each="update: ${updates}">
+								<img th:src="${update.cover}"
+									src="../../../../../Senza titolo.jpg" class="song-cover" /> <span
+									th:text="${update.name}">title</span> <input type="checkbox"
+									name="songs" th:value="${update.id}" style="width: 80px;" />
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 </body>
 
 </html>
