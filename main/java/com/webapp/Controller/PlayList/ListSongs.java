@@ -64,7 +64,7 @@ public class ListSongs extends DataBaseServlet {
                   try {
                         Integer idx = Integer.parseInt(req.getParameter("current"));
 
-                        if (idx >= 0 && idx * 5 < songs.size()) {
+                        if (idx >= 0 && idx < songs.size()) {
                               current = songs.get(idx);
                         }
 
