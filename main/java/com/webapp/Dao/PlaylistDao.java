@@ -28,7 +28,7 @@ public class PlaylistDao {
                   "from playlist as p\n" +
                   "where p.user_id = ? and p.id = ?";
 
-      private static final String listSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre\n" +
+      private static final String listSongs = "select s.name,s.audio_path,s.cover, s.id, s.genre, s.artist\n" +
                   "from song as s join playlist_song as ps on s.id = ps.song_id join playlist as p on ps.playlist_id = p.id\n"
                   +
                   "where ps.playlist_id = ? and p.user_id = ?\n" +
@@ -47,15 +47,13 @@ public class PlaylistDao {
 
       private boolean create(int userId, String name) throws SQLException {
             try (PreparedStatement check = connection
-                        .prepareStatement("SELECT id, custom_order FROM playlist WHERE name = ? AND user_id = ?");) {
-            
-                  ResultSet result = check.executeQuery();
-
+                        .prepareStatement("SELECT id, custom_order FROM playlist WHERE name = ? AND user_id = ?");) {            
                   check.setString(1, name);
                   check.setInt(2, userId);
 
-                  if (!result.next()) {
+                  ResultSet result = check.executeQuery();
 
+                  if (!result.next()) {
                         try (PreparedStatement createStatement = connection
                                     .prepareStatement(create);) {
                               createStatement.setString(1, name);
@@ -76,7 +74,7 @@ public class PlaylistDao {
 
             try (PreparedStatement checkSong = connection
                         .prepareStatement(
-                                    "SELECT id, publication FROM song WHERE user_id = ? AND id IN ("
+                                    "SELECT id, publication, artist FROM song WHERE user_id = ? AND id IN ("
                                                 + songs.stream().map(s -> "?").collect(Collectors.joining(", "))
                                                 + ") ORDER BY artist ASC,publication ASC");) {
                   checkSong.setInt(1, userid);
@@ -93,6 +91,7 @@ public class PlaylistDao {
                               new Song()
                               .setId(res.getInt("id"))
                               .setPublication(res.getDate("publication"))
+                              .setArtist(res.getString("artist"))
                         );
                   }
 
@@ -247,7 +246,9 @@ public class PlaylistDao {
                                     .setCover(res.getString("cover"))
                                     .setName(res.getString("name"))
                                     .setId(res.getInt("id"))
-                                    .setGenre(res.getInt("genre"));
+                                    .setGenre(res.getInt("genre"))
+                                    .setArtist(res.getString("artist"));
+                                    
                         found.add(song);
                   }
             } catch (SQLException e) {
@@ -318,10 +319,9 @@ public class PlaylistDao {
                   List<Song> filtered = filterPossessed(userId, songs);
                   
                   query = connection.prepareStatement(insertSong);
+                  query.setString(3, name);
 
                   if (custom) {
-                        query.setString(3, name);
-
                         for (int i = 0; i < filtered.size(); i++) {
                               query.setInt(1, filtered.get(i).getId());
                               query.setLong(2, (i + old.size()));
@@ -329,13 +329,26 @@ public class PlaylistDao {
                         }
                   } else {
                         filtered.addAll(old);
-                        filtered.sort(Comparator.comparing(Song::getPublication));
-                        update = connection.prepareStatement("UPDATE playlist_song ps SET ui_order = ? WHERE ps.playlist_id = (SELECT id FROM playlist p WHERE p.name = ?) and ps.song_id = ?");
+                        filtered.sort((a,b) -> { 
+                              if (a.getArtist().compareTo(b.getArtist()) != 0) {
+                                    return a.getArtist().compareTo(b.getArtist());
+                              } 
+
+                              return (a.getPublication().getTime() - b.getPublication().getTime()) > 0? 1: -1;
+                        });
+
+                        update = connection.prepareStatement("UPDATE playlist_song  \n" + //
+                                                            "SET ui_order = ? \n" + //
+                                                            "WHERE playlist_id = (\n" + //
+                                                            "      SELECT p.id \n" + //
+                                                            "      FROM playlist p \n" + //
+                                                            "      WHERE p.name = ?\n" + //
+                                                            "      ) and song_id = ?");
                         update.setString(2, name);
 
-
                         for (int i = 0; i < filtered.size(); i++) {
-
+                              
+                              System.out.println(filtered.get(i).getPublication());
                               if (old.contains(filtered.get(i))) {
                                     update.setLong(1, i);
                                     update.setInt(3, filtered.get(i).getId());
@@ -345,6 +358,8 @@ public class PlaylistDao {
                                     query.addBatch();
                               }
                         }
+
+                        update.executeBatch();
                   }
 
                   query.executeBatch();
