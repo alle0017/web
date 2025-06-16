@@ -10,6 +10,7 @@ import java.util.Map;
 
 import com.webapp.Beans.RequestContext;
 import com.webapp.Controller.DataBaseServlet;
+import com.webapp.Exceptions.DataBaseProcessingException;
 import com.webapp.Services.PlayListService;
 import com.webapp.Services.SongService;
 import com.webapp.Services.TemplateService;
@@ -39,7 +40,7 @@ public class CreateSong extends DataBaseServlet {
 		// put genres to select
 		try {
 			genres = new SongService(connection).getAllGenres();
-		} catch (SQLException e) {
+		} catch (DataBaseProcessingException e) {
 			e.printStackTrace();
 			if (error == null) {
 				error = "Genres could not be displayed due to internal database error";

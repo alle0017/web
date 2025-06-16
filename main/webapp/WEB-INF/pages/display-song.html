@@ -25,9 +25,9 @@
 		style="display: flex; justify-content: center; align-items: flex-start; min-height: 80vh; padding-top: 100px; width: 100%;">
 		<div class="two-column-container" style="margin-bottom: 50px;">
 
-			<div class="column" style="height: 300px; min-width: max-content;">
+			<div class="column">
 
-				<img class="song-cover" th:src="@{${song.cover}}"
+				<img class="song-cover-player" th:src="${song.cover}"
 					src="../../../../../Senza titolo.jpg" alt="song cover" />
 
 				<div class="card-title"
@@ -39,27 +39,34 @@
 					th:text="${song.artist}">"Artist Name"</div>
 
 				<figure>
-					<audio controls th:src="@{${current.audioPath}}"> Your
-						browser does not support the audio element.
+					<audio controls th:src="${song.audioPath}"> Your browser
+						does not support the audio element.
 					</audio>
 				</figure>
 			</div>
 
 
 			<div class="column card-like"
-				style="height: 150px; padding-top: 80px; min-width: max-content;">
+				style="height: 150px; min-width: max-content;">
 
-				<div class="card-title"
-					style="min-width: max-content; font-size: 18px;"
-					th:text="From the album ${song.album}">"Album Name"</div>
+				<div class="card-subtitle"
+					style="min-width: max-content; font-size: 18px;">Album</div>
 
-				<div class="card-title"
+				<div class="card-text"
 					style="min-width: max-content; font-size: 18px;"
-					th:text="Publicated in ${song.pubblication}">"Pubblication Date"</div>
+					th:text="${song.albumName}">Album Name</div>
 
-				<div class="card-title"
+				<div class="card-subtitle"
+					style="min-width: max-content; font-size: 18px;">Date</div>
+
+				<div class="card-text"
 					style="min-width: max-content; font-size: 18px;"
-					th:text="${song.genre}">"Genre"</div>
+					th:text="${song.publication}">Pubblication Date</div>
+
+				<div class="card-subtitle"
+					style="min-width: max-content; font-size: 18px;">Genre</div>
+				<div class="card-text"
+					style="min-width: max-content; font-size: 18px;" th:text="${genre}">Genre</div>
 
 			</div>
 		</div>

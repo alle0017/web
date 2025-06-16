@@ -38,11 +38,11 @@
 						<a class="card"
 							th:each="song : ${songs.subList(index*5, songs.size() > index*5 + 5 ? index*5 + 5 : songs.size())}"
 							style="padding: 10px;"
-							th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index},current=${songs.indexOf(song)})}"
+							th:href="@{/app/show-song(songId=${song.id})}"
 							title="reproduce this song">
 							<div class="card-title" th:text="${song.name}">Song Title</div>
 							<div class="card-content">
-								<img class="song-cover" th:src="@{${song.cover}}"
+								<img class="song-cover" th:src="${song.cover}"
 									src="../../../../../Senza titolo.jpg" alt="song cover" />
 							</div>
 						</a>
@@ -60,7 +60,7 @@
 				<figcaption th:text="${current.name}"
 					style="margin-bottom: 10px; text-transform: uppercase;">
 					song title</figcaption>
-				<audio controls th:src="@{${current.audioPath}}"> Your
+				<audio controls th:src="${current.audioPath}"> Your
 					browser does not support the audio element.
 				</audio>
 			</figure>

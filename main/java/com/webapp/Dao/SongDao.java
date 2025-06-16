@@ -13,8 +13,8 @@ import jakarta.servlet.http.Part;
 
 public class SongDao {
       public static final String getSongInfo =
-                  "SELECT name, album_name, artist, publication, cover, genre " + "FROM song "
-                              + "WHERE user_id = ? AND id = ?";
+                  "SELECT name, album_name, audio_path, artist, publication, cover, genre "
+                              + "FROM song " + "WHERE user_id = ? AND id = ?";
       public static final String getSongsFromUser =
                   "SELECT name, album_name, artist, publication, cover, genre, id " + "FROM song "
                               + "WHERE user_id = ?";
@@ -22,7 +22,11 @@ public class SongDao {
       public static final String getAudioPath =
                   "SELECT audio_path " + "FROM song " + "WHERE user_id = ? AND id = ?";
 
-      public static final String getGenre = "SELECT name " + "FROM genre_type " + "WHERE name = ?";
+      public static final String getGenreWithName =
+                  "SELECT name " + "FROM genre_type " + "WHERE name = ?";
+
+      public static final String getGenreWithId =
+                  "SELECT name " + "FROM genre_type " + "WHERE id = ?";
 
       public static final String getAllGenres = "Select name " + "FROM genre_type";
 
@@ -52,12 +56,13 @@ public class SongDao {
                         song = new Song();
                         result.next();
 
-                        song.setName(result.getString("song_name"));
+                        song.setName(result.getString("name"));
                         song.setAlbumName(result.getString("album_name"));
                         song.setArtist(result.getString("artist"));
                         song.setPublication(result.getDate("publication"));
                         song.setCover(result.getString("cover"));
                         song.setGenre(result.getInt("genre"));
+                        song.setAudioPath(result.getString("audio_path"));
 
                   }
             } finally {
@@ -145,7 +150,7 @@ public class SongDao {
             PreparedStatement query = null;
 
             try {
-                  query = connection.prepareStatement(getGenre);
+                  query = connection.prepareStatement(getGenreWithName);
                   query.setString(1, genre);
                   ResultSet result = query.executeQuery();
                   // if result contains a value, genre is correct
@@ -161,6 +166,27 @@ public class SongDao {
             }
 
             return false;
+      }
+
+      public String getGenre(int genreId) throws SQLException {
+            PreparedStatement query = null;
+            String genre = null;
+
+            try {
+                  query = connection.prepareStatement(getGenreWithId);
+                  query.setInt(1, genreId);
+                  ResultSet result = query.executeQuery();
+                  // if result contains a value, genre is correct
+                  if (result.next()) {
+                        genre = result.getString("name");
+                  }
+                  // if it isn't, return false
+            } finally {
+                  if (query != null) {
+                        query.close();
+                  }
+            }
+            return genre;
       }
 
       public List<String> getAllGenres() throws SQLException {

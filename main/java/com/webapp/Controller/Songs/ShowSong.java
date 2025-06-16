@@ -30,23 +30,31 @@ public class ShowSong extends SongBaseServlet{
             HttpServletResponse response) throws ServletException, IOException{
 
         RequestContext ctx = new RequestContext(request);
+        
+        int songId;
 
-        // check if parameter is valid
-        if(request.getParameter("songId") == null || request.getParameter("songId").isEmpty()) {
-
-            response.sendRedirect(request.getContextPath()
-                    + "/?error=Bad parameters inserted");
-            return;
+        if (request.getParameter("songId") == null) {
+              response.sendRedirect(request.getContextPath()
+                          + "/?error=Invalid song id");
+              return;
         }
 
-        int songId = Integer.parseInt(request.getParameter("songId"));
+        try {
+              songId = Integer.parseInt(request.getParameter("songId"));
+        } catch (Exception e) {
+              response.sendRedirect(request.getContextPath()
+                          + "/?error=Invalid song id");
+              return;
+        }
 
         try {
             // get song info
             Song song = songService.getSongInfo(ctx.getUserId(), songId);
+            String genre = songService.getGenre(song.getGenre());
 
             Map<String, Object> params = new HashMap<>();
             params.put("song", song);
+            params.put("genre", genre);
 
             // send song info to template service
             TemplateService.instance(getServletContext()).render(pagePath, request, response, params);

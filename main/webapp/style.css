@@ -29,15 +29,21 @@ body {
 
 .two-column-container {
 	display: flex;
-	gap: 20px; /* space between columns */
+	gap: 30px; /* space between columns */
+	
 }
+
 .error {
-      font-weight: bolder;
-      font-size: 24px;
-      color: var(--error);
+	font-weight: bolder;
+	font-size: 24px;
+	color: var(--error);
 }
+
 .column {
 	flex: 1; /* both take up equal width */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 }
 
 .song-creation-card {
@@ -84,6 +90,18 @@ body {
 	text-transform: uppercase;
 }
 
+.card-subtitle {
+	flex-basis: 100%;
+	display: block;
+	font-weight: bolder;
+	font-size: 18px;
+	padding-top: 2%;
+	width: 100%;
+	min-width: 100%;
+	text-align: center;
+	text-transform: uppercase;
+}
+
 .card-content {
 	width: 100%;
 	height: 100%;
@@ -103,7 +121,8 @@ body {
 	margin-top: 30%;
 }
 
-input[type="text"], input[type="password"], input[type="date"], input[type="file"], select {
+input[type="text"], input[type="password"], input[type="date"], input[type="file"],
+	select {
 	background-color: var(--background-secondary);
 	border: none;
 	border-radius: var(--radius);
@@ -197,6 +216,14 @@ button:active, .button-anchor:active {
 	width: 100px;
 	height: 100px;
 	object-fit: cover;
+}
+
+.song-cover-player {
+	max-width: 150px;
+	max-height: 150px;
+	border-radius: 5px;
+	object-fit: cover;
+	margin: auto;
 }
 
 .song-form {
