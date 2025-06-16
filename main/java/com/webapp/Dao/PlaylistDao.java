@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -22,7 +23,7 @@ public class PlaylistDao {
                   "where ? = name\n";
       private static final String listPlaylist = "select p.name,p.id,p.date\n" +
                   "from playlist as p\n" +
-                  "where p.user_id = ?";
+                  "where p.user_id = ? order by p.date desc";
       private static final String playlist = "select p.name,p.id,p.date\n" +
                   "from playlist as p\n" +
                   "where p.user_id = ? and p.id = ?";
@@ -44,14 +45,16 @@ public class PlaylistDao {
             this.connection = connect;
       }
 
-      private void create(int userId, String name) throws SQLException {
+      private boolean create(int userId, String name) throws SQLException {
             try (PreparedStatement check = connection
-                        .prepareStatement("SELECT id FROM playlist WHERE name = ? AND user_id = ?");) {
+                        .prepareStatement("SELECT id, custom_order FROM playlist WHERE name = ? AND user_id = ?");) {
+            
+                  ResultSet result = check.executeQuery();
 
                   check.setString(1, name);
                   check.setInt(2, userId);
 
-                  if (!check.executeQuery().next()) {
+                  if (!result.next()) {
 
                         try (PreparedStatement createStatement = connection
                                     .prepareStatement(create);) {
@@ -60,18 +63,22 @@ public class PlaylistDao {
                               createStatement.setDate(3, new Date(Instant.now().toEpochMilli()));
                               createStatement.executeUpdate();
                         }
+
+                        return false;
                   }
+
+                  return result.getBoolean("custom_order");
             }
       }
 
-      private List<Integer> filterPossessed(int userid, List<Integer> songs) throws SQLException {
-            List<Integer> filtered = new ArrayList<>();
+      private List<Song> filterPossessed(int userid, List<Integer> songs) throws SQLException {
+            List<Song> filtered = new ArrayList<>();
 
             try (PreparedStatement checkSong = connection
                         .prepareStatement(
-                                    "SELECT id FROM song WHERE user_id = ? AND id IN ("
+                                    "SELECT id, publication FROM song WHERE user_id = ? AND id IN ("
                                                 + songs.stream().map(s -> "?").collect(Collectors.joining(", "))
-                                                + ")  ORDER BY artist ASC,publication ASC");) {
+                                                + ") ORDER BY artist ASC,publication ASC");) {
                   checkSong.setInt(1, userid);
 
                   for (int i = 0; i < songs.size(); i++) {
@@ -79,10 +86,14 @@ public class PlaylistDao {
                   }
 
                   ResultSet res = checkSong.executeQuery();
-                  Set<Integer> existingIds = new HashSet<>();
+                  Set<Song> existingIds = new HashSet<>();
 
                   while (res.next()) {
-                        existingIds.add(res.getInt("id"));
+                        existingIds.add(
+                              new Song()
+                              .setId(res.getInt("id"))
+                              .setPublication(res.getDate("publication"))
+                        );
                   }
 
                   filtered = existingIds.stream().collect(Collectors.toList());
@@ -216,6 +227,45 @@ public class PlaylistDao {
             return found;
       }
 
+      private List<Song> getSongsForPlaylist(String playlistName) {
+            PreparedStatement query = null;
+            List<Song> found = new ArrayList<>();
+
+            try {
+
+                  query = connection.prepareStatement("select s.id, s.publication \n" +
+                                                "from playlist_song ps join song s on ps.song_id = s.id \n" +
+                                                "where ps.playlist_id = (select id from playlist p where p.name = ?)");
+                  query.setString(1, playlistName);
+                  ResultSet res = query.executeQuery();
+
+                  while (res.next()) {
+                        Song song = new Song();
+
+                        song
+                                    .setAudioPath(res.getString("audio_path"))
+                                    .setCover(res.getString("cover"))
+                                    .setName(res.getString("name"))
+                                    .setId(res.getInt("id"))
+                                    .setGenre(res.getInt("genre"));
+                        found.add(song);
+                  }
+            } catch (SQLException e) {
+                  e.printStackTrace();
+            } finally {
+                  try {
+                        if (query != null) {
+                              query.close();
+                        }
+                  } catch (Exception nested) {
+                        System.out.println("nested error in close of statement:" + nested.getMessage());
+                        nested.printStackTrace();
+                  }
+            }
+
+            return found;
+      }
+
       public List<Song> getSongsNotContainedInPlaylist(int userId, int playlistId) {
             PreparedStatement query = null;
             List<Song> found = new ArrayList<>();
@@ -256,21 +306,45 @@ public class PlaylistDao {
 
       public void addSongsToPlaylist(int userId, String name, List<Integer> songs) throws SQLException {
             PreparedStatement query = null;
+            PreparedStatement update = null;
+
 
             try {
                   connection.setAutoCommit(false);
-                  create(userId, name);
 
-                  List<Integer> filtered = filterPossessed(userId, songs);
+                  boolean custom = create(userId, name);
 
+                  List<Song> old = getSongsForPlaylist(name);
+                  List<Song> filtered = filterPossessed(userId, songs);
+                  
                   query = connection.prepareStatement(insertSong);
 
-                  query.setString(3, name);
+                  if (custom) {
+                        query.setString(3, name);
 
-                  for (int i = 0; i < filtered.size(); i++) {
-                        query.setInt(1, filtered.get(i));
-                        query.setLong(2, i);
-                        query.addBatch();
+                        for (int i = 0; i < filtered.size(); i++) {
+                              query.setInt(1, filtered.get(i).getId());
+                              query.setLong(2, (i + old.size()));
+                              query.addBatch();
+                        }
+                  } else {
+                        filtered.addAll(old);
+                        filtered.sort(Comparator.comparing(Song::getPublication));
+                        update = connection.prepareStatement("UPDATE playlist_song ps SET ui_order = ? WHERE ps.playlist_id = (SELECT id FROM playlist p WHERE p.name = ?) and ps.song_id = ?");
+                        update.setString(2, name);
+
+
+                        for (int i = 0; i < filtered.size(); i++) {
+
+                              if (old.contains(filtered.get(i))) {
+                                    update.setLong(1, i);
+                                    update.setInt(3, filtered.get(i).getId());
+                              } else {
+                                    query.setInt(1, filtered.get(i).getId());
+                                    query.setLong(2, i);
+                                    query.addBatch();
+                              }
+                        }
                   }
 
                   query.executeBatch();
@@ -281,8 +355,13 @@ public class PlaylistDao {
                   connection.rollback();
             } finally {
                   connection.setAutoCommit(true);
+
                   if (query != null) {
                         query.close();
+                  }
+
+                  if (update != null) {
+                        update.close();
                   }
             }
 
