@@ -42,7 +42,6 @@ public class ListSongs extends DataBaseServlet {
             PlayListService service = new PlayListService(connection);
             List<Song> songs = service.getSongs(ctx.getUserId(), playlistId);
             List<Song> update = service.getSongsNotInPlaylist(ctx.getUserId(), playlistId);
-            Song current = null;
 
             releaseConnection(connection);
 
@@ -60,27 +59,12 @@ public class ListSongs extends DataBaseServlet {
                   }
             }
 
-            if (req.getParameter("current") != null) {
-                  try {
-                        Integer idx = Integer.parseInt(req.getParameter("current"));
-
-                        if (idx >= 0 && idx < songs.size()) {
-                              current = songs.get(idx);
-                        }
-
-                  } catch (Exception e) {
-                        e.printStackTrace();
-                        current = null;
-                  }
-            }
-
             Map<String, Object> params = new HashMap<>();
 
             
             params.put("playlist", service.getPlaylist(ctx.getUserId(), playlistId));
             params.put("songs", songs);
             params.put("index", index);
-            params.put("current", current);
             params.put("updates", update);
 
             TemplateService.instance(getServletContext()).render(playlistPath, req, res, params);

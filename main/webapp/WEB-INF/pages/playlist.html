@@ -27,7 +27,7 @@
 				th:text="${playlist.name}">"Playlist title"</div>
 			<div class="card-content" style="display: flex; gap: 10px;">
 				<a class="button-anchor" th:if="${index > 0}"
-					th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index - 1},current=${songs.indexOf(current)})}"
+					th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index - 1})}"
 					title="previous group"> <img
 					src="../../resources/icons/previous.svg"
 					th:src="@{/resources/icons/previous.svg}" width="32" alt="previous" />
@@ -50,20 +50,12 @@
 					</div>
 				</div>
 				<a class="button-anchor"
-					th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index + 1},current=${songs.indexOf(current)})}"
+					th:href="@{/app/list-playlist-song(playlistId=${playlist.id},index=${index + 1})}"
 					th:if="${(index*5 + 5) < songs.size()}" title="next group"> <img
 					src="../../resources/icons/next.svg"
 					th:src="@{/resources/icons/next.svg}" width="32" alt="next" />
 				</a>
 			</div>
-			<figure th:if="${current != null}">
-				<figcaption th:text="${current.name}"
-					style="margin-bottom: 10px; text-transform: uppercase;">
-					song title</figcaption>
-				<audio controls th:src="${current.audioPath}"> Your
-					browser does not support the audio element.
-				</audio>
-			</figure>
 			<div th:text="'Page ' + ${index + 1}">Page 2</div>
 			<div th:if="${updates.size() > 0}"
 				style="margin-top: 150px; display: flex; align-content: center; justify-content: center;">
