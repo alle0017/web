@@ -10,6 +10,86 @@
 - [thymeleaf](#thymeleaf)
 - [javascript](#javascript)
 
+## CLASSI
+
+### CONTROLLER
+
+```java
+class Login {
+    doPost(HttpServletRequest req, HttpServletResponse res)
+}
+
+class Logout {
+    doGet(HttpServletRequest req, HttpServletResponse res)
+}
+
+class Register {
+    doPost(HttpServletRequest req, HttpServletResponse res)
+}
+
+class ListPlaylists {
+    doGet(HttpServletRequest req, HttpServletResponse res)
+    doPost(HttpServletRequest req, HttpServletResponse res)
+}
+
+class ListSongs {
+    doGet(HttpServletRequest req, HttpServletResponse res)
+}
+
+class Create {
+    doPost(HttpServletRequest req, HttpServletResponse res)
+}
+
+@Ria
+class Reorder {
+    doPost(HttpServletRequest req, HttpServletResponse res)
+}
+```
+
+### SERVIZI
+
+```java
+class AuthService {
+    autenticate(String username, String password)
+    register(String name, String surname, String username, String password)
+}
+
+class PlayListService {
+    create(int userId, String name, List<Integer> songs)
+    list(int userId)
+    getSongs(int userId, int playlistId)
+    getSongsNotInPlaylist(int userId, int playlistId)
+    @Ria
+    reorder(int userId, int playlistId, List<Integer> songs)
+}
+```
+
+### DAO
+
+```java
+class UserDao {
+    login(String username, String password)
+    register(String name, String surname, String username, String password)
+    logout(int id)
+}
+
+class PlaylistDao {
+    listAllPlaylists(int userId)
+    getPlaylist(int userId, int id)
+    getSongsForPlaylist(int userId, int playlistId)
+    getSongsNotContainedInPlaylist(int userId, int playlistId)
+    changeUiOrder(int userId, int playlistId, List<Integer> songs)
+    addSongsToPlaylist(int userId, String name, List<Integer> songs)
+}
+
+class SongDao {
+    getSongInfo(int userId, int songId)
+    getAudioPath(int userId, int songId)
+    getSong(int userId, int songId)
+}
+```
+
+
 ## SERVER
 
 ### Architettura
