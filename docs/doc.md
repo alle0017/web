@@ -1,94 +1,100 @@
 ## INDICE
-
-- [server](#server) 
-  . [Architettura](#architettura) 
-  . [Token service](#tokenservice) 
-  . [Token bucket service](#tokenbucketservice) 
-  . [Template service](#templateservice) 
-  . [Reader e Sender](#readersender) 
-  . [FileSystem dao](#filesystemdao)
-- [thymeleaf](#thymeleaf)
-- [javascript](#javascript)
+* [classi](#classi)
+  * [controller](#controller)
+  * [servizi](#servizi)
+  * [dao](#dao)
+* [server](#server) 
+  * [Architettura](#architettura) 
+  * [Token service](#tokenservice) 
+  * [Token bucket service](#tokenbucketservice) 
+  * [Template service](#templateservice) 
+  * [Reader e Sender](#readersender) 
+  * [FileSystem dao](#filesystemdao)
+* [thymeleaf](#thymeleaf)
+* [javascript](#javascript)
 
 ## CLASSI
 
 ### CONTROLLER
 
-```java
-class Login {
-    doPost(HttpServletRequest req, HttpServletResponse res)
-}
+* **Login**
 
-class Logout {
-    doGet(HttpServletRequest req, HttpServletResponse res)
-}
+  * `doPost(HttpServletRequest req, HttpServletResponse res)`
+* **Logout**
 
-class Register {
-    doPost(HttpServletRequest req, HttpServletResponse res)
-}
+  * `doGet(HttpServletRequest req, HttpServletResponse res)`
+* **Register**
 
-class ListPlaylists {
-    doGet(HttpServletRequest req, HttpServletResponse res)
-    doPost(HttpServletRequest req, HttpServletResponse res)
-}
+  * `doPost(HttpServletRequest req, HttpServletResponse res)`
+* **ListPlaylists**
 
-class ListSongs {
-    doGet(HttpServletRequest req, HttpServletResponse res)
-}
+  * `doGet(HttpServletRequest req, HttpServletResponse res)`
+  * `doPost(HttpServletRequest req, HttpServletResponse res)`
+* **ListSongs**
 
-class Create {
-    doPost(HttpServletRequest req, HttpServletResponse res)
-}
+  * `doGet(HttpServletRequest req, HttpServletResponse res)`
+* **Create**
 
-@Ria
-class Reorder {
-    doPost(HttpServletRequest req, HttpServletResponse res)
-}
-```
+  * `doPost(HttpServletRequest req, HttpServletResponse res)`
+* **ShowSong**
+
+  * `doGet(HttpServletRequest req, HttpServletResponse res)`
+* **CreatePlaylist**
+
+  * `doGet(HttpServletRequest req, HttpServletResponse res)`
+* **CreateSong**
+
+  * `doGet(HttpServletRequest req, HttpServletResponse res)`
+* **Reorder** [Solo RIA]
+
+  * `doPost(HttpServletRequest req, HttpServletResponse res)`
 
 ### SERVIZI
 
-```java
-class AuthService {
-    autenticate(String username, String password)
-    register(String name, String surname, String username, String password)
-}
+* **AuthService**
 
-class PlayListService {
-    create(int userId, String name, List<Integer> songs)
-    list(int userId)
-    getSongs(int userId, int playlistId)
-    getSongsNotInPlaylist(int userId, int playlistId)
-    @Ria
-    reorder(int userId, int playlistId, List<Integer> songs)
-}
-```
+  * `autenticate(String username, String password)`
+  * `register(String name, String surname, String username, String password)`
+* **PlayListService**
+
+  * `create(int userId, String name, List<Integer> songs)`
+  * `list(int userId)`
+  * `getSongs(int userId, int playlistId)`
+  * `getSongsNotInPlaylist(int userId, int playlistId)`
+  * `reorder(int userId, int playlistId, List<Integer> songs)` [Solo RIA]
+* **SongService**
+
+  * `create(int userId, String songName, String artistName, String date, String albumName, String genre, String audioPath, String albumImagePath)`
+  * `getSongInfo(int userId, int songId)`
+  * `getGenre(int genreId)`
+  * `getAllSongsFromUser(int userId)`
+  * `getAllGenres()`
 
 ### DAO
 
-```java
-class UserDao {
-    login(String username, String password)
-    register(String name, String surname, String username, String password)
-    logout(int id)
-}
+* **UserDao**
 
-class PlaylistDao {
-    listAllPlaylists(int userId)
-    getPlaylist(int userId, int id)
-    getSongsForPlaylist(int userId, int playlistId)
-    getSongsNotContainedInPlaylist(int userId, int playlistId)
-    changeUiOrder(int userId, int playlistId, List<Integer> songs)
-    addSongsToPlaylist(int userId, String name, List<Integer> songs)
-}
+  * `login(String username, String password)`
+  * `register(String name, String surname, String username, String password)`
+  * `logout(int id)`
+* **PlaylistDao**
 
-class SongDao {
-    getSongInfo(int userId, int songId)
-    getAudioPath(int userId, int songId)
-    getSong(int userId, int songId)
-}
-```
+  * `listAllPlaylists(int userId)`
+  * `getPlaylist(int userId, int id)`
+  * `getSongsForPlaylist(int userId, int playlistId)`
+  * `getSongsNotContainedInPlaylist(int userId, int playlistId)`
+  * `changeUiOrder(int userId, int playlistId, List<Integer> songs)` [Solo RIA]
+  * `addSongsToPlaylist(int userId, String name, List<Integer> songs)`
+* **SongDao**
 
+  * `getSongInfo(int userId, int songId)`
+  * `getAudioPath(int userId, int songId)`
+  * `getSong(int userId, int songId)`
+  * `isGenreValid(String genre)`
+  * `getGenre(int genreId)`
+  * `getAllGenres()`
+  * `create(int userId, String songName, String artistName, String date, String albumName, String genre, String audioPath, String albumImagePath)`
+  * `getAllSongsFromUser(int userId)`
 
 ## SERVER
 
