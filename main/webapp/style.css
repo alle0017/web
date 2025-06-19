@@ -194,3 +194,21 @@ button:active, .button-anchor:active, .btn:active {
       gap: 50px; 
       height: 100%;
 }
+
+.song {
+	display: flex; 
+	justify-content: center; 
+	align-items: center; 
+	background-color: var(--background-secondary);
+	padding: 10px;
+	border-radius: 7px;
+	gap: 30px;
+	font-size: 18px;
+	text-transform: uppercase;
+	margin-bottom: 20px;
+}
+
+input[type="checkbox"] {
+	width: 25px;
+	height: 25px;
+}

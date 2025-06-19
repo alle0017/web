@@ -45,7 +45,7 @@ document.body.append(...list);
  */
 export const song = props => {
       return div({
-            class: 'card',
+            class: 'song',
             click: props.click,
             style: props.style,
             dragstart: props.drag,
