@@ -67,9 +67,9 @@
 					<div
 						style="overflow-y: scroll; max-height: 400px; margin-top: 30px; display: flex; justify-content: center;">
 						<div>
-							<div class="card bg-color song-form" th:each="update: ${updates}">
+							<div class="song" th:each="update: ${updates}">
 								<img th:src="${update.cover}"
-									src="../../../../../Senza titolo.jpg" class="song-cover" /> <span
+									src="../../../../../Senza titolo.jpg" class="song-cover" alt="test"/> <span
 									th:text="${update.name}">title</span> <input type="checkbox"
 									name="songs" th:value="${update.id}" style="width: 80px;" />
 							</div>
