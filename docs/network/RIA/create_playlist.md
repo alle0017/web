@@ -1,3 +1,4 @@
+```mermaid
 sequenceDiagram
     participant Router as post() (router.js)
     participant Http as HTTP
@@ -24,3 +25,4 @@ sequenceDiagram
     else ko
         Filter-->Http: 302 /login
     end
+```

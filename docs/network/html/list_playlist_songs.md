@@ -1,3 +1,4 @@
+```mermaid
 sequenceDiagram
     participant Router as Home Page (/app/home)
     participant Http as HTTP
@@ -27,3 +28,4 @@ sequenceDiagram
         Filter->>Http: /login
         Http->>Router: /login
     end
+```

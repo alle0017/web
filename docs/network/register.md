@@ -1,3 +1,4 @@
+```mermaid
 sequenceDiagram
     participant Router as post() (router.js)
     participant Http as HTTP
@@ -21,3 +22,4 @@ sequenceDiagram
         Servlet->>Http: redirect /login?error=Incorrect arguments
         Http->>Router: onerror (callback)
     end
+```

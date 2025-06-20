@@ -1,3 +1,4 @@
+```mermaid
 sequenceDiagram
     participant Router as (/login or navbar)
     participant Http as HTTP
@@ -22,3 +23,4 @@ sequenceDiagram
         Filter->>Http: /login
         Http->>Router: /login
     end
+```

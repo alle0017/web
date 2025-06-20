@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>doc.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="indice">INDICE</h2>
+<ul>
+<li><a href="#database">database</a></li>
+<li><a href="#ifml">ifml</a>
+<ul>
+<li><a href="#html">html</a></li>
+<li><a href="#ria">ria</a></li>
+</ul>
+</li>
+<li><a href="#classi">classi</a>
+<ul>
+<li><a href="#controller">controller</a></li>
+<li><a href="#servizi">servizi</a></li>
+<li><a href="#dao">dao</a></li>
+</ul>
+</li>
+<li><a href="#sequence-diagram">sequence diagrams</a>
+<ul>
+<li><a href="#autenticazione">autenticazione</a></li>
+<li><a href="#html-1">html</a></li>
+<li><a href="#ria-1">ria</a></li>
+</ul>
+</li>
+<li><a href="#server">server</a>
+<ul>
+<li><a href="#architettura">Architettura</a></li>
+<li><a href="#tokenservice">Token service</a></li>
+<li><a href="#tokenbucketservice">Token bucket service</a></li>
+<li><a href="#templateservice">Template service</a></li>
+<li><a href="#readersender">Reader e Sender</a></li>
+<li><a href="#filesystemdao">FileSystem dao</a></li>
+</ul>
+</li>
+<li><a href="#thymeleaf">thymeleaf</a></li>
+<li><a href="#javascript">javascript</a></li>
+</ul>
+<h2 id="database">DATABASE</h2>
+<p><img src="/src/docs/img/db.png" alt="image of db"></p>
+<h2 id="ifml">IFML</h2>
+<h3 id="html">HTML</h3>
+<p><img src="/src/docs/img/ifml.html.png" alt="image of db"></p>
+<h3 id="ria">RIA</h3>
+<p><img src="/src/docs/img/ifml.ria.png" alt="image of db"></p>
+<h2 id="classi">CLASSI</h2>
+<h3 id="controller">CONTROLLER</h3>
+<ul>
+<li>
+<p><strong>Login</strong></p>
+<ul>
+<li><code>doPost(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Logout</strong></p>
+<ul>
+<li><code>doGet(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Register</strong></p>
+<ul>
+<li><code>doPost(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>ListPlaylists</strong></p>
+<ul>
+<li><code>doGet(HttpServletRequest req, HttpServletResponse res)</code></li>
+<li><code>doPost(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>ListSongs</strong></p>
+<ul>
+<li><code>doGet(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Create</strong></p>
+<ul>
+<li><code>doPost(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>ShowSong</strong></p>
+<ul>
+<li><code>doGet(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>CreatePlaylist</strong></p>
+<ul>
+<li><code>doGet(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>CreateSong</strong></p>
+<ul>
+<li><code>doGet(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Reorder</strong> [Solo RIA]</p>
+<ul>
+<li><code>doPost(HttpServletRequest req, HttpServletResponse res)</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="servizi">SERVIZI</h3>
+<ul>
+<li>
+<p><strong>AuthService</strong></p>
+<ul>
+<li><code>autenticate(String username, String password)</code></li>
+<li><code>register(String name, String surname, String username, String password)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>PlayListService</strong></p>
+<ul>
+<li><code>create(int userId, String name, List&lt;Integer&gt; songs)</code></li>
+<li><code>list(int userId)</code></li>
+<li><code>getSongs(int userId, int playlistId)</code></li>
+<li><code>getSongsNotInPlaylist(int userId, int playlistId)</code></li>
+<li><code>reorder(int userId, int playlistId, List&lt;Integer&gt; songs)</code> [Solo RIA]</li>
+</ul>
+</li>
+<li>
+<p><strong>SongService</strong></p>
+<ul>
+<li><code>create(int userId, String songName, String artistName, String date, String albumName, String genre, String audioPath, String albumImagePath)</code></li>
+<li><code>getSongInfo(int userId, int songId)</code></li>
+<li><code>getGenre(int genreId)</code></li>
+<li><code>getAllSongsFromUser(int userId)</code></li>
+<li><code>getAllGenres()</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="dao">DAO</h3>
+<ul>
+<li>
+<p><strong>UserDao</strong></p>
+<ul>
+<li><code>login(String username, String password)</code></li>
+<li><code>register(String name, String surname, String username, String password)</code></li>
+<li><code>logout(int id)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>PlaylistDao</strong></p>
+<ul>
+<li><code>listAllPlaylists(int userId)</code></li>
+<li><code>getPlaylist(int userId, int id)</code></li>
+<li><code>getSongsForPlaylist(int userId, int playlistId)</code></li>
+<li><code>getSongsNotContainedInPlaylist(int userId, int playlistId)</code></li>
+<li><code>changeUiOrder(int userId, int playlistId, List&lt;Integer&gt; songs)</code> [Solo RIA]</li>
+<li><code>addSongsToPlaylist(int userId, String name, List&lt;Integer&gt; songs)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>SongDao</strong></p>
+<ul>
+<li><code>getSongInfo(int userId, int songId)</code></li>
+<li><code>getAudioPath(int userId, int songId)</code></li>
+<li><code>getSong(int userId, int songId)</code></li>
+<li><code>isGenreValid(String genre)</code></li>
+<li><code>getGenre(int genreId)</code></li>
+<li><code>getAllGenres()</code></li>
+<li><code>create(int userId, String songName, String artistName, String date, String albumName, String genre, String audioPath, String albumImagePath)</code></li>
+<li><code>getAllSongsFromUser(int userId)</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="sequence-diagram">SEQUENCE DIAGRAM</h2>
+<h3 id="autenticazione">Autenticazione</h3>
+<h4 id="login">login</h4>
+<p><img src="/src/docs/img/auth_login_sequence.png" alt="image of db"></p>
+<h4 id="logout">logout</h4>
+<p><img src="/src/docs/img/logout_sequence.png" alt="image of db"></p>
+<h4 id="registrazione">registrazione</h4>
+<p><img src="/src/docs/img/user_registration.png" alt="image of db"></p>
+<h3 id="html">HTML</h3>
+<h4 id="creazione-di-una-playlist">creazione di una playlist</h4>
+<p><img src="/src/docs/img/create_playlist.png" alt="image of db"></p>
+<h4 id="creazione-di-una-canzone">creazione di una canzone</h4>
+<p><img src="/src/docs/img/song_creation_process.png" alt="image of db"></p>
+<h4 id="visualizzazione-delle-canzoni-in-una-playlist">visualizzazione delle canzoni in una playlist</h4>
+<p><img src="/src/docs/img/playlist_song_retrieval.png" alt="image of db"></p>
+<h4 id="visualizzazione-di-tutte-le-playlist-di-un-utente">visualizzazione di tutte le playlist di un utente</h4>
+<p><img src="/src/docs/img/playlist_retrieval.png" alt="image of db"></p>
+<h4 id="visualizzazione-del-dettaglio-di-una-canzone">visualizzazione del dettaglio di una canzone</h4>
+<p><img src="/src/docs/img/show_song_flow.png" alt="image of db"></p>
+<h3 id="ria">RIA</h3>
+<h4 id="creazione-di-una-playlist">creazione di una playlist</h4>
+<p><img src="/src/docs/img/ria/create_playlist_sequence.png" alt="image of db"></p>
+<h4 id="creazione-di-una-canzone">creazione di una canzone</h4>
+<p><img src="/src/docs/img/ria/" alt="image of db"></p>
+<h4 id="visualizzazione-delle-canzoni-in-una-playlist">visualizzazione delle canzoni in una playlist</h4>
+<p><img src="/src/docs/img/ria/playlist_song_list.png" alt="image of db"></p>
+<h4 id="visualizzazione-di-tutte-le-playlist-di-un-utente">visualizzazione di tutte le playlist di un utente</h4>
+<p><img src="/src/docs/img/ria/playlist_retrieval.png" alt="image of db"></p>
+<h4 id="visualizzazione-del-dettaglio-di-una-canzone">visualizzazione del dettaglio di una canzone</h4>
+<p><img src="/src/docs/img/ria/" alt="image of db"></p>
+<h4 id="visualizzazione-di-tutte-le-canzoni-disponibili">visualizzazione di tutte le canzoni disponibili</h4>
+<p><img src="/src/docs/img/available_songs_list.png" alt="image"></p>
+<h4 id="ordinamento-di-una-playlist">ordinamento di una playlist</h4>
+<h2 id="server">SERVER</h2>
+<h3 id="architettura">Architettura</h3>
+<p>Per il server, abbiamo preferito, rispetto alla struttura proposta in aula,
+un'architettura basata su più componenti, che uniti insieme pensiamo ci
+permettano di gestire al meglio un'applicazione complessa. I componenti che
+compongono le nostre servlet sono:</p>
+<ul>
+<li>Controller: classi che estendono la classe base <code>HttpServlet</code> di <code>jakarta</code>.
+Esse sono incaricate di implementare la validazione dei parametri e la
+navigazione (nel caso essa sia necessaria attraverso <code>thymeleaf</code>). I
+controller che poi necessitano di accedere al db per implementare le loro
+funzionalità estendono la classe base <code>DataBaseServlet</code>, la quale contiene
+metodi di utilità per la creazione e il rilascio della connessione, e ne
+gestisce il ciclo di vita, attraverso l'implementazione del metodo <code>destroy</code>.
+Queste classi sono le uniche che possono implementare logica di rete, come l'invio di errori, di template o di dati in formato json.</li>
+<li>Servizio: i servizi sono delle classi di utilità che si occupano delle
+operazione logiche sull'informazione. Normalmente, vista la poca complessità
+delle operazioni richieste, esse si riducono ad essere delle semplici chiamate
+ai DAO. I servizi, per garantire thread-safety, sono istanziati uno per
+richiesta. In questa categoria ricadono anche alcuni servizi che preferiamo
+aporofondire in seguito.</li>
+<li>DAO: i dao da noi pensati sono oggetti che permettono azioni di
+memorizzazione/recupero dei dati. In esso abbiamo incluso tutti gli oggetti
+che permettono l'accesso al database e l'oggetto <code>FileSystemDao</code>, il quale
+permette il salvataggio di file multimediali nel filesystem.</li>
+</ul>
+<h3 id="tokenservice">TokenService</h3>
+<p>la classe <code>TokenService</code> è una classe di utilità da noi creata per implementare
+un servizio di salvataggio dell'identità dell'utente. Essa viene gestita nel
+seguente modo:</p>
+<ul>
+<li>quando l'utente esegue il login, viene salvato all'interno della sessione, il
+suo id, unico dato necessario per eseguire le operazioni sul server. Oltre a
+ciò, gli viene assegnato un cookie, con <code>TTL</code> molto lungo (un anno per ora) e
+con il flag <code>HttpOnly</code> (per evitare che altre applicazioni che usano js lato
+client possano recuperare i dati contenuti in esso). Questo cookie contiene
+l'id dell'utente, criptato in maniera molto primitiva (da ritenersi come un
+placeholder, che, se mandato in produzione, verrebbe sostituito con un metodo
+più sicuro).</li>
+<li>ogni volta che una richiesta viene inviata, il filtro <code>AuthService</code> verifica
+che la sessione contiene un'id, altrimenti reindirizza l'utente al login. Se,
+però, la sessione non contiene l'id, ma l'utente possiede un cookie valido, da
+li viene estratto l'id che poi verrà messo nella sessione, di fatto
+implementando una sessione estesa. Questo duplice metodo di conservazione
+dell'id ci permette di avere una sessione di lunghezza normale, che quindi
+prenderà solo lo spazio necessario, ma l'utente rimarrà registrato ugualmente.</li>
+<li>quando l'utente esegue il logout, il cookie viene eliminato e la sua sessione
+viene pulita.</li>
+</ul>
+<h3 id="tokenbucketservice">TokenBucketService</h3>
+<p>La classe <code>TokenBucketService</code> è stata una necessità sorta leggendo la
+documentazione di oracle riguardo le connessioni a database. Esse, infatti, non
+risultano thread-safe (non si può usare la stessa connessione per ogni servlet),
+e la creazione di multiple connessioni risulta essere troppo pesante. La nostra
+soluzione è stata, quindi, implementare un servizio basato sul pattern
+<a href="https://it.wikipedia.org/wiki/Token_bucket">Token bucket</a>, il quale crea
+connessioni se necessario. Quando una connessione viene rilasciata, con
+l'apposito metodo, essa viene messa in una lista che, periodicamente, un thread
+controlla. Se il <code>TTL</code> della connessione è scaduto, il thread la elimina dalla
+lista, rendendola disponibile al garbage collector di java. Viceversa, se una
+connessione viene richiesta prima della sua scadenza, essa viene rimossa dalla
+lista, consentendone il riutilizzo sicuro. Questo servizio viene poi utilizzato
+dalla servlet astratta <code>DataBaseServlet</code>, la quale implementa due metodi per
+poter ottenere ed eliminare la connessione. Questa servlet implementa, inoltre,
+il metodo <code>destroy</code>, ereditato dalla servlet base, con la quale svolgiamo le
+operazioni di disconnessione dal database e terminazione del processo di
+clean-up.</p>
+<h3 id="templateservice">TemplateService</h3>
+<p>Il template service è una classe di utilità da noi utilizzata per operazioni di &quot;templating&quot;, ovvero conversione in html, dei dati. Ciò è stato fatto, come per i Dao, per disaccoppiare il meccanismo di rappresentazione grafica dall'attuale servlet. Nel dettaglio, questa classe è una classe singleton inizializzata a partire dal contesto della servlet, richiesto ogni volta nella quale tale classe viene utilizzata. Nel pratico, essa espone un solo metodo, che accetta come parametri:</p>
+<ul>
+<li>il nome del file, relativamente alla cartella <code>WEB-INF/pages</code> e si aspetta che l'effettivo file ricercato sia un file con estensione <code>.html</code>.</li>
+<li>la servlet request e response per poter elaborare il template attraverso il motore thymeleaf</li>
+<li>una mappa che ha come chiave una stringa e come valore un oggetto, la quale viene usata internamente per generare i parametri passati al motore thymeleaf per renderizzare la pagina</li>
+</ul>
+<h3 id="readersender">Reader/Sender</h3>
+<p>Queste due classi sono classi di utilità usate solo nell'applicazione RIA per gestire l'invio e la ricezione  di dati attraverso l'utilizzo del formato json. Esattamente come per thymeleaf, anche queste due classi sono state create per disaccoppiare il metodo con cui riceviamo/inviamo dati dalla servlet</p>
+<h3 id="filesystemdao">FileSystemDao</h3>
+<p>Questo Dao si distingue dagli altri in quanto non comunica direttamente con il database, ma con il filesystem.
+In esso noi abbiamo deciso di archiviare i file multimediali (foto e video), caricati dagli utenti. La nostra idea,
+nel non caricare file blob direttamente nel database, è stata guidata principalmente dal limite imposto da alcuni database (come mysql), nella grandezza massima di tali file. Per archiviare tali dati nel filesystem, la nostra decisione è stata di sfruttare un path del tipo &lt;user-id&gt;/&lt;file-name&gt;, il che, idealmente, ci permette di eseguire query al file system più efficienti (per via della minore dimensione della cartella in cui cercare) e maggiore sicurezza, in quanto l'utente non dovrebbe avere accesso agli id degli altri utenti, avendo visibilità solo dei propri upload.</p>
+<h2 id="javascript">JAVASCRIPT</h2>
+<p>Per l'applicazione RIA abbiamo scelto un'approccio più articolato, basato sui moduli introdotti nella specifica ECMAScript 2015. In particolare, abbiamo diviso i moduli in due macrocategorie</p>
+<h3 id="router">Router</h3>
+<p>il router è un modulo che esporta tutte le funzioni di utilità per chiamare le nostre Servlet java e per popolare
+con i dati le nostre pagine. Le due funzioni più importanti sono:</p>
+<ul>
+<li><code>get</code>, la quale accetta in ingresso un URL, una funzione di callback in caso di esito positivo e una in caso di esito negativo. Essa ci permette di fare chiamate GET, utilizzando un oggetto XMLHttpRequest.</li>
+<li><code>post</code>, la quale accetta in ingresso un URL, un oggetto per il body, una funzione di callback in caso di esito positivo e una in caso di esito negativo. Dualmente, questa funzione esegue chiamate post verso il server</li>
+</ul>
+<h3 id="templating">Templating</h3>
+<p>Osservando il metodo visto a lezione per il templating dell'applicazione RIA, abbiamo notato due criticità, per le
+quali abbiamo scelto di distanziarcene:</p>
+<ul>
+<li>Suscettibilità a modifiche dell'html: abbiamo notato che era estremamente facile accedere a parti dell'app
+magari precluse o nascoste, permettendo l'invio di dati che il server avrebbe dovuto sanificare con maggiore
+rigore.</li>
+<li>Caricamento iniziale maggiore: avendo più html nella pagina, il risultato è un overhead maggiore all'inizio
+del caricamento, andando ad aumentare il tempo iniziale di visualizzazione.</li>
+</ul>
+<blockquote>
+<p>Sappiamo che la mole dell'applicazione da noi creata è troppo piccola per notare questo dettaglio, ma ci tenevamo a spiegare le nostre scelte, prese anche in termini di scalabilità.</p>
+</blockquote>
+<p>Per questo motivo abbiamo scelto un metodo più orientato a javascript. In particolare, il fuulcro della nostra app è la funzione <code>element</code>. Essa accetta come parametri il nome di un tag html e un oggetto, contenente metodi e attributi che verranno assegnati al nodo generato, e uno speciale attributo children, un array di <code>Element</code> che viene usato per popolare il nodo appena generato. Essa non è solo un wrapper attorno al metodo <code>document.createElement</code>, besì sfrutta una mappa javascript in cui inserisce il primo nodo generato dalla funzione createElement, dopodichè, anziche crearne di nuovi, clona attraverso il metodo <code>cloneNode</code> il nodo originale e ne rimuove tutti gli attributi. In questo modo abbiamo un metodo effeciente di creare elementi in maniera semplice. Nelm progetto, ogni pagina viene generata da una funzione, che popola questo template con i valori ottenuti dal server. Per ottenere maggiore efficienza, le pagine non vengono generate ogni volta da capo, bensi abbiamo usato delle IIFE che ritornano delle funzioni. Nel body della IIFE abbiamo generato il contenuto statico della pagina, il quale rimane nella closure della funzione ritornata.</p>
+
+</body>
+</html>

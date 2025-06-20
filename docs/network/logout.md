@@ -1,3 +1,4 @@
+```mermaid
 sequenceDiagram
     participant Router as get() (router.js)
     participant Http as HTTP
@@ -12,3 +13,4 @@ sequenceDiagram
     end
     Servlet->>Http: forward /login
     Http->>Router: onload (callback)
+```
