@@ -36,6 +36,7 @@ CREATE TABLE playlist (
     name TEXT NOT NULL,
     user_id INTEGER NOT NULL,
     custom_order INTEGER DEFAULT 0,
+    date DATE NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
@@ -75,6 +76,3 @@ INSERT INTO genre_type (name) VALUES
 ('Ska'),
 ('Grunge'),
 ('Funk');
-
-ALTER TABLE playlist ADD date DATE NOT NULL;
-

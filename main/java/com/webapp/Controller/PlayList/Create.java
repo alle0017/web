@@ -16,9 +16,10 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet("/app/create-playlist")
 @MultipartConfig
 public class Create extends DataBaseServlet {
+    private static final long serialVersionUID = 1L;
 
-      @Override
-      protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+	@Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
             RequestContext ctx = new RequestContext(req);
             String playlistName = req.getParameter("playlistName");

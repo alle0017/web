@@ -1,13 +1,18 @@
 package com.webapp.Controller.Songs;
 
 import java.io.IOException;
+import java.sql.Connection;
 import java.sql.SQLException;
 import com.webapp.Beans.RequestContext;
+import com.webapp.Controller.DataBaseServlet;
+import com.webapp.Dao.FileSystemDao;
+import com.webapp.Dao.UserDao;
 import com.webapp.Exceptions.DataBaseProcessingException;
 import com.webapp.Exceptions.DuplicatedFileException;
 import com.webapp.Exceptions.FileIOException;
 import com.webapp.Exceptions.GenreNotValidException;
 import com.webapp.Exceptions.UserNotFoundException;
+import com.webapp.Services.SongService;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -18,7 +23,7 @@ import jakarta.servlet.http.Part;
 
 @MultipartConfig
 @WebServlet("/app/create-song")
-public class CreateSong extends SongBaseServlet {
+public class CreateSong extends DataBaseServlet {
       private static final long serialVersionUID = 1L;
 
       // init is inherited
@@ -27,6 +32,7 @@ public class CreateSong extends SongBaseServlet {
       protected void doPost(HttpServletRequest request, HttpServletResponse response)
                   throws ServletException, IOException {
             RequestContext ctx = new RequestContext(request);
+            FileSystemDao fileSystemDao = new FileSystemDao(getServletContext().getRealPath("/uploads"));
 
             String songName = request.getParameter("songName");
             String artistName = request.getParameter("artistName");
@@ -65,14 +71,15 @@ public class CreateSong extends SongBaseServlet {
                         try {
 
                               String username = null;
+                              Connection connection = getConnection();
                               // retrieving the username
-                              username = userDao.getUsername(ctx.getUserId());
+                              username = new UserDao(connection).getUsername(ctx.getUserId());
 
                               if (username != null) {
                                     
                                     // storing locally all the media
-                                    fileSystemDao.storeImage(username, albumName, albumImagePart);
-                                    fileSystemDao.storeAudio(username, songName, albumName, audioPart);
+                            	  	fileSystemDao.storeImage(username, albumName, albumImagePart);
+                            	  	fileSystemDao.storeAudio(username, songName, albumName, audioPart);
 
                                     // retrieving path where media is saved
                                     String albumImagePath =
@@ -83,13 +90,16 @@ public class CreateSong extends SongBaseServlet {
                                                             username, songName, albumName, audioPart);
 
                                     // create song
-                                    songService.create(ctx.getUserId(), songName, artistName, date,
+                                    new SongService(connection).create(ctx.getUserId(), songName, artistName, date,
                                                 albumName, genre, audioPath, albumImagePath);
+                                    
+                                    releaseConnection(connection);
 
+                                   
                                     // if creation is successful, redirect to home with message (not
                                     // nice)
                                     response.sendRedirect(request.getContextPath()
-                                                + "/app/home?error=Song created successfully!");
+                                                + "/app/home");
                               } else {
                                     // username is null
                                     response.sendRedirect(request.getContextPath()

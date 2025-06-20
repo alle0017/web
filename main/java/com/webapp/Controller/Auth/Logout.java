@@ -1,9 +1,7 @@
 package com.webapp.Controller.Auth;
 
 import java.io.IOException;
-import java.sql.SQLException;
 import com.webapp.Beans.RequestContext;
-import com.webapp.Dao.UserDao;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -26,16 +24,12 @@ public class Logout extends AuthBaseServlet {
     protected void doGet(HttpServletRequest request,
 			HttpServletResponse response) throws ServletException, IOException {
 		RequestContext ctx = new RequestContext(request);
-		UserDao userDao = new UserDao(getConnection());
-		int id;
 
 		// check if user has context
 		if (!request.getSession().isNew()) {
 
 			// check if context has userId
 			if (ctx.hasUserId()) {
-
-				id = ctx.getUserId();
 				
 				// check if user has token
 				if (tokenService.validateRequest(request)) {
@@ -44,7 +38,6 @@ public class Logout extends AuthBaseServlet {
 				}
 				// redirect to login
 
-				//response.sendRedirect(request.getContextPath() + "/auth/login");
 				request.getRequestDispatcher("/login").forward(request, response);
 			}
 			else {

@@ -8,10 +8,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/*
- * TODO:
- * - add existing page to successful forward
- */
+
 @WebServlet("/auth/Register")
 public class Register extends AuthBaseServlet {
 	private static final long serialVersionUID = 1L;
