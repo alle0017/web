@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
 <meta charset="UTF-8">
@@ -69,9 +69,10 @@
 						<div>
 							<div class="song" th:each="update: ${updates}">
 								<img th:src="${update.cover}"
-									src="../../../../../Senza titolo.jpg" class="song-cover" alt="test"/> <span
-									th:text="${update.name}">title</span> <input type="checkbox"
-									name="songs" th:value="${update.id}" style="width: 80px;" />
+									src="../../../../../Senza titolo.jpg" class="song-cover"
+									alt="test" /> <span th:text="${update.name}">title</span> <input
+									type="checkbox" name="songs" th:value="${update.id}"
+									style="width: 80px;" />
 							</div>
 						</div>
 					</div>
