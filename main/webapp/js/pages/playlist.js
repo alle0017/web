@@ -4,6 +4,8 @@ import { get, Icons, listSongNotInPlaylist, mount, } from "../utils/router.js";
 import { PlaylistLabel } from "../lang/playlist.js";
 import { reorder } from "./reorder.js";
 import { newPlaylist } from "./new-playlist.js";
+import { displaySong } from "./show-song.js";
+import { showSong } from "../utils/router.js";
 
 
 export const playlistCarousel = (() => {
@@ -25,17 +27,7 @@ export const playlistCarousel = (() => {
             innerText: PlaylistLabel.AudioNotSupported,
 
       }));
-      const audioPlayer =  div({
-            style: `margin-bottom: 10px; text-transform: uppercase; display: none;`,
-            children: [
-                  div({
-                        children: [
-                              audioLabel
-                        ]
-                  }),
-                  audio
-            ]
-      });
+      
       const prev = div({
             class: "button-anchor",
             title: PlaylistLabel.Previous,
@@ -134,7 +126,6 @@ export const playlistCarousel = (() => {
                                           next
                                     ]
                               }),
-                              audioPlayer,
                               
                         ]
                   })
@@ -163,11 +154,10 @@ export const playlistCarousel = (() => {
                   ...songs.map(s => song({
                         style: 'width: 120px; max-width: 120px; display: inline-flex; margin-left: 20px;',
                         song: s,
-                        click: () => {
-                              audioLabel.textContent = s.name;
-                              audio.src = s.audioPath;
-                              audioPlayer.style.display = 'block';
-                        }
+						// add show song action on click
+						click: () => {
+							get(showSong(s.id), (/**@type {{ song: Song, genre: string }}*/data) => displaySong(data.song, data.genre));
+						}
                   }))
             );
             

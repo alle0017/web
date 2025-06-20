@@ -71,14 +71,13 @@ public class SongService {
             return audioPath;
       }
 
-      public List<String> getAllGenres() throws DataBaseProcessingException {
+      public List<String> getAllGenres(){
             SongDao songDao = new SongDao(connection);
             List<String> genres = new ArrayList<>();
             try {
                   genres = songDao.getAllGenres();
             } catch (SQLException e) {
                   e.printStackTrace();
-                  throw new DataBaseProcessingException();
             }
 
             return genres;
@@ -104,7 +103,7 @@ public class SongService {
        * @return
        * @throws DataBaseProcessingException
        */
-      public List<Song> getAllSongsFromUser(int userId) throws DataBaseProcessingException {
+      public List<Song> getAllSongsFromUser(int userId) {
 
             List<Song> songs = new ArrayList<>();
 
@@ -112,7 +111,6 @@ public class SongService {
                   songs = new SongDao(connection).getAllSongsFromUser(userId);
             } catch (SQLException e) {
                   e.printStackTrace();
-                  throw new DataBaseProcessingException();
             }
 
             return songs;

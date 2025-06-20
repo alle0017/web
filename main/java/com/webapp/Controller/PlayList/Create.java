@@ -1,6 +1,7 @@
 package com.webapp.Controller.PlayList;
 
 import java.io.IOException;
+
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +13,7 @@ import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 
 @WebServlet("/app/create-playlist")
 @MultipartConfig
@@ -44,7 +46,9 @@ public class Create extends DataBaseServlet {
                   }
 
                   new PlayListService(connection).create(ctx.getUserId(), playlistName, songIds);
-                  res.sendRedirect(req.getContextPath() + "/app/home");
+                  
+                  // notify post of success
+                  res.setStatus(HttpServletResponse.SC_OK);
             } catch (Exception e) {
                   res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error in crating the playlist");
             } finally {

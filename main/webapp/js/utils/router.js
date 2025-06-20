@@ -4,12 +4,12 @@
  * implement basic routing inside the spa
  */
 
-function getBaseUrl() {
-  const path = window.location.pathname.split('/');
-  if (path.length > 1 && path[1] !== '') {
-    return 'http://localhost:8080/' + path[1];
-  }
-  return window.location.origin;
+export function getBaseUrl() {
+	const path = window.location.pathname.split('/');
+	if (path.length > 1 && path[1] !== '') {
+		return 'http://localhost:8080/' + path[1];
+	}
+	return window.location.origin;
 }
 
 export const baseUrl = getBaseUrl();
@@ -21,13 +21,17 @@ export const baseUrl = getBaseUrl();
  * @enum {Readonly<string>}
  */
 export const Api = {
-      ListPlaylist: `${baseUrl}/app/list-playlist`,
-      ListSongsInPlaylist: `${baseUrl}/app/list-playlist-song`,
-      Reorder: `${baseUrl}/app/reorder`,
-      CreatePlaylist: `${baseUrl}/app/create-playlist`,
-      AvailableSongs: `${baseUrl}/app/list-available-song`,
+	ListPlaylist: `${baseUrl}/app/list-playlist`,
+	ListSongsInPlaylist: `${baseUrl}/app/list-playlist-song`,
+	Reorder: `${baseUrl}/app/reorder`,
+	CreatePlaylist: `${baseUrl}/app/create-playlist`,
+	AvailableSongs: `${baseUrl}/app/list-available-song`,
+	AllSongs: `${baseUrl}/app/list-user-songs`,
+	GetGenres: `${baseUrl}/app/get-genres`,
+	CreateSong: `${baseUrl}/app/create-song`,
+	ShowSong: `${baseUrl}/app/show-song`,
 
-      Icon: `${baseUrl}/resources/icons`,
+	Icon: `${baseUrl}/resources/icons`
 }
 /**
  * enum of all icons available 
@@ -35,12 +39,12 @@ export const Api = {
  * @enum {Readonly<string>}
  */
 export const Icons = {
-      Modify: `${Api.Icon}/modify.svg`,
-      Next: `${Api.Icon}/next.svg`,
-      Prev: `${Api.Icon}/previous.svg`,
-      Playlist: `${Api.Icon}/playlist.svg`,
-      Save: `${Api.Icon}/save.svg`,
-      Add: `${Api.Icon}/add.svg`,
+	Modify: `${Api.Icon}/modify.svg`,
+	Next: `${Api.Icon}/next.svg`,
+	Prev: `${Api.Icon}/previous.svg`,
+	Playlist: `${Api.Icon}/playlist.svg`,
+	Save: `${Api.Icon}/save.svg`,
+	Add: `${Api.Icon}/add.svg`,
 }
 /**
  * 
@@ -60,11 +64,22 @@ export const listSongNotInPlaylist = playlistId => Api.AvailableSongs + `?playli
  * @param {string} songs song inserted into the playlist
  * @returns 
  */
-export const createPlaylist = (playlist, songs) =>{
-      const res = Api.CreatePlaylist + `?playlistName=${playlist.replace(' ', '%20')}&${songs}`;
-      console.log(res);
-      return res;
+
+export const createPlaylist = (playlist, songs) => {
+	const res = Api.CreatePlaylist;
+	console.log(res);
+	return res;
 };
+
+
+/** 
+ * @param {number} songId
+*/
+export const showSong = (songId)=>{
+	const res = Api.ShowSong + `?songId=${songId}`;
+	console.log(res);
+	return res;
+}
 
 /**
  * 
@@ -77,10 +92,10 @@ export const reorderUrl = playlistId => Api.Reorder + `?playlistId=${playlistId}
  * @param {HTMLElement} page 
  */
 export const mount = page => {
-      const root = document.getElementById('root');
+	const root = document.getElementById('root');
 
-      root.childNodes.forEach(child => child.remove());
-      root.appendChild(page);
+	root.childNodes.forEach(child => child.remove());
+	root.appendChild(page);
 }
 /**
  * 
@@ -91,33 +106,33 @@ export const mount = page => {
  * @param {() => void} [error=null] - function that is used in case of error
  */
 export function get(url, callback, error = null, extra = null) {
-      const req = new XMLHttpRequest();
+	const req = new XMLHttpRequest();
 
-      req.open('GET', url, true);
-      req.setRequestHeader("Content-Type", "application/json");
-      req.send();
+	req.open('GET', url, true);
+	// req.setRequestHeader("Content-Type", "application/json");
+	req.send();
 
-      req.onload = () => {
-			console.log("Raw response from server:", req.responseText);
-            if (req.status >= 200 && req.status < 300) {
-                  try {
-                        const data = JSON.parse(req.responseText);
-                        const page = callback(data, extra);
-                        mount(page);
-                  } catch (e){
-                        if (error) {
-                              error();
-                        }
-                  }
-                  
-            } else if (error) {
-                  error();
-            }
-      }
+	req.onload = () => {
+		console.log("Raw response from server:", req.responseText);
+		if (req.status >= 200 && req.status < 300) {
+			try {
+				const data = JSON.parse(req.responseText);
+				const page = callback(data, extra);
+				mount(page);
+			} catch (e) {
+				if (error) {
+					error();
+				}
+			}
 
-      if (error) {
-            req.onerror = error;
-      }
+		} else if (error) {
+			error();
+		}
+	}
+
+	if (error) {
+		req.onerror = error;
+	}
 
 }
 
@@ -129,29 +144,36 @@ export function get(url, callback, error = null, extra = null) {
  * @param {() => void} [error=null] - function that is used in case of error
  */
 export function post(url, data, callback, error = null) {
-      const req = new XMLHttpRequest();
+	const req = new XMLHttpRequest();
 
-      req.open('POST', url, true);
-      req.send(JSON.stringify(data));
+	req.open('POST', url, true);
 
-      req.onload = () => {
-			console.log("Raw response from server:", req.responseText);
-            if (req.status >= 200 && req.status < 300) {
-                  try {
-                        callback();
-                  } catch (e){
-                        if (error) {
-                              error();
-                        }
-                  }
-                  
-            } else if (error) {
-                  error();
-            }
-      }
+	if (data instanceof FormData) {
+		// cannot stringify
+		req.send(data);
+	} else {
+		req.setRequestHeader("Content-Type", "application/json");
+		req.send(JSON.stringify(data));
+	}
 
-      if (error) {
-            req.onerror = error;
-      }
+	req.onload = () => {
+		console.log("Raw response from server:", req.responseText);
+		if (req.status >= 200 && req.status < 300) {
+			try {
+				callback();
+			} catch (e) {
+				if (error) {
+					error();
+				}
+			}
+
+		} else if (error) {
+			error();
+		}
+	}
+
+	if (error) {
+		req.onerror = error;
+	}
 
 }

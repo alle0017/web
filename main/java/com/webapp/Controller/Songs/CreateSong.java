@@ -96,8 +96,7 @@ public class CreateSong extends DataBaseServlet {
                                     releaseConnection(connection);
 
                                    
-                                    // if creation is successful, redirect to home with message (not
-                                    // nice)
+                                    // if creation is successful, redirect to home
                                     response.sendRedirect(request.getContextPath()
                                                 + "/app/home");
                               } else {

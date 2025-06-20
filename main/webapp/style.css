@@ -1,198 +1,266 @@
 :root {
-      --color: #191919;
-      --background: #e9e9e9;
-      --background-secondary: #c9c9c9;
-      --error: #e57070;
-      --primary: #df9662;
-      --font: monospace;
-      --radius: 5px;
+	--color: #191919;
+	--background: #e9e9e9;
+	--background-secondary: #c9c9c9;
+	--primary: #df9662;
+	--font: monospace;
+	--radius: 5px;
 }
 
-@media (prefers-color-scheme: dark) {
-      :root {
-            --color: #eaeaea;
-            --background: #222222;
-            --background-secondary: #454545;
-
-            --primary: #df9662;
-      }
+@media ( prefers-color-scheme : dark) {
+	:root {
+		--color: #eaeaea;
+		--background: #222222;
+		--background-secondary: #454545;
+		--primary: #df9662;
+	}
 }
+
 * {
-      color: var(--color);
-      font-family: var(--font);
+	color: var(--color);
+	font-family: var(--font);
 }
-.error {
-      font-weight: bolder;
-      font-size: 24px;
-      color: var(--error);
-}
+
 body {
-      background-color: var(--background);
-      overflow-x: hidden;
+	background-color: var(--background);
+	overflow-x: hidden;
+	margin: 0;
+}
+
+.two-column-container {
+	display: flex;
+	gap: 30px; /* space between columns */
+	
+}
+
+.error {
+	font-weight: bolder;
+	font-size: 24px;
+	color: var(--error);
+}
+
+.column {
+	flex: 1; /* both take up equal width */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.song-creation-card {
+	height: 90%;
+	min-width: 100px;
+	min-height: 100px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.centered-submit-button {
+	background-color: var(--background-secondary);
+	display: block;
+	margin: 0 auto;
 }
 
 .card {
-      width: 30%;
-      height: 90%;
-      min-width: 100px;
-      min-height: 150px;
-      background-color: var(--primary);
-      border-radius: var(--radius);
-      display: flex;
-      flex-wrap: wrap;
+	width: 30%;
+	height: 90%;
+	min-width: 100px;
+	min-height: 150px;
+	background-color: var(--primary);
+	border-radius: var(--radius);
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.card-like {
+	background-color: var(--primary);
+	border-radius: var(--radius);
 }
 
 .card-title {
-      flex-basis: 100%;
-      display: block;
-      font-weight: bolder;
-      font-size: 18px;
-      height: calc(18px + 4%);
-      padding-top: 2%;
-      width: 100%;
-      min-width: 100%;
-      text-align: center;
-      text-transform: uppercase;
+	flex-basis: 100%;
+	display: block;
+	font-weight: bolder;
+	font-size: 18px;
+	height: calc(18px + 4%);
+	padding-top: 2%;
+	width: 100%;
+	min-width: 100%;
+	text-align: center;
+	text-transform: uppercase;
 }
+
+.card-subtitle {
+	flex-basis: 100%;
+	display: block;
+	font-weight: bolder;
+	font-size: 18px;
+	padding-top: 2%;
+	width: 100%;
+	min-width: 100%;
+	text-align: center;
+	text-transform: uppercase;
+}
+
 .card-content {
-      width: 100%;
-      height: 100%;
-      min-height: max-content;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+	width: 100%;
+	height: 100%;
+	min-height: max-content;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .title {
-      display: flex;
-      align-content: center;
-      justify-content: center;
-      font-size: 24px;
-      text-transform: uppercase;
-      gap: 5%;
-      margin-top: 15%;
+	display: flex;
+	align-content: center;
+	justify-content: center;
+	font-size: 24px;
+	text-transform: uppercase;
+	gap: 5%;
+	margin-top: 30%;
 }
 
-input[type="text"],input[type="password"] {
-      background-color: var(--background-secondary);
-      border: none;
-      border-radius: var(--radius);
-      font-size: 16px;
-      min-height: 30px;
-      padding: 5px;
-      min-width: 350px;
-      width: 80%;
+input[type="text"], input[type="password"], input[type="date"], input[type="file"],
+	select {
+	background-color: var(--background-secondary);
+	border: none;
+	border-radius: var(--radius);
+	font-size: 16px;
+	min-height: 30px;
+	padding: 5px;
+	min-width: 350px;
+	width: 80%;
 }
 
-input[type="text"]:focus,input[type="password"]:focus {
-      outline: none;
+input[type="text"]:focus, input[type="password"]:focus {
+	outline: none;
 }
 
 ul.navbar {
-      list-style-type: none;
-      position: fixed;
-      left: 0;
-      top: 0;
-      margin: 0;
-      padding: 1%;
-}
-ul.navbar > li {
-      padding: 10px;
-      font-size: 18px;
-      text-transform: uppercase;
-      width: 180px;
-      text-align: center;
+	list-style-type: none;
+	position: fixed;
+	left: 0;
+	top: 0;
+	margin: 0;
+	padding: 1%;
 }
 
-ul.navbar > li > a {
-      text-decoration: none;
-      min-width: 100%;
-      height: 100%;
-      min-height: 30px;
-      display: inline-block;
+ul.navbar>li {
+	padding: 10px;
+	font-size: 18px;
+	text-transform: uppercase;
+	width: 180px;
+	text-align: center;
 }
 
-ul.navbar > li:hover {
-      background-color: var(--primary);
-      cursor: pointer;
-}
-ul.navbar > li.active {
-      border-bottom: 3px solid var(--primary);
+ul.navbar>li>a {
+	text-decoration: none;
+	min-width: 100%;
+	height: 100%;
+	min-height: 30px;
+	display: inline-block;
 }
 
-ul.navbar.horizontal > li {
-      float: left;
-      display: inline;
+ul.navbar>li:hover {
+	background-color: var(--primary);
+	cursor: pointer;
+}
+
+ul.navbar>li.active {
+	border-bottom: 3px solid var(--primary);
+}
+
+ul.navbar.horizontal>li {
+	float: left;
+	display: inline;
 }
 
 button, .button-anchor {
-      border: none;
-      border-radius: var(--radius);
-      padding: 10px;
-      width: 150px;
-      font-size: 18px;
-      text-transform: uppercase;
-      background-color: var(--primary);
-}
-.button-anchor {
-      max-width: 64px; 
-      display: flex; 
-      align-content: center;
-}
-.btn {
-      padding: 5px;
-      border-radius: 5px;
+	border: none;
+	border-radius: var(--radius);
+	padding: 10px;
+	width: 150px;
+	font-size: 18px;
+	text-transform: uppercase;
 }
 
+.button-anchor {
+	max-width: 64px;
+	display: flex;
+	align-content: center;
+}
+
+button, .button-anchor {
+	background-color: var(--primary);
+}
 
 .bg-color {
-      background-color: var(--background-secondary);
+	background-color: var(--background-secondary);
 }
 
 .bg-primary {
-      background-color: var(--background);
-}
-.btn:hover {
-      background-color: var(--background);
-}
-button:hover, .button-anchor:hover, .btn:hover {
-      filter: brightness(80%);     
+	background-color: var(--background);
 }
 
-button:active, .button-anchor:active, .btn:active {
-      filter: brightness(60%);
+button:hover, .button-anchor:hover {
+	filter: brightness(80%);
+}
+
+button:active, .button-anchor:active {
+	filter: brightness(60%);
 }
 
 .song-cover {
-      border-radius: 50%;
-      width: 100px;
-      height: 100px;
-      object-fit: cover;
+	border-radius: 50%;
+	width: 100px;
+	height: 100px;
+	object-fit: cover;
+}
+
+.song-cover-player {
+	max-width: 150px;
+	max-height: 150px;
+	border-radius: 5px;
+	object-fit: cover;
+	margin: auto;
+}
+
+.song-form {
+	padding: 20px;
+	margin-top: 10%;
+	width: 100px;
+	height: 100px;
+	max-height: 100px;
+	max-width: 300px;
+	justify-content: center;
+	gap: 10px;
+	font-size: 20px;
 }
 
 .form {
-      position: absolute;
-      left: 5%;
-      top: 5%;
-      gap: 5%;
-      width: 80%;
-      height: 80%;
-      padding: 5%;
-      align-content: center;
-      justify-content: center;
+	position: absolute;
+	left: 5%;
+	top: 5%;
+	gap: 5%;
+	width: 80%;
+	height: 80%;
+	padding: 5%;
+	align-content: center;
+	justify-content: center;
 }
 
-.form > .card-title {
-      font-size: 25px;
+.form>.card-title {
+	font-size: 25px;
 }
 
 .carousel {
-      margin-top: 25%; 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
-      gap: 50px; 
-      height: 100%;
+	margin-top: 15%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 50px;
+	height: 100%;
 }
 
 .song {

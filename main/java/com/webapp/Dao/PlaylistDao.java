@@ -248,7 +248,7 @@ public class PlaylistDao {
                         Song song = new Song();
 
                         song
-                                    .setAudioPath(res.getString("audio_path"))
+                                    .setAudioPath(res.getString("audioPath"))
                                     .setCover(res.getString("cover"))
                                     .setName(res.getString("name"))
                                     .setId(res.getInt("id"))

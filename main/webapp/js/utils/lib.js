@@ -6,54 +6,62 @@
  *    id?: string,
  *    style?: string,
  *    title?: string,
- *    alt?: string
- *    draggable?: 'true'|'false'
+ *    alt?: string,
+ *    draggable?: 'true'|'false',
+ * 	  controls?: boolean,
+ *    innerText?: string,
+ *    value?: string
  * } & {
  *    [K in keyof HTMLElementEventMap]?: Listener
  * }} HTMLProp
  */
 
 export const element = (() => {
-      const cache = new Map();
-      /**
-       * @param {string} name 
-       * @param {HTMLProp} prop 
-       * @returns {HTMLElement}
-       */
-      return (name, prop = {}) => {
+	const cache = new Map();
+	/**
+	 * @param {string} name 
+	 * @param {HTMLProp} prop 
+	 * @returns {HTMLElement}
+	 */
+	return (name, prop = {}) => {
 
-            /**
-             * @type {HTMLElement}
-             */
-            let el;
+		/**
+		 * @type {HTMLElement}
+		 */
+		let el;
 
-            if( cache.has(name) ){
-                  el =cache.get(name).cloneNode();
+		if (cache.has(name)) {
+			el = cache.get(name).cloneNode();
 
-                  for (const key of el.attributes){
-                        el.setAttribute(key.name,"");
-                  }
-            }else{
-                  el = document.createElement(name);
-                 cache.set(name, el);
-            }
-            
-            for (const [key, value] of Object.entries(prop)) {
-                  if( key === "children" ){
-                        el.append(...prop.children);
-                  }else if( typeof value === "function" ){
-                        el.addEventListener(key,value);
-                  }else if( key === 'class' ) {
-                        el.classList.add(.../**@type {string}*/(value).split(" "))
-                  }else if( key === 'id' ) {
-                        el.id = /**@type {string}*/(value);
-                  }else {
-                        el.setAttribute(key, /**@type {string}*/(value));
-                  }
-            }
+			for (const key of el.attributes) {
+				el.setAttribute(key.name, "");
+			}
+		} else {
+			el = document.createElement(name);
+			cache.set(name, el);
+		}
 
-            return el;
-      }
+		for (const [key, value] of Object.entries(prop)) {
+			if (key === "children") {
+				el.append(...prop.children);
+			} else if (typeof value === "function") {
+				el.addEventListener(key, value);
+			} else if (key === 'class') {
+				el.classList.add(.../**@type {string}*/(value).split(" "))
+			} else if (key === 'id') {
+				el.id = /**@type {string}*/(value);
+			} else if (key === "controls"){
+				if (value) {
+				    el.setAttribute("controls", "");
+				  }
+			}
+			else {
+				el.setAttribute(key, /**@type {string}*/(value));
+			}
+		}
+
+		return el;
+	}
 })()
 
 /**
@@ -77,8 +85,8 @@ export const button = prop => /**@type {HTMLButtonElement}*/(element('button', p
  * @param {HTMLProp & { src: string, width?: number, height?: number }} prop 
  * @returns {HTMLImageElement}
  */
-export const img = prop => { 
-      return /**@type {HTMLImageElement}*/(element('img', prop));
+export const img = prop => {
+	return /**@type {HTMLImageElement}*/(element('img', prop));
 };
 /**
  * @param {string} str 

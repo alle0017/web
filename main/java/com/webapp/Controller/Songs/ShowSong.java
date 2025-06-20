@@ -57,11 +57,13 @@ public class ShowSong extends DataBaseServlet{
             // get song info
             Song song = new SongService(connection).getSongInfo(ctx.getUserId(), songId);
             String genre = new SongService(connection).getGenre(song.getGenre());
+            
+            Map<String,Object> data = new HashMap<>();
+            data.put("song", song);
+            data.put("genre", genre);
+            new Sender(response).send(data);
 
             releaseConnection(connection);
-            
-            // send song
-
 
         } catch (DataBaseProcessingException e) {
             e.printStackTrace();
