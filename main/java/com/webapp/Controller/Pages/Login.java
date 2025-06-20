@@ -17,6 +17,7 @@ public class Login extends HttpServlet {
 
       protected void doGet(HttpServletRequest request, HttpServletResponse response)
                   throws ServletException, IOException {
+
             if (new TokenService().validateRequest(request)) {
                   response.sendRedirect(request.getContextPath() + "/app/home");
                   return;
