@@ -1,9 +1,7 @@
 package com.webapp.Controller.Auth;
 
 import java.io.IOException;
-import java.sql.SQLException;
 import com.webapp.Beans.RequestContext;
-import com.webapp.Dao.UserDao;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;

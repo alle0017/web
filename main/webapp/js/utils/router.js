@@ -4,6 +4,9 @@
  * implement basic routing inside the spa
  */
 
+/**
+ * Dynamic base url
+ */
 export function getBaseUrl() {
 	const path = window.location.pathname.split('/');
 	if (path.length > 1 && path[1] !== '') {

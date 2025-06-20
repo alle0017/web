@@ -49,8 +49,7 @@ public class CreateSong extends DataBaseServlet {
                         || artistName.isEmpty() || date.isEmpty() || genre.isEmpty()
                         || albumName.isEmpty()) {
 
-                  response.sendRedirect(request.getContextPath()
-                              + "/app/create-song-page?error=Incorrect arguments: passing null or empty arguments");
+                  response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Inserted null or empty arguments");
 
             } else {
 
@@ -59,11 +58,10 @@ public class CreateSong extends DataBaseServlet {
                   String audioContentType = audioPart.getContentType();
 
                   if (!imageContentType.startsWith("image")) {
-                        response.sendRedirect(request.getContextPath()
-                                    + "/app/create-song-page?error=Incorrect arguments: passing object that is not an image");
+                        response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Incorrect arguments: passing object that is not an image");
+
                   } else if (!audioContentType.startsWith("audio")) {
-                        response.sendRedirect(request.getContextPath()
-                                    + "/app/create-song-page?error=Incorrect arguments: passing object that is not an audio file");
+                        response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Incorrect arguments: passing object that is not an audio file");
                   }
 
                   else {
@@ -95,44 +93,40 @@ public class CreateSong extends DataBaseServlet {
                                     
                                     releaseConnection(connection);
 
-                                   
-                                    // if creation is successful, redirect to home
-                                    response.sendRedirect(request.getContextPath()
-                                                + "/app/home");
+                                    response.setStatus(HttpServletResponse.SC_OK);
                               } else {
                                     // username is null
-                                    response.sendRedirect(request.getContextPath()
-                                                + "/login?error= Song creation failed due to user null");
+                                    response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "User not found in database");
+
                               }
 
                         } catch (SQLException e) {
                               e.printStackTrace();
-                              response.sendRedirect(request.getContextPath()
-                                          + "/app/create-song-page?error=Internal database exception when requesting username");
+                              response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Internal database exception when requesting username");
 
                         } catch (DataBaseProcessingException e) {
                               e.printStackTrace();
-                              response.sendRedirect(request.getContextPath()
-                                          + "/app/create-song-page?error=Internal database exception when creating a song");
+                              response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Internal database exception when creating a song");
+
 
                         } catch (DuplicatedFileException e) {
                               e.printStackTrace();
-                              response.sendRedirect(request.getContextPath()
-                                          + "/app/create-song-page?error=Inserted song already exist");
+                              response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Inserted song already exist");
+
 
                         } catch (FileIOException e) {
                               e.printStackTrace();
-                              response.sendRedirect(request.getContextPath()
-                                          + "/app/create-song-page?error=Write operation failed on storing new song");
+                              response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Write operation failed on storing new song");
+
 
                         } catch (UserNotFoundException e) {
                               e.printStackTrace();
-                              response.sendRedirect(request.getContextPath()
-                                          + "/login?error=User id found no match in database: redirected to login page");
+                              response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "User id found no match in database: redirectino to login");
+
                         } catch (GenreNotValidException e) {
                               e.printStackTrace();
-                              response.sendRedirect(request.getContextPath()
-                                          + "/app/create-song-page?error=Inserted genre is not recognized by the application");
+                              response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Genre is not recognized by application");
+
                         }
                   }
             }

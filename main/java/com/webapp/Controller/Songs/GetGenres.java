@@ -2,8 +2,9 @@ package com.webapp.Controller.Songs;
 
 import java.io.IOException;
 import java.sql.Connection;
-
+import java.util.List;
 import com.webapp.Controller.DataBaseServlet;
+import com.webapp.Exceptions.DataBaseProcessingException;
 import com.webapp.Services.SongService;
 import com.webapp.Services.endpoint.Sender;
 import jakarta.servlet.ServletException;
@@ -18,10 +19,17 @@ public class GetGenres extends DataBaseServlet {
       protected void doGet(HttpServletRequest request, HttpServletResponse response)
                   throws ServletException, IOException {
 
-            // response.setContentType("application/json");
-            
+            List<String> genres = null;
             Connection connection = getConnection();
-            new Sender(response).send(new SongService(connection).getAllGenres());
+            try {
+                  genres = new SongService(connection).getAllGenres();
+
+            } catch (DataBaseProcessingException e) {
+                  response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                              "Database could not retrieve genres");
+            }
+
+            new Sender(response).send(genres);
             releaseConnection(connection);
 
       }
