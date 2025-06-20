@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/app/home")
 public class ListPlaylists extends DataBaseServlet {
+      private static final long serialVersionUID = 1L;
       private static final String homePath = "home";
 
       @Override

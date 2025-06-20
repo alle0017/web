@@ -2,7 +2,6 @@ package com.webapp.Controller.Pages;
 
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -11,7 +10,6 @@ import java.util.Map;
 import com.webapp.Beans.RequestContext;
 import com.webapp.Controller.DataBaseServlet;
 import com.webapp.Exceptions.DataBaseProcessingException;
-import com.webapp.Services.PlayListService;
 import com.webapp.Services.SongService;
 import com.webapp.Services.TemplateService;
 import jakarta.servlet.ServletException;

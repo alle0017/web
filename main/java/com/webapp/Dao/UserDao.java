@@ -20,8 +20,6 @@ public class UserDao {
       private static final String getUsernameQuery =
                   "SELECT username\n" + "FROM users\n" + "WHERE id = ?";
 
-      private static final String logoutQuery = "DELETE FROM users " + "WHERE id = ?";
-
       private Connection connection;
 
       public UserDao(Connection connection) {

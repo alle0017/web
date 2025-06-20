@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -141,7 +140,6 @@ public class SongDao {
       }
 
       public Part getSong(String absolutePath, int userId, int songId) {
-            Part audio = null;
             FileSystemDao fileSystemDao = new FileSystemDao(absolutePath);
             return null;
       }
