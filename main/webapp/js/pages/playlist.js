@@ -20,14 +20,6 @@ export const playlistCarousel = (() => {
       let playlist;
 
       const PAGE_SIZE = 5;
-      const audioLabel = text('');
-      const audio = /**@type {HTMLAudioElement}*/(element("audio", {
-            //@ts-ignore
-            controls: true,
-            innerText: PlaylistLabel.AudioNotSupported,
-
-      }));
-      
       const prev = div({
             class: "button-anchor",
             title: PlaylistLabel.Previous,
@@ -120,7 +112,7 @@ export const playlistCarousel = (() => {
                                     children: [
                                           prev,
                                           div({
-                                                style: "min-width: 700px; max-width: 700px; overflow-x: hidden;",
+                                                style: "min-width: 800px; max-width: 800px; overflow-x: hidden;",
                                                 children: [carousel]
                                           }),
                                           next
@@ -148,15 +140,17 @@ export const playlistCarousel = (() => {
 
             if (PAGE_SIZE >= songs.length) {
                   next.style.display = 'none';
+            } else {
+                  next.style.display = 'block';
             }
 
             carousel.replaceChildren(
                   ...songs.map(s => song({
-                        style: 'width: 120px; max-width: 120px; display: inline-flex; margin-left: 20px;',
+                        style: 'display: inline-grid; width: 120px; max-width: 120px; margin-left: 20px;',
                         song: s,
 						// add show song action on click
 						click: () => {
-							get(showSong(s.id), (/**@type {{ song: Song, genre: string }}*/data) => displaySong(data.song, data.genre));
+							get(showSong(s.id), displaySong);
 						}
                   }))
             );

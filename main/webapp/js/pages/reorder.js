@@ -78,6 +78,7 @@ export const reorder = (() => {
                   ...songs.map(s => {
                         const self = song({
                               song: s,
+                              style: 'width: 250px;',
                               drag: () => {
                                     current = self;
                               },

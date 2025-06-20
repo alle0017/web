@@ -65,11 +65,7 @@ export const listSongNotInPlaylist = playlistId => Api.AvailableSongs + `?playli
  * @returns 
  */
 
-export const createPlaylist = (playlist, songs) => {
-	const res = Api.CreatePlaylist;
-	console.log(res);
-	return res;
-};
+export const createPlaylist = (playlist, songs) => Api.CreatePlaylist + `?playlistName=${playlist}${songs}`;
 
 
 /** 
@@ -146,6 +142,8 @@ export function get(url, callback, error = null, extra = null) {
 export function post(url, data, callback, error = null) {
 	const req = new XMLHttpRequest();
 
+	console.log(url);
+
 	req.open('POST', url, true);
 
 	if (data instanceof FormData) {
@@ -162,6 +160,7 @@ export function post(url, data, callback, error = null) {
 			try {
 				callback();
 			} catch (e) {
+				console.error(e)
 				if (error) {
 					error();
 				}

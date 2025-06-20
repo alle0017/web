@@ -36,10 +36,9 @@ window.addEventListener('load', () => {
 		get(Api.AllSongs, newPlaylist, () => console.error("error"));
 	});
 	document.getElementById('new-song').addEventListener('click', e => {
-		if (active && active === e.target)
-			if (active) {
-				active.classList.remove('active');
-			}
+		if (active) {
+			active.classList.remove('active');
+		}
 
 		active = /**@type {HTMLElement}*/(e.target);
 		active.classList.add('active');

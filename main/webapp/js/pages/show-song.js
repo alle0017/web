@@ -60,9 +60,18 @@ export const displaySong = (() => {
     children: [contentContainer]
   });
 
-  return (song, genre, errorMessage = null) => {
+  /**
+   * @param {{
+   *    song: Song,
+   *    genre: string,
+   * }} data
+   */
+  return data => {
+    const song = data.song;
+    const genre = data.genre;
+
     // Populate data into elements
-    coverImg.src = song.cover || "../../../../../Senza titolo.jpg";
+    coverImg.src = song.cover;
     coverImg.alt = `Cover of ${song.name || "song"}`;
 
     songNameDiv.textContent = song.name || "Song Name";
@@ -74,13 +83,6 @@ export const displaySong = (() => {
     albumName.textContent = song.albumName || "Album Name";
     publicationDate.textContent = song.publication || "Publication Date";
     genreText.textContent = genre || "Genre";
-
-    if (errorMessage) {
-      errorDiv.textContent = errorMessage;
-      errorDiv.style.display = "block";
-    } else {
-      errorDiv.style.display = "none";
-    }
 
     // Compose final page with possible error div below
     return div({
