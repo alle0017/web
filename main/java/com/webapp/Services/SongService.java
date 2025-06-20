@@ -71,13 +71,14 @@ public class SongService {
             return audioPath;
       }
 
-      public List<String> getAllGenres(){
+      public List<String> getAllGenres() throws DataBaseProcessingException{
             SongDao songDao = new SongDao(connection);
             List<String> genres = new ArrayList<>();
             try {
                   genres = songDao.getAllGenres();
             } catch (SQLException e) {
                   e.printStackTrace();
+                  throw new DataBaseProcessingException();
             }
 
             return genres;

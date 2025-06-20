@@ -1,23 +1,27 @@
 ```mermaid
 sequenceDiagram
-    participant Router as get() (router.js)
+    participant Router as post() (router.js)
     participant Http as HTTP
     participant Filter as Filter
     participant Sender as Sender
-    participant Servlet as ListSongs (doGet)
-    participant Service as PlayListService
-    participant Dao as PlaylistDao
+    participant Servlet as ShowSong (doGet)
+    participant Service as SongService
+    participant Dao as SongDao
 
-    Router->>Http: XMLHttpRequest GET /app/list-playlist-song?playlistId=<number>
+    Router->>Http: XMLHttpRequest GET /app/show-song?songId=<number>
     Http->>Filter:TokenService().validateRequest()
     alt ok
-        Filter->>Servlet: doGet(req, res)
-        alt is valid playlistId
-            Servlet->>Service: PlayListService.getSongs(ctx.getUserId(), playlistId)
-            Service->>Dao: PlaylistDao.getSongsForPlaylist(userId, playlistId)
-            Dao-->>Service: List<Song>
-            Service-->>Servlet: List<Song>
-            Servlet->>Sender: Sender.send(songs)
+    	Filter->>Servlet: doPost(req, res)
+        alt is songId valid && no exceptions
+            Servlet->>Service: new SongService(connection).getSongInfo(ctx.getUserId(), songId)
+            Service->>Dao: getSongInfo(userId, songId)
+            Dao->>Service: song
+            Service->>Servlet: song
+            Servlet->>Service: new SongService(connection).getGenre(song.getGenre())
+            Service->>Dao: getGenre(genreId)
+            Dao->>Service: genre
+            Service->>Servlet: genre
+            Servlet->>Sender: new Sender(response).send(data)
             Sender->>Http: JSON response
             Http->>Router: onload (callback)
         else
@@ -26,5 +30,6 @@ sequenceDiagram
         end
     else ko
         Filter-->Http: 302 /login
+        Http-->Router: 302 /login
     end
 ```

@@ -10,7 +10,6 @@ import com.webapp.Controller.DataBaseServlet;
 import com.webapp.Exceptions.DataBaseProcessingException;
 import com.webapp.Exceptions.SongNotFoundException;
 import com.webapp.Services.SongService;
-import com.webapp.Services.TemplateService;
 import com.webapp.Services.endpoint.Sender;
 
 import jakarta.servlet.ServletException;
@@ -23,7 +22,6 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet("/app/show-song")
 public class ShowSong extends DataBaseServlet{
     private static final long serialVersionUID = 1L;
-    private static final String pagePath = "display-song";
 
     @Override
     public void init() throws ServletException {
