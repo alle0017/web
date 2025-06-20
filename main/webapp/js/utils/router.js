@@ -4,7 +4,15 @@
  * implement basic routing inside the spa
  */
 
-export const baseUrl = 'http://localhost:8080/webapp';
+function getBaseUrl() {
+  const path = window.location.pathname.split('/');
+  if (path.length > 1 && path[1] !== '') {
+    return 'http://localhost:8080/' + path[1];
+  }
+  return window.location.origin;
+}
+
+export const baseUrl = getBaseUrl();
 
 /**
  * enum that collects all API/url related to the app
@@ -90,12 +98,13 @@ export function get(url, callback, error = null, extra = null) {
       req.send();
 
       req.onload = () => {
+			console.log("Raw response from server:", req.responseText);
             if (req.status >= 200 && req.status < 300) {
                   try {
                         const data = JSON.parse(req.responseText);
                         const page = callback(data, extra);
                         mount(page);
-                  } catch {
+                  } catch (e){
                         if (error) {
                               error();
                         }
@@ -126,10 +135,11 @@ export function post(url, data, callback, error = null) {
       req.send(JSON.stringify(data));
 
       req.onload = () => {
+			console.log("Raw response from server:", req.responseText);
             if (req.status >= 200 && req.status < 300) {
                   try {
                         callback();
-                  } catch {
+                  } catch (e){
                         if (error) {
                               error();
                         }

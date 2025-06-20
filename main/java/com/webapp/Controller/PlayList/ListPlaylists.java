@@ -15,7 +15,9 @@ import jakarta.servlet.annotation.*;
 @WebServlet("/app/list-playlist")
 public class ListPlaylists extends DataBaseServlet {
 
-      @Override
+      private static final long serialVersionUID = 1L;
+
+	@Override
       protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
             RequestContext ctx = new RequestContext(req);
             Connection connection = getConnection();

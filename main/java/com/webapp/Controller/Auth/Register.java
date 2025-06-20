@@ -1,18 +1,14 @@
 package com.webapp.Controller.Auth;
 
+import java.io.IOException;
+import com.webapp.Beans.User;
+import com.webapp.Exceptions.DataBaseProcessingException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
 
-import com.webapp.Beans.User;
-import com.webapp.Exceptions.DataBaseProcessingException;
 
-/*
- * TODO:
- * - add existing page to successful forward
- */
 @WebServlet("/auth/Register")
 public class Register extends AuthBaseServlet {
 	private static final long serialVersionUID = 1L;
@@ -26,7 +22,8 @@ public class Register extends AuthBaseServlet {
 		super.init();
 	}
 
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+	@Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		String name = request.getParameter("name");
 		String surname = request.getParameter("surname");
@@ -40,12 +37,12 @@ public class Register extends AuthBaseServlet {
 				|| name.isEmpty()
 				|| surname == null
 				|| surname.isEmpty()
-				|| username.length() >= 250
 				|| password.length() >= 250
-				|| surname.length() >= 250
-				|| name.length() >= 250) {
-			response.sendRedirect(request.getContextPath()
-					+ "/login?error=Incorrect arguments: passing null or empty arguments");
+				|| username.length() >= 250
+				|| name.length() >= 250
+				|| surname.length() >= 250) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+					"Incorrect arguments: passing null or empty arguments");
 		} else {
 			try {
 				User u = authService.register(name, surname, username, password);
@@ -55,7 +52,8 @@ public class Register extends AuthBaseServlet {
 				request.getRequestDispatcher("/app/home").forward(request, response);
 
 			} catch (DataBaseProcessingException e) {
-				response.sendRedirect(request.getContextPath() + "/login?error=internal error");
+				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+						"Internal database processing error" + e.getMessage());
 			}
 		}
 

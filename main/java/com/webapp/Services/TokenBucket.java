@@ -1,10 +1,9 @@
 package com.webapp.Services;
 
-import java.io.Serializable;
-import java.util.*;
-import java.util.function.*;
-
-import com.webapp.Exceptions.ShutdownException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /**
  * class that implements a token bucket architecture.
@@ -21,7 +20,7 @@ import com.webapp.Exceptions.ShutdownException;
  * deletion schedule of
  * instances.
  */
-public class TokenBucket<T> implements Serializable {
+public class TokenBucket<T> {
       private class Token {
             private final T value;
             private int creation;
@@ -32,17 +31,14 @@ public class TokenBucket<T> implements Serializable {
             }
       }
 
-      private static final long SLEEP_TIME = 5000;
-      /* wait for 15000 before deleting a token */
-      private static final int TTL = 3;
+      private final static long SLEEP_TIME = 5000;
+      private final static int TTL = 3; // wait for 5000*3 before deleting a token;
 
       private final List<T> bucket;
       private final List<Token> dirty;
       private final Thread cleaner;
       private final Supplier<T> constructor;
       private final Consumer<T> destroyer;
-
-      private boolean running = true;
 
       public TokenBucket(Supplier<T> constructor, Consumer<T> destroyer) {
             this.bucket = new ArrayList<>();
@@ -54,17 +50,15 @@ public class TokenBucket<T> implements Serializable {
             // https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html#GUID-6444CF1A-FCAD-4F8A-877F-4A72AA0143B7
             // as reference
             cleaner = new Thread(() -> {
-                  while (running) {
+                  while (true) {
                         try {
                               Thread.sleep(SLEEP_TIME);
                               clean();
                         } catch (InterruptedException e) {
-                              Thread.currentThread().interrupt();
                               e.printStackTrace();
                         }
                   }
             });
-
             cleaner.start();
             cleaner.setPriority(Thread.MIN_PRIORITY);
       }
@@ -86,7 +80,7 @@ public class TokenBucket<T> implements Serializable {
 
       /**
        * create an instance of type T
-       * 
+       *
        * @return a new instance of T, created with the
        *         constructor passed as argument, if no other value
        *         are available at the moment, otherwise return a previously
@@ -99,7 +93,7 @@ public class TokenBucket<T> implements Serializable {
       public synchronized T create() {
             T token = null;
 
-            if (!dirty.isEmpty()) {
+            if (dirty.size() > 0) {
                   token = dirty.remove(0).value;
             } else {
                   token = constructor.get();
@@ -112,7 +106,7 @@ public class TokenBucket<T> implements Serializable {
 
       /**
        * destroy an object previously created with {@link TokenBucket#create()}.
-       * 
+       *
        * @param value the object to free. Note that the object must be clean, because
        *              it can be reused, so you don't want to recycle a dirty object.
        *              Objects used in Token
@@ -131,10 +125,8 @@ public class TokenBucket<T> implements Serializable {
       /**
        * call the destroyer on each object, even if is currently active (a.k.a was not
        * deleted with {@link TokenBucket#destroy(Object)} )
-       * 
-       * @throws ShutdownException if the thread throws error while joining
        */
-      public void clear() throws ShutdownException {
+      public void clear() {
             for (Token token : dirty) {
                   destroyer.accept(token.value);
             }
@@ -144,12 +136,6 @@ public class TokenBucket<T> implements Serializable {
             }
 
             dirty.clear();
-            running = false;
-            try {
-                  cleaner.join();
-            } catch (InterruptedException e) {
-                  cleaner.interrupt();
-                  throw new ShutdownException();
-            }
+            cleaner.interrupt();
       }
 }

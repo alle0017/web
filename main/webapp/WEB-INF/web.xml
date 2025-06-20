@@ -7,7 +7,7 @@
     <display-name>Thymeleaf MySQL App</display-name>
     <context-param>
     	<param-name>dbURL</param-name>
-    	<param-value>jdbc:sqlite:/Users/andrea/Desktop/web/tiw</param-value>
+    	<param-value>jdbc:sqlite:/home/alecs/Documents/Polimi - Triennale/TIW/TIW-PlaylistEditor/DBFiles/db</param-value>
     </context-param>
     <context-param>
     	<param-name>dbDriver</param-name>

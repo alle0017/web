@@ -1,11 +1,13 @@
 package com.webapp.Controller;
 
-import jakarta.servlet.*;
-import jakarta.servlet.http.*;
-import java.sql.*;
-
-import com.webapp.Exceptions.ShutdownException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import com.webapp.Services.TokenBucket;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.UnavailableException;
+import jakarta.servlet.http.HttpServlet;
 
 public abstract class DataBaseServlet extends HttpServlet {
       private static final long serialVersionUID = 1L;
@@ -13,7 +15,7 @@ public abstract class DataBaseServlet extends HttpServlet {
       private TokenBucket<Connection> bucket;
 
       @Override
-      public void init() throws ServletException {
+    public void init() throws ServletException {
             try {
                   ServletContext context = getServletContext();
                   String url = context.getInitParameter("dbURL");
@@ -25,6 +27,7 @@ public abstract class DataBaseServlet extends HttpServlet {
                                           return DriverManager.getConnection(url);
                                     } catch (SQLException e) {
                                           e.printStackTrace();
+                                          // throw new UnavailableException("Cannot load database driver!");
                                     }
                                     return null;
                               },
@@ -54,15 +57,9 @@ public abstract class DataBaseServlet extends HttpServlet {
       }
 
       @Override
-      public void destroy() {
-            if (bucket == null) {
-                  return;
-            }
-
-            try {
+    public void destroy() {
+            if (bucket != null) {
                   bucket.clear();
-            } catch (ShutdownException e) {
-                  System.out.println(e.getMessage());
             }
       }
 }

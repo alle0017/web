@@ -2,7 +2,6 @@ package com.webapp.Services;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-
 import com.webapp.Beans.User;
 import com.webapp.Dao.UserDao;
 import com.webapp.Exceptions.AutenticationFailedException;
