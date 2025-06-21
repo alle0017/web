@@ -38,8 +38,7 @@ public class Logout extends AuthBaseServlet {
 				}
 				// redirect to login
 
-				//response.sendRedirect(request.getContextPath() + "/auth/login");
-				request.getRequestDispatcher("/login").forward(request, response);
+				response.sendRedirect(request.getContextPath() + "/login");
 			}
 			else {
 				response.sendError(
