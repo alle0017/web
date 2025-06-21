@@ -1,11 +1,10 @@
 import { div, element, img, text } from "../utils/lib.js";
 import { song } from "../utils/component.js";
-import { get, Icons, listSongNotInPlaylist, mount, } from "../utils/router.js";
+import { get, Icons, listSongNotInPlaylist, mount, showSong} from "../utils/router.js";
 import { PlaylistLabel } from "../lang/playlist.js";
 import { reorder } from "./reorder.js";
 import { newPlaylist } from "./new-playlist.js";
 import { displaySong } from "./show-song.js";
-import { showSong } from "../utils/router.js";
 
 
 export const playlistCarousel = (() => {
