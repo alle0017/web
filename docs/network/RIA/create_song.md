@@ -1,4 +1,4 @@
-``` mermaid
+```mermaid
 sequenceDiagram
     participant Router as post() (router.js)
     participant Http as HTTP
