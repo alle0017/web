@@ -1,9 +1,9 @@
 import { NewPlaylist } from "../lang/new-playlist.js";
-import { error } from "../utils/component.js";
+import { error,  } from "../utils/component.js";
 import { div, text, button, element, img, } from "../utils/lib.js";
-import { createPlaylist, post, Api, get } from "../utils/router.js";
+import { createPlaylist, post, Api, get, listSongInPlaylist } from "../utils/router.js";
 import { home } from "./home.js";
-
+import { playlistCarousel } from "./playlist.js";
 /**
  * 
  * @param {Song} song 
@@ -37,7 +37,8 @@ function songCheckbox(song) {
  * @returns {HTMLElement}
  */
 export const newPlaylist = (() => {
-
+      const redirectHome = () =>  get(Api.ListPlaylist, home, () => console.error("error"));
+      let redirect = redirectHome;
       const input = /**@type {HTMLInputElement} */(element('input', {id: 'text', class: 'row'}));
 	const btnTxt = text(NewPlaylist.Create);
       const form = div({
@@ -61,7 +62,7 @@ export const newPlaylist = (() => {
                               post(
                                     createPlaylist(input.value, songs), 
 						{},
-                                    () =>  get(Api.ListPlaylist, home, () => console.error("error")), 
+                                    redirect, 
                                     () => error(NewPlaylist.Error)
                               );
                         }     
@@ -116,9 +117,18 @@ export const newPlaylist = (() => {
 		if (playlist) {
 			txt.textContent = NewPlaylist.UpdateLabel;
 			btnTxt.textContent = NewPlaylist.Add;
+                  redirect = () => {
+                        get(
+                              listSongInPlaylist(playlist.id), 
+                              playlistCarousel, 
+                              () => error(NewPlaylist.Error),
+                              playlist
+                        );
+                  };
 		} else {
 			txt.textContent = NewPlaylist.CreateLabel;
 			btnTxt.textContent = NewPlaylist.Create;
+                  redirect = redirectHome;
 		}
 
             root.replaceChildren(

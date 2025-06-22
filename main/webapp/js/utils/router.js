@@ -108,17 +108,16 @@ export function get(url, callback, error = null, extra = null) {
 	const req = new XMLHttpRequest();
 
 	req.open('GET', url, true);
-	// req.setRequestHeader("Content-Type", "application/json");
 	req.send();
 
 	req.onload = () => {
-		console.log("Raw response from server:", req.responseText);
 		if (req.status >= 200 && req.status < 300) {
 			try {
 				const data = JSON.parse(req.responseText);
 				const page = callback(data, extra);
 				mount(page);
 			} catch (e) {
+				console.error(e);
 				if (error) {
 					error();
 				}
@@ -158,7 +157,6 @@ export function post(url, data, callback, error = null) {
 	}
 
 	req.onload = () => {
-		console.log("Raw response from server:", req.responseText);
 		if (req.status >= 200 && req.status < 300) {
 			try {
 				callback();

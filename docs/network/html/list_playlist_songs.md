@@ -8,7 +8,7 @@ sequenceDiagram
     participant Service as PlayListService
     participant Dao as PlaylistDao
 
-    Router->>Http: XMLHttpRequest GET /app/list-playlist-song?playlistId=<number>&index=<number>
+    Router->>Http: GET /app/list-playlist-song?playlistId=<number>&index=<number>
     Http->>Filter: TokenService.validateRequest()
     alt ok
         Filter->>Servlet: doGet(req, res)
