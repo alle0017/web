@@ -1,6 +1,7 @@
 package com.webapp.Services;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.List;
 import com.webapp.Beans.Playlist;
 import com.webapp.Beans.Song;
@@ -38,5 +39,9 @@ public class PlayListService {
 
       public List<Song> getSongsNotInPlaylist(int userId, int playlistId) {
             return new PlaylistDao(connection).getSongsNotContainedInPlaylist(userId, playlistId);
+      }
+
+      public int getPlaylistIdFromName(int userId, String name) throws SQLException {
+            return new PlaylistDao(connection).getPlaylistIdFromName(userId, name);
       }
 }

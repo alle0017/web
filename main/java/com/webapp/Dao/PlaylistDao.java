@@ -307,6 +307,7 @@ public class PlaylistDao {
       public void addSongsToPlaylist(int userId, String name, List<Integer> songs) throws SQLException {
             PreparedStatement query = null;
             PreparedStatement update = null;
+            
 
 
             try {
@@ -378,6 +379,21 @@ public class PlaylistDao {
                         update.close();
                   }
             }
+      }
 
+      public int getPlaylistIdFromName(int userId, String name) throws SQLException {
+            try (PreparedStatement check = connection
+                        .prepareStatement("SELECT id FROM playlist WHERE name = ? AND user_id = ?");) {            
+                  check.setString(1, name);
+                  check.setInt(2, userId);
+
+                  ResultSet result = check.executeQuery();
+
+                  if (!result.next()) {
+                        return -1;
+                  }
+
+                  return result.getInt("id");
+            }
       }
 }

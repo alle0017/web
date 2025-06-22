@@ -43,8 +43,11 @@ public class Create extends DataBaseServlet {
                         songIds.add(Integer.parseInt(song));
                   }
 
-                  new PlayListService(connection).create(ctx.getUserId(), playlistName, songIds);
-                  res.sendRedirect(req.getContextPath() + "/app/home");
+                  PlayListService service = new PlayListService(connection);
+
+                  service.create(ctx.getUserId(), playlistName, songIds);
+
+                  res.sendRedirect(req.getContextPath() + "/app/list-playlist-song?playlistId=" + service.getPlaylistIdFromName(ctx.getUserId(), playlistName));
             } catch (Exception e) {
                   res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error in crating the playlist");
             } finally {
