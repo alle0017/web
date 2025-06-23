@@ -36,7 +36,7 @@ export const displaySong = (() => {
 
   const rightColumn = div({
     class: "column card-like",
-    style: "height: 150px; min-width: max-content;",
+    style: "height: 180px; min-width: max-content; padding: 30px; gap: 10px;",
     children: [
       albumTitle,
       albumName,

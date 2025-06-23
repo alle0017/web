@@ -1,6 +1,6 @@
 import { NewSong } from "../lang/new-song.js";
 import { error } from "../utils/component.js";
-import { div, text, button, element, img } from "../utils/lib.js";
+import { div, text, button, element, input } from "../utils/lib.js";
 import { post, Api, get } from "../utils/router.js";
 import { home } from "./home.js";
 
@@ -11,25 +11,22 @@ import { home } from "./home.js";
 export const newSong = (() => {
 
 	// Input fields
-	const songNameInput = /**@type {HTMLInputElement}*/(element('input', { id: 'songName', class: 'row'}));
+	const songNameInput = input({ id: 'songName', class: 'row', type: 'text'});
 	songNameInput.placeholder = 'Insert song name';
 	
-	const artistNameInput = /**@type {HTMLInputElement}*/(element('input', { id: 'artistName', class: 'row'}));
+	const artistNameInput = input({ id: 'artistName', class: 'row', type: 'text'});
 	artistNameInput.placeholder = 'Insert artist name';
 	
-	const albumNameInput = /**@type {HTMLInputElement}*/(element('input', { id: 'albumName', class: 'row'}));
+	const albumNameInput = input({ id: 'albumName', class: 'row', type: 'text'});
 	albumNameInput.placeholder= 'Insert album name';
 	
-	const dateInput = /**@type {HTMLInputElement}*/(element('input', { id: 'date'}));
-	dateInput.type= 'date'; 
+	const dateInput = input({ id: 'date', class: 'row', type: 'date'});
 	
 	const genreSelect = /**@type {HTMLSelectElement}*/(element('select', { id: 'genre', style: "width: 200px;" }));
 	
-	const albumImageInput = /**@type {HTMLInputElement}*/(element('input', { id: 'albumImage'}));
-	albumImageInput.type= 'file';
+	const albumImageInput = input({ id: 'albumImage', type: 'file'});
 	
-	const audioFileInput = /**@type {HTMLInputElement}*/(element('input', { id: 'audioFile'}));
-	audioFileInput.type= 'file';
+	const audioFileInput = input({ id: 'audioFile', type: 'file'});
 
 	// Two columns layout (form inputs)
 	const leftColumn = div({

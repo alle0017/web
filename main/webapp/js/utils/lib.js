@@ -93,5 +93,9 @@ export const img = prop => {
  * @returns {Text}
  */
 export const text = str => document.createTextNode(str);
-
+/**
+ * @param {HTMLProp & {type: string}} prop 
+ * @returns {HTMLInputElement}
+ */
+export const input = prop => /**@type {HTMLInputElement}*/(element('input', prop));
 

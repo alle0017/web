@@ -1,4 +1,4 @@
-import { div, element, img, text } from "../utils/lib.js";
+import { div, img, text } from "../utils/lib.js";
 import { song } from "../utils/component.js";
 import { get, Icons, listSongNotInPlaylist, mount, showSong} from "../utils/router.js";
 import { PlaylistLabel } from "../lang/playlist.js";
@@ -32,7 +32,7 @@ export const playlistCarousel = (() => {
                   }
 
                   next.style.display = 'inline-block';
-                  carousel.style.marginLeft = (-700*current) + 'px';
+                  carousel.style.marginLeft = (-800*current) + 'px';
             },
             children: [
                   img({
@@ -50,12 +50,12 @@ export const playlistCarousel = (() => {
             click: () => {
                   current++;
 
-                  if ((current + 1)*PAGE_SIZE > currSongs.length) {
+                  if ((current + 1)*PAGE_SIZE >= currSongs.length) {
                         next.style.display = 'none';
                   }
 
                   prev.style.display = 'inline-block';
-                  carousel.style.marginLeft = (-700*current) + 'px';
+                  carousel.style.marginLeft = (-800*current) + 'px';
             },
             children: [
                   img({
@@ -136,6 +136,7 @@ export const playlistCarousel = (() => {
             // check for id, but returns undefined
             // undefined || -1 => -1 is a fallback to number type
             playlist = data;
+            current = 0;
 
             if (PAGE_SIZE >= songs.length) {
                   next.style.display = 'none';
@@ -145,7 +146,7 @@ export const playlistCarousel = (() => {
 
             carousel.replaceChildren(
                   ...songs.map(s => song({
-                        style: 'display: inline-grid; width: 120px; max-width: 120px; margin-left: 20px;',
+                        style: 'display: inline-grid; width: 120px; max-width: 120px; margin-left: 20px; max-height: 200px;',
                         song: s,
 						// add show song action on click
 						click: () => {
