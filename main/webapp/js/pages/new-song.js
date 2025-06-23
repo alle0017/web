@@ -95,7 +95,13 @@ export const newSong = (() => {
 
 	const page = div({
 		style: "margin-top: 150px; display: flex; align-content: center; justify-content: center;",
-		children: [div({ children: [div({ class: "card", style: "padding: 20px; width: 900px; max-width: 90vw;", children: [form] })] })]
+		children: [div({ 
+			children: [div({ 
+				class: "card", 
+				style: "padding: 50px; width: max-content; height: max-content; margin-bottom: 100px;", 
+				children: [form] 
+			})] 
+		})]
 	});
 	
 	
