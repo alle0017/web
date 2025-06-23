@@ -2,85 +2,75 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add a new song!</title>
-<link rel="stylesheet" type="text/css" media="all"
-	href="../../style.css" th:href="@{/style.css}" />
-<link rel="icon" type="image/x-icon" th:href="@{/resources/logo.png}">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title th:text="#{page.title}">Add a new song!</title>
+	<link rel="stylesheet" type="text/css" media="all" href="../../style.css" th:href="@{/style.css}" />
+	<link rel="icon" type="image/x-icon" th:href="@{/resources/logo.png}">
 </head>
 
 <body>
 	<ul class="navbar horizontal">
-		<li><a href="./home.html" th:href="@{/app/home}">home</a></li>
-		<li><a href="./playlist-creation.html" th:href="@{/app/create}">create
+		<li><a href="./home.html" th:href="@{/app/home}" th:text="#{navbar.home}">home</a></li>
+		<li><a href="./playlist-creation.html" th:href="@{/app/create}" th:text="#{navbar.createPlaylist}">create
 				playlist</a></li>
-		<li class="active">new song</li>
-		<li><a href="./login.html" th:href="@{/app/logout}">logout</a></li>
+		<li class="active" th:text="#{navbar.newSong}">new song</li>
+		<li><a href="./login.html" th:href="@{/app/logout}" th:text="#{navbar.logout}">logout</a></li>
 	</ul>
+
 	<div
 		style="display: flex; justify-content: center; align-items: flex-start; min-height: 80vh; padding-top: 50px; width: 100%;">
-		<form th:action="@{/app/create-song}" method="post"
-			enctype="multipart/form-data" style="width: 900px; max-width: 90vw;">
-			<div class="card-title" style="margin-bottom: 50px;">
-				<span>create a song</span>
-			</div>
-			<div class="two-column-container" style="margin-bottom: 50px;">
+		<form th:action="@{/app/create-song}" method="post" enctype="multipart/form-data"
+			style="width: 900px; max-width: 90vw;">
 
-				<div class="column card-like"
-					style="height: 500px; min-width: max-content;">
-					<div class="song-creation-card"
-						style="min-width: max-content; max-height: 30px;">
-						<div class="card-title">
-							<span>song name</span>
-						</div>
+			<div class="card-title" style="margin-bottom: 50px;">
+				<span th:text="#{form.title}">create a song</span>
+			</div>
+
+			<div class="two-column-container" style="margin-bottom: 50px;">
+				<div class="column card-like" style="height: 500px; min-width: max-content;">
+
+					<div class="song-creation-card" style="min-width: max-content; max-height: 30px;">
+						<div class="card-title"><span th:text="#{label.songName}">song name</span></div>
 						<div class="card-content" style="display: grid; height: 20px">
 							<input type="text" id="songName" class="row" name="songName"
+								th:placeholder="#{placeholder.songName}"
 								placeholder="insert here the song name" />
 						</div>
 					</div>
 
-					<div class="song-creation-card"
-						style="min-width: max-content; max-height: 30px;">
-						<div class="card-title">
-							<span>artist name</span>
-						</div>
+					<div class="song-creation-card" style="min-width: max-content; max-height: 30px;">
+						<div class="card-title"><span th:text="#{label.artistName}">artist name</span></div>
 						<div class="card-content" style="display: grid; height: 20px">
 							<input type="text" id="artistName" class="row" name="artistName"
+								th:placeholder="#{placeholder.artistName}"
 								placeholder="insert here the artist name" />
 						</div>
 					</div>
 
-					<div class="song-creation-card"
-						style="min-width: max-content; max-height: 40px;">
-						<div class="card-title">
-							<span>album name</span>
-						</div>
+					<div class="song-creation-card" style="min-width: max-content; max-height: 40px;">
+						<div class="card-title"><span th:text="#{label.albumName}">album name</span></div>
 						<div class="card-content" style="display: grid; height: 30px">
 							<input type="text" id="albumName" class="row" name="albumName"
+								th:placeholder="#{placeholder.albumName}"
 								placeholder="insert here the album name" />
 						</div>
 					</div>
+
 				</div>
 
-				<div class="column card-like"
-					style="height: 500px; min-width: max-content;">
+				<div class="column card-like" style="height: 500px; min-width: max-content;">
 
-					<div class="song-creation-card"
-						style="min-width: max-content; max-height: 30px;">
-						<div class="card-title">
-							<span>pubblication date</span>
-						</div>
+					<div class="song-creation-card" style="min-width: max-content; max-height: 30px;">
+						<div class="card-title"><span th:text="#{label.publicationDate}">pubblication
+								date</span></div>
 						<div class="card-content" style="display: grid; height: 20px">
 							<input type="date" id="date" name="date" />
 						</div>
 					</div>
 
-					<div class="song-creation-card"
-						style="min-width: max-content; max-height: 40px;">
-						<div class="card-title">
-							<span>genre</span>
-						</div>
+					<div class="song-creation-card" style="min-width: max-content; max-height: 40px;">
+						<div class="card-title"><span th:text="#{label.genre}">genre</span></div>
 						<div class="card-content" style="display: grid; height: 30px">
 							<select id="genre" name="genre" style="width: 200px;">
 								<option th:each="genre : ${genres}" th:value="${genre}"
@@ -89,33 +79,28 @@
 						</div>
 					</div>
 
-					<div class="song-creation-card"
-						style="min-width: max-content; max-height: 40px;">
-						<div class="card-title">
-							<span>album image</span>
-						</div>
+					<div class="song-creation-card" style="min-width: max-content; max-height: 40px;">
+						<div class="card-title"><span th:text="#{label.albumImage}">album image</span></div>
 						<div class="card-content" style="display: grid; height: 30px">
 							<input type="file" id="albumImage" name="albumImage">
 						</div>
 					</div>
 
-					<div class="song-creation-card"
-						style="min-width: max-content; max-height: 40px;">
-						<div class="card-title">
-							<span>audio file</span>
-						</div>
+					<div class="song-creation-card" style="min-width: max-content; max-height: 40px;">
+						<div class="card-title"><span th:text="#{label.audioFile}">audio file</span></div>
 						<div class="card-content" style="display: grid; height: 30px">
 							<input type="file" id="audioFile" name="audioFile">
 						</div>
 					</div>
+
 				</div>
-
 			</div>
-			<div th:if="${error}" class="error" style="margin-bottom: 50px;"
-				th:text="${error}"></div>
 
-			<button class="centered-submit-button" type="submit">create</button>
+			<div th:if="${error}" class="error" style="margin-bottom: 50px;" th:text="${error}"></div>
+
+			<button class="centered-submit-button" type="submit" th:text="#{button.submit}">create</button>
 		</form>
 	</div>
 </body>
+
 </html>

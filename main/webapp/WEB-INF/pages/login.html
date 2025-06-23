@@ -12,23 +12,23 @@
 <body>
       <form class="card form" th:action="${type == 'login'} ? @{/auth/login} : @{/auth/Register}" method="post">
             <div class="card-title" th:switch="${type}">
-                  <span th:case="'login'">login</span>
-                  <span th:case="*">register</span>
+                  <span th:case="'login'" th:text="#{h.login}">login</span>
+                  <span th:case="*" th:text="#{h.register}">register</span>
             </div>
             <div th:if="${error}" class="error" th:text="${error}"></div>
             <img th:src="@{/resources/logo.png}" width="200" alt="logo" />
 
             <div class="card-content" style="display: grid; height: 300px">
-                  <span th:if="${type == 'register'}">Insert name and surname for registration:</span>
+                  <span th:if="${type == 'register'}" th:text="#{f.name_surname}">Insert name and surname for registration:</span>
                   <input th:if="${type == 'register'}" type="text" id="name" class="row" name="name" placeholder="name">
                   <input th:if="${type == 'register'}" type="text" id="surname" class="row" name="surname"
                         placeholder="surname">
-                  <span th:if="${type == 'register'}">Insert your new username and password:</span>
+                  <span th:if="${type == 'register'}" th:text="#{f.username_password}">Insert your new username and password:</span>
                   <input type="text" id="username" class="row" name="username" placeholder="username" />
                   <input type="password" id="password" class="row" name="password" placeholder="password" />
                   <a th:href="${type == 'login'} ? @{/register} : @{/login}" th:switch="${type}">
-                        <span th:case="'login'">You haven't an account already? Click here</span>
-                        <span th:case="*">You already have an account? Click here</span>
+                        <span th:case="'login'" th:text="#{f.notRegistered}">You haven't an account already? Click here</span>
+                        <span th:case="*" th:text="#{f.alreadyRegistered}">You already have an account? Click here</span>
                   </a>
                   <button class="bg-color row" type="submit">send</button>
             </div>

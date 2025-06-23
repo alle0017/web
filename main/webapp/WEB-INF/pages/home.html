@@ -11,23 +11,22 @@
 
 <body>
       <ul class="navbar horizontal">
-            <li class="active">
-                  home
+            <li class="active" th:text="#{navbar.home}">
             </li>
             <li>
-                  <a href="./playlist-creation.html" th:href="@{/app/create}">create playlist</a>
+                  <a href="./playlist-creation.html" th:href="@{/app/create}" th:text="#{navbar.createPlaylist}">create playlist</a>
             </li>
             <li>
-                  <a href="./song-creation.html" th:href="@{/app/create-song-page}">new song</a>
+                  <a href="./song-creation.html" th:href="@{/app/create-song-page}" th:text="#{navbar.newSong}">new song</a>
             </li>
             <li>
-                  <a href="./login.html" th:href="@{/app/logout}">logout</a>
+                  <a href="./login.html" th:href="@{/app/logout}" th:text="#{navbar.logout}">logout</a>
             </li>
       </ul>
       <div class="title">
             <img src="../../resources/icons/playlist.svg" th:src="@{/resources/icons/playlist.svg}" width="32"
                   alt="playlist icon" />
-            Explore your playlists
+            <span th:text="#{home.explore}">Explore your playlists</span>
       </div>
       <div
             style="display: flex; padding: 50px; width: 80%; height: 350px; overflow-y: scroll; gap: 50px; margin-left: 10%;">
@@ -41,7 +40,7 @@
                         </div>
                   </a>
             </div>
-            <div th:if="${playlists == null || playlists.isEmpty()}">
+            <div th:if="${playlists == null || playlists.isEmpty()}" th:text="#{home.noPlaylist}">
                   no playlists available
             </div>
       </div>

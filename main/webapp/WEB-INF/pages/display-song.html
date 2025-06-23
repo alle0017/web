@@ -13,13 +13,19 @@
 
 <body>
 	<ul class="navbar horizontal">
-		<li><a href="./login.html" th:href="@{/app/home}">home</a></li>
-		<li><a href="./playlist-creation.html" th:href="@{/app/create}">create
-				playlist</a></li>
-		<li><a href="./playlist-creation.html"
-			th:href="@{/app/song-creation}">new song</a></li>
-		<li><a href="./login.html" th:href="@{/app/logout}">logout</a></li>
-	</ul>
+            <li>
+			<a href="./login.html" th:href="@{/app/home}"  th:text="#{navbar.home}">home</a>
+            </li>
+            <li>
+                  <a href="./playlist-creation.html" th:href="@{/app/create}" th:text="#{navbar.createPlaylist}">create playlist</a>
+            </li>
+            <li>
+                  <a href="./song-creation.html" th:href="@{/app/create-song-page}" th:text="#{navbar.newSong}">new song</a>
+            </li>
+            <li>
+                  <a href="./login.html" th:href="@{/app/logout}" th:text="#{navbar.logout}">logout</a>
+            </li>
+      </ul>
 
 	<div
 		style="display: flex; justify-content: center; align-items: flex-start; min-height: 80vh; padding-top: 100px; width: 100%;">
@@ -39,7 +45,7 @@
 					th:text="${song.artist}">"Artist Name"</div>
 
 				<figure>
-					<audio controls th:src="${song.audioPath}"> Your browser
+					<audio controls th:src="${song.audioPath}" th:text="#{ds.noAudio}"> Your browser
 						does not support the audio element.
 					</audio>
 				</figure>

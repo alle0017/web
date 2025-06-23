@@ -12,23 +12,30 @@
 
 <body>
 	<ul class="navbar horizontal">
-		<li><a href="./home.html" th:href="@{/app/home}">home</a></li>
-		<li class="active">create playlist</li>
-		<li><a href="./login.html" th:href="@{/app/create-song-page}">new
-				song</a></li>
-		<li><a href="./login.html" th:href="@{/app/logout}">logout</a></li>
+		<li>
+			<a href="./login.html" th:href="@{/app/home}" th:text="#{navbar.home}">home</a>
+            </li>
+            <li class="active" th:text="#{navbar.createPlaylist}">
+			create playlist
+            </li>
+            <li>
+                  <a href="./song-creation.html" th:href="@{/app/create-song-page}" th:text="#{navbar.newSong}">new song</a>
+            </li>
+            <li>
+                  <a href="./login.html" th:href="@{/app/logout}" th:text="#{navbar.logout}">logout</a>
+            </li>
 	</ul>
 	<div th:if="${songs.size() > 0}"
 		style="margin-top: 150px; display: flex; align-content: center; justify-content: center;">
 		<form th:action="@{/app/create-playlist}" method="post">
 			<div class="card" style="min-width: max-content; max-height: 300px;">
 				<div class="card-title">
-					<span>create a playlist</span>
+					<span th:text="#{h.create}">create a playlist</span>
 				</div>
 				<div class="card-content" style="display: grid; height: 300px">
 					<input type="text" id="playlistName" class="row"
 						name="playlistName" placeholder="insert here the playlist name" />
-					<button class="bg-color row" type="submit">create</button>
+					<button class="bg-color row" type="submit" th:text="#{f.create}">create</button>
 				</div>
 			</div>
 			<div
@@ -45,9 +52,11 @@
 		</form>
 	</div>
 	<div th:if="${songs.size() <= 0}"
-		style="margin-top: 150px; display: flex; align-content: center; justify-content: center;">
-		No songs are available, start adding one! <a href="./login.html"
-			th:href="@{/app/}">new song</a>
+		style="margin-top: 150px; display: flex; align-content: center; justify-content: center;" th:text="#{f.noSong}">
+		No songs are available, start adding one! 
+		<a href="./login.html"th:href="@{/app/}" th:text="#{f.newSong}">
+			new song
+		</a>
 	</div>
 	<div th:if="${error}" class="error" th:text="${error}"></div>
 </body>
