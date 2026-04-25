@@ -1,0 +1,26 @@
+-- Insert mock users
+INSERT INTO users (name, surname, username, password) VALUES
+('Alice', 'Smith', 'alice123', 'password1'),
+('Bob', 'Johnson', 'bobbyJ', 'password2'),
+('Charlie', 'Williams', 'charlieW', 'password3');
+
+-- Insert mock songs
+INSERT INTO song (name, audio_path, user_id, album_name, artist, publication, cover, genre) VALUES
+('Song One', '/audio/song1.mp3', 1, 'Album A', 'Artist Alpha', '2023-01-10', 'cover1.png', 2),
+('Song Two', '/audio/song2.mp3', 1, 'Album B', 'Artist Beta', '2023-02-15', 'cover2.png', 3),
+('Song Three', '/audio/song3.mp3', 2, 'Album C', 'Artist Gamma', '2022-11-05', 'cover3.png', 5),
+('Jazz Vibe', '/audio/jazzvibe.mp3', 1, 'Smooth Jazz', 'Jazz Band', '2023-03-20', 'jazz.png', 4),
+('Pop Star', '/audio/popstar.mp3', 1, 'Top Hits', 'Pop Icon', '2024-04-01', 'popstar.png', 2);
+
+-- Insert mock playlists
+INSERT INTO playlist (name, user_id, date) VALUES
+('Workout Mix', 1, '2024-05-01 00:00:00.000'),
+('Chill Vibes', 2, '2024-06-12 00:00:00.000'),
+('Jazz Nights', 1, '2023-12-20 00:00:00.000');
+
+-- Insert mock playlist_song links with UI order
+INSERT INTO playlist_song (playlist_id, song_id, ui_order) VALUES
+(1, 1, 1),
+(1, 2, 2),
+(1, 5, 3),
+(3, 4, 1);

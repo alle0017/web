@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Document</title>
+      <link rel="stylesheet" type="text/css" media="all" href="../../style.css" th:href="@{/style.css}" />
+      <link rel="icon" type="image/x-icon" th:href="@{/resources/logo.png}">
+</head>
+
+<body>
+      <ul class="navbar horizontal">
+            <li id="home">
+                  home
+            </li>
+            <li id="create">
+                  create playlist
+            </li>
+            <li id="new-song">
+                  new song
+            </li>
+            <li>
+                  <a href="./login.html" th:href="@{/app/logout}">logout</a>
+            </li>
+      </ul>
+      <div id="root"></div>
+      <script th:src="@{/js/index.js}" type="module"></script>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+-- No CREATE DATABASE or USE in SQLite
+
+-- Table: users
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    surname TEXT NOT NULL,
+    username TEXT NOT NULL,
+    password TEXT NOT NULL
+);
+
+-- Table: genre_type
+CREATE TABLE genre_type (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+);
+
+-- Table: song
+CREATE TABLE song (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    audio_path TEXT NOT NULL,
+    user_id INTEGER NOT NULL,
+    album_name TEXT NOT NULL,
+    artist TEXT NOT NULL,
+    publication DATE NOT NULL,
+    cover TEXT DEFAULT 'default.png',
+    genre INTEGER NOT NULL,
+    FOREIGN KEY (genre) REFERENCES genre_type(id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- Table: playlist
+CREATE TABLE playlist (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    user_id INTEGER NOT NULL,
+    custom_order INTEGER DEFAULT 0,
+    date DATE NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- Table: playlist_song
+CREATE TABLE playlist_song (
+    playlist_id INTEGER NOT NULL,
+    song_id INTEGER NOT NULL,
+    ui_order INTEGER NOT NULL,
+    PRIMARY KEY (playlist_id, song_id),
+    FOREIGN KEY (playlist_id) REFERENCES playlist(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (song_id) REFERENCES song(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- Populate genre_type table
+INSERT INTO genre_type (name) VALUES
+('None'),
+('Pop'),
+('Rock'),
+('Jazz'),
+('Classical'),
+('Hip-Hop'),
+('R&B'),
+('Country'),
+('Reggae'),
+('Electronic'),
+('Folk'),
+('Blues'),
+('Metal'),
+('Latin'),
+('Punk'),
+('Gospel'),
+('Disco'),
+('Indie'),
+('Alternative'),
+('Soundtrack'),
+('New Age'),
+('Ska'),
+('Grunge'),
+('Funk');

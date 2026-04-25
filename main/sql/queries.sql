@@ -5,7 +5,7 @@ ordered by the ui_order
 */
 select s.name,s.audio_path,s.cover
 from song as s join playlist_song as ps on s.id = ps.song_id
-where ? = ps.song_id
+where ? = ps.playlist_id
 order by ps.ui_order asc
 
 /**
@@ -26,3 +26,23 @@ where s.user_id = ?;
 order by s.artist asc, s.publication asc;
 
 insert into users (username,password) values (?,?);
+
+insert into playlist_song (song_id,playlist_id,ui_order) 
+select ?,playlist_id,? 
+from playlist as p
+where ? = name
+
+UPDATE playlist_song ps
+JOIN playlist p ON ps.playlist_id = p.id
+SET ps.ui_order = ?
+WHERE ps.song_id = ? AND ps.playlist_id = ? AND p.user_id = ?;
+
+update playlist_song
+set ui_order = ?
+where song_id = ? and playlist_id = ?
+
+select user_id
+from playlist
+where id = ?;
+
+
